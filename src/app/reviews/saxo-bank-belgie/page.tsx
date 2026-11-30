@@ -241,7 +241,8 @@ export default function SaxoReviewPage() {
           <p>
             Je opent een rekening online, ook met itsme. Naast een rekening op eigen naam zijn er een gezamenlijke rekening en
             een bedrijfsrekening; een kinderrekening biedt Saxo niet aan. Je rekening loopt via het Belgische bijkantoor, dus je
-            hoeft ze <strong>niet bij de Nationale Bank te melden</strong>.
+            hoeft ze <strong>niet bij de Nationale Bank te melden</strong>. Wat je klaarlegt, hoe lang het duurt en wat je
+            eerste aankoop kost: <Link href="/belgie/saxo-rekening-openen" className="text-accent underline">Saxo-rekening openen, stap voor stap</Link>.
           </p>
 
           <h2>Uitlenen van effecten</h2>
