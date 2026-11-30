@@ -169,6 +169,12 @@ export default function EtfKopenBeginnersPage() {
             Daardoor kost ook een klein bedrag per maand geen orderkost. Er is geen automatisch spaarplan: je koopt zelf.
           </p>
           <p>→ <Link href="/reviews/medirect" className="text-accent underline">MeDirect review</Link></p>
+          <p>
+            Twijfel je tussen twee van deze brokers? Lees{' '}
+            <Link href="/vergelijking/bolero-vs-saxo" className="text-accent underline">Bolero vs Saxo</Link> of{' '}
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect</Link>: daar reken je
+            je eigen maandbedrag na.
+          </p>
 
           <h2>Stap 2 — Account openen</h2>
           <p>
@@ -183,6 +189,9 @@ export default function EtfKopenBeginnersPage() {
           </ol>
           <p>
             Doorlooptijd: 1–3 werkdagen bij Belgische brokers. Bolero ondersteunt itsme voor snelle identificatie.
+            Bij Saxo kan het met itsme of eID en is je rekening meestal binnen enkele minuten klaar, anders binnen
+            2 werkdagen (Saxo, gelezen 30/11/2026). Alle stappen:{' '}
+            <Link href="/belgie/saxo-rekening-openen" className="text-accent underline">Saxo-rekening openen, stap voor stap</Link>.
           </p>
 
           <h2>Stap 3 — Je eerste ETF aankopen</h2>

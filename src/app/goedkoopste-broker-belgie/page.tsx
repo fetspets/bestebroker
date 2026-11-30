@@ -103,6 +103,13 @@ export default function GoedkoopsteBrokerPage() {
             Op zuivere transactiekost wint MeDirect (gratis voor ETFs), gevolgd door Trade Republic (€1 flat).
             Maar zodra je de fiscale administratielast meerekenst, verschuift het beeld.
           </p>
+          <p>
+            Per paar uitgerekend, met een rekenhulp voor je eigen bedrag:{' '}
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent hover:underline">Saxo vs MeDirect</Link>,{' '}
+            <Link href="/vergelijking/saxo-vs-degiro" className="text-accent hover:underline">Saxo vs DEGIRO</Link>,{' '}
+            <Link href="/vergelijking/degiro-vs-bolero" className="text-accent hover:underline">DEGIRO vs Bolero</Link> en{' '}
+            <Link href="/vergelijking/bolero-vs-saxo" className="text-accent hover:underline">Bolero vs Saxo</Link>.
+          </p>
           <Link href="/tools/brokerkosten-calculator" className="text-accent hover:underline">
             → Gebruik onze kostencalculator om het 20-jaar verschil te berekenen
           </Link>

@@ -238,8 +238,11 @@ export default function MeerwaardebelastingUitlegPage() {
 
           <h2>Welke broker kies je?</h2>
           <p>
-            Gezien de nieuwe meerwaardebelasting raden we sterk aan om voor een Belgische broker te kiezen
-            die alles automatisch afhandelt. Zo hoef je nooit zelf berekeningen te maken.
+            Wil je de meerwaardebelasting niet zelf berekenen, dan kijk je naar een broker die ze inhoudt bij verkoop.
+            Je vrijstelling vraag je ook dan zelf terug via je aangifte. Of dat voor jou opweegt tegen hogere orderkosten,
+            hangt af van hoe vaak je verkoopt. Twee brokers naast elkaar, elk met een aparte sectie over de meerwaardebelasting:{' '}
+            <Link href="/vergelijking/bolero-vs-saxo#meerwaardebelasting" className="text-accent underline">Bolero vs Saxo</Link> en{' '}
+            <Link href="/vergelijking/saxo-vs-degiro#meerwaardebelasting" className="text-accent underline">Saxo vs DEGIRO</Link>.
           </p>
           <p>
             Vergelijk alle brokers op hun fiscale afhandeling:{' '}

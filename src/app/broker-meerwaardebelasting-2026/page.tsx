@@ -117,6 +117,11 @@ export default function MeerwaardebelastingPage() {
               1 jan t.e.m. 31 mei 2026 moet iedereen zelf aangeven — ook bij Belgische brokers.
             </span>
           </p>
+          <p className="text-sm text-gray-600 mt-3">
+            Inhouden of zelf aangeven, per paar uitgewerkt:{' '}
+            <Link href="/vergelijking/bolero-vs-saxo#meerwaardebelasting" className="text-accent hover:underline">Bolero vs Saxo</Link> en{' '}
+            <Link href="/vergelijking/saxo-vs-degiro#meerwaardebelasting" className="text-accent hover:underline">Saxo vs DEGIRO</Link>.
+          </p>
           </div>
         </section>
 
