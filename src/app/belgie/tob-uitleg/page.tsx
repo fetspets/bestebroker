@@ -281,7 +281,11 @@ export default function TobUitlegPage() {
             volgens Curvo (3/11/2026), niet door ons nagekeken. Wil je zien wat elke broker nog meer inhoudt (roerende
             voorheffing, meerwaardebelasting)? Zie <Link href="/beste-broker-belgie" className="text-accent hover:underline">brokers
             in België vergeleken</Link> en <Link href="/broker-meerwaardebelasting-2026" className="text-accent hover:underline">wie
-            regelt de meerwaardebelasting</Link>.
+            regelt de meerwaardebelasting</Link>. Twee brokers naast elkaar, met orderkost en taksen samen:{' '}
+            <Link href="/vergelijking/bolero-vs-saxo" className="text-accent hover:underline">Bolero vs Saxo</Link>,{' '}
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent hover:underline">Saxo vs MeDirect</Link>,{' '}
+            <Link href="/vergelijking/saxo-vs-degiro" className="text-accent hover:underline">Saxo vs DEGIRO</Link> en{' '}
+            <Link href="/vergelijking/degiro-vs-bolero" className="text-accent hover:underline">DEGIRO vs Bolero</Link>.
           </p>
         </section>
 

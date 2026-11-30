@@ -287,6 +287,10 @@ export default function SaxoVsMeDirectPage() {
             Meer details: <Link href="/reviews/medirect">review van MeDirect</Link>, <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>{' '}
             en <Link href="/vergelijking/bolero-vs-saxo">Bolero vs Saxo</Link>.
           </p>
+          <p>
+            Kies je voor Saxo? Op <Link href="/belgie/saxo-rekening-openen">Saxo-rekening openen, stap voor stap</Link> lees je
+            wat je nodig hebt, hoe lang het duurt en wat je eerste aankoop kost.
+          </p>
         </div>
 
         <section className="mb-10">

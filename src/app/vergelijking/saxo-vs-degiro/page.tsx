@@ -185,7 +185,7 @@ export default function SaxoVsDegiroPage() {
             <Link href="/broker-meerwaardebelasting-2026">meerwaardebelasting 2026 bij brokers</Link>.
           </p>
 
-          <h2>Meerwaardebelasting: inhouden of zelf aangeven?</h2>
+          <h2 id="meerwaardebelasting">Meerwaardebelasting: inhouden of zelf aangeven?</h2>
           <p>
             Saxo houdt bij elke verkoop met meerwaarde 10% in. Blijft je meerwaarde over het hele jaar onder de vrijstelling van
             €10.000, dan heb je te veel betaald en recupereer je dat via je belastingaangifte. Wil je dat geld niet voorschieten, dan kan je
@@ -209,6 +209,10 @@ export default function SaxoVsDegiroPage() {
           <p>
             Meer details: <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>, <Link href="/reviews/degiro-belgie">review van DEGIRO</Link>{' '}
             en <Link href="/vergelijking/degiro-vs-bolero">DEGIRO vs Bolero</Link>.
+          </p>
+          <p>
+            Kies je voor Saxo? Op <Link href="/belgie/saxo-rekening-openen">Saxo-rekening openen, stap voor stap</Link> lees je
+            wat je nodig hebt, hoe lang het duurt en wat je eerste aankoop kost.
           </p>
         </div>
 
