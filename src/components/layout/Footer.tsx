@@ -60,6 +60,7 @@ export function Footer() {
                 ['/goedkoopste-broker-belgie', 'Goedkoopste broker'],
                 ['/vergelijking/degiro-vs-bolero', 'DEGIRO vs Bolero'],
                 ['/vergelijking/saxo-vs-degiro', 'Saxo vs DEGIRO'],
+                ['/vergelijking/saxo-vs-trade-republic', 'Saxo vs Trade Republic'],
               ].map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className="text-gray-400 hover:text-white transition-colors">{label}</Link>
