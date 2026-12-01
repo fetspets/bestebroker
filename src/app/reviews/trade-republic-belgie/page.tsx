@@ -278,6 +278,7 @@ export default function TradeRepublicReviewPage() {
               { href: '/beste-etf-broker-belgie', label: 'Beste ETF-broker: broker en beurstaks samen' },
               { href: '/belgie/buitenlandse-broker-nbb-aangifte', label: 'NBB-aangifte buitenlandse rekening' },
               { href: '/broker-meerwaardebelasting-2026', label: 'Meerwaardebelasting 2026 — wie regelt het?' },
+              { href: '/vergelijking/saxo-vs-trade-republic', label: 'Saxo vs Trade Republic: kosten, rente en taksen' },
               { href: '/beste-broker-belgie', label: 'Alle brokers vergelijken — beste keuze?' },
             ].map(({ href, label }) => (
               <Link key={href} href={href} className="card hover:shadow-md transition-shadow group">

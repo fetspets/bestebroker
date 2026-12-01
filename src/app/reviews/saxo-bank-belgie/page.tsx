@@ -280,7 +280,8 @@ export default function SaxoReviewPage() {
             met de inhouding zonder vrijstelling. Vergelijk met{' '}
             <Link href="/vergelijking/bolero-vs-saxo" className="text-accent underline">Bolero vs Saxo</Link>,{' '}
             <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">MeDirect vs Saxo</Link> of{' '}
-            <Link href="/vergelijking/saxo-vs-degiro" className="text-accent underline">Saxo vs DEGIRO</Link>.
+            <Link href="/vergelijking/saxo-vs-degiro" className="text-accent underline">Saxo vs DEGIRO</Link>{' '}
+            of <Link href="/vergelijking/saxo-vs-trade-republic" className="text-accent underline">Saxo vs Trade Republic</Link>.
             Dit is algemene informatie, geen persoonlijk advies.
           </p>
         </div>
@@ -324,6 +325,7 @@ export default function SaxoReviewPage() {
               { href: '/vergelijking/bolero-vs-saxo', label: 'Bolero vs Saxo', sub: 'KBC-dochter vs Deense bank' },
               { href: '/vergelijking/saxo-vs-medirect', label: 'Saxo vs MeDirect', sub: 'AutoInvest vs gratis ETF’s' },
               { href: '/vergelijking/saxo-vs-degiro', label: 'Saxo vs DEGIRO', sub: 'Alles ingehouden vs zelf aangeven' },
+              { href: '/vergelijking/saxo-vs-trade-republic', label: 'Saxo vs Trade Republic', sub: '€1 per order en rente vs itsme en gezamenlijke rekening' },
               { href: '/beste-etf-broker-belgie', label: 'Beste ETF-broker', sub: 'Broker en beurstaks samen' },
             ].map(({ href, label, sub }) => (
               <Link key={href} href={href} className="card hover:shadow-md transition-shadow group">

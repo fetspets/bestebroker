@@ -264,8 +264,9 @@ export default function SaxoRekeningOpenenPage() {
             zwaar door; MeDirect rekent €0 op ETF&apos;s. Wil je fracties of een kinderrekening, dan kan dat bij Saxo niet.
             Vergelijk eerst:{' '}
             <Link href="/vergelijking/bolero-vs-saxo" className="text-accent underline">Bolero vs Saxo</Link>,{' '}
-            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect</Link> of{' '}
-            <Link href="/vergelijking/saxo-vs-degiro" className="text-accent underline">Saxo vs DEGIRO</Link>.
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect</Link>,{' '}
+            <Link href="/vergelijking/saxo-vs-degiro" className="text-accent underline">Saxo vs DEGIRO</Link> of{' '}
+            <Link href="/vergelijking/saxo-vs-trade-republic" className="text-accent underline">Saxo vs Trade Republic</Link>.
             Dit is algemene informatie, geen persoonlijk advies.
           </p>
         </div>
