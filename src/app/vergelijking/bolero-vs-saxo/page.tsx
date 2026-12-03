@@ -41,6 +41,7 @@ const BRON = {
   boleroOptOut: 'https://www.bolero.be/nl/lp/meerwaardebelasting/bronheffing-en-opt-out',
   boleroVrijstelling: 'https://www.bolero.be/nl/lp/meerwaardebelasting/vrijstelling-en-minderwaarde',
   saxoMwb: 'https://www.home.saxo/nl-be/campaigns/meerwaardebelasting-arizona-regering',
+  saxoTarieven: 'https://www.home.saxo/nl-be/rates-and-conditions/commissions-charges-and-margin-schedule',
   saxoOverstap: 'https://www.home.saxo/nl-be/accounts/switch-to-saxo',
 }
 
@@ -73,39 +74,44 @@ const groteOrders = [2500, 10000, 25000, 50000, 62500, 70000]
 const eur = (n: number) => `€${n.toFixed(2).replace('.', ',')}`
 
 // Rekenvoorbeeld per beleggersprofiel: makelaarsloon voor één jaar, berekend uit brokers.ts (zonder beurstaks, zonder verkopen).
-type Profiel = { naam: string; wat: string; bolero: number; saxo: number; saxoUitleg: string }
+// Amerikaanse aandelen: Bolero $5 per order tot $1.000 (KBC-persbericht 11/06/2025), Saxo 0,08% met minimum $1 (Saxo nl-be, 03/12/2026).
+const BOLERO_VS_TOT_1000 = 5
+const saxoVs = (bedrag: number) => Math.max(1, bedrag * 0.0008)
+const usd = (n: number) => `$${n.toFixed(2).replace('.', ',')}`
+type Profiel = { naam: string; wat: string; bolero: number; saxo: number; saxoUitleg: string; munt?: 'usd' }
 const profielen: Profiel[] = [
   {
-    naam: 'De starter',
-    wat: '€150 per maand in 1 ETF',
-    bolero: 12 * transactiekost(bolero.fees, 150),
-    saxo: 12 * Math.min(saxo.fees.autoinvestMonthly ?? Infinity, transactiekost(saxo.fees, 150)),
+    naam: 'Maandelijks in één ETF',
+    wat: '€100 per maand in 1 ETF op Euronext',
+    bolero: 12 * transactiekost(bolero.fees, 100),
+    saxo: 12 * Math.min(saxo.fees.autoinvestMonthly ?? Infinity, transactiekost(saxo.fees, 100)),
     saxoUitleg: 'AutoInvest of losse order',
   },
   {
-    naam: 'De spreider',
-    wat: '€300 per maand, verdeeld over 3 ETF’s van €100',
-    bolero: 12 * 3 * transactiekost(bolero.fees, 100),
-    saxo: 12 * Math.min(saxo.fees.autoinvestMonthly ?? Infinity, 3 * transactiekost(saxo.fees, 100)),
-    saxoUitleg: 'AutoInvest: één vaste kost voor alle ETF’s',
-  },
-  {
-    naam: 'De aandelenkoper',
-    wat: '2 aandelenorders van €1.500 per maand op Euronext',
-    bolero: 12 * 2 * aandelenKost(bolero.fees, 1500),
-    saxo: 12 * 2 * aandelenKost(saxo.fees, 1500),
+    naam: 'Twee keer per jaar een grotere som',
+    wat: '2 × per jaar €5.000 in ETF’s op Euronext',
+    bolero: 2 * transactiekost(bolero.fees, 5000),
+    saxo: 2 * transactiekost(saxo.fees, 5000),
     saxoUitleg: 'losse orders, 0,08% met minimum €2',
   },
   {
-    naam: 'De jaarlijkse belegger',
-    wat: '1 order van €12.000 per jaar',
-    bolero: aandelenKost(bolero.fees, 12000),
-    saxo: aandelenKost(saxo.fees, 12000),
-    saxoUitleg: 'losse order',
+    naam: 'Losse aandelen op Euronext Brussel',
+    wat: '6 aandelenorders per jaar van €2.000',
+    bolero: 6 * aandelenKost(bolero.fees, 2000),
+    saxo: 6 * aandelenKost(saxo.fees, 2000),
+    saxoUitleg: '0,08% met minimum €2',
   },
   {
-    naam: 'De grote eenmalige order',
-    wat: '1 order van €65.000',
+    naam: 'Amerikaanse aandelen',
+    wat: '6 orders per jaar van $1.000 op NYSE of Nasdaq',
+    bolero: 6 * BOLERO_VS_TOT_1000,
+    saxo: 6 * saxoVs(1000),
+    saxoUitleg: '0,08% met minimum $1, plus wisselkoerskost',
+    munt: 'usd',
+  },
+  {
+    naam: 'Eén grote order',
+    wat: '1 order van €65.000 op Euronext',
     bolero: aandelenKost(bolero.fees, 65000),
     saxo: aandelenKost(saxo.fees, 65000),
     saxoUitleg: 'losse order, niveau Bronze',
@@ -158,8 +164,8 @@ const bronnen: Bron[] = [
   { staaft: 'Transactiekosten, bewaarloon en overdracht Bolero', label: 'Bolero, tarievenlijst S101, geldig vanaf 11/06/2025 (gelezen 22/10/2026)', href: BRON.boleroTarieven },
   { staaft: 'Tarief tot $1.000 op Amerikaanse beurzen, Bolero', label: 'KBC, persbericht Bolero-tarieven, 11/06/2025 (gelezen 06/11/2026)', href: BRON.boleroPers },
   { staaft: 'Spaarplan, taksen, bescherming en securities lending Bolero', label: 'Curvo, Bolero review, 08/10/2026 (gelezen 22/10/2026)', href: BRON.boleroReview },
-  { staaft: 'Transactiekosten, niveaus, bewaarloon, openen en toezicht Saxo', label: 'Saxo België, individuele rekening (gelezen 06/11/2026)', href: BRON.saxoRekening },
-  { staaft: 'AutoInvest-kost Saxo', label: 'Saxo België, AutoInvest (gelezen 22/10/2026)', href: BRON.saxoAutoInvest },
+  { staaft: 'Transactiekosten, niveaus, bewaarloon, openen en toezicht Saxo', label: 'Saxo België, individuele rekening (gelezen 03/12/2026)', href: BRON.saxoRekening },
+  { staaft: 'AutoInvest-kost Saxo', label: 'Saxo België, AutoInvest (gelezen 03/12/2026)', href: BRON.saxoAutoInvest },
   { staaft: 'Selectie ETF’s bij AutoInvest', label: 'Test-Aankoop, verwijzing naar artikel van 15/05/2025 op deze pagina (gelezen 06/11/2026; het aanbod kan intussen gewijzigd zijn)', href: BRON.autoInvestTA },
   { staaft: 'Overdrachtkost, securities lending, bescherming en hele stuks bij AutoInvest, Saxo', label: 'Curvo, Saxo Bank review, 03/09/2026 (gelezen 22/10/2026)', href: BRON.saxoReview },
   { staaft: 'Rekening openen, itsme, overdrachtkosten beide', label: 'Curvo, Bolero vs Saxo Bank, 03/09/2026 (gelezen 06/11/2026)', href: BRON.vergelijkingCurvo },
@@ -169,6 +175,7 @@ const bronnen: Bron[] = [
   { staaft: 'Saxo houdt standaard in; opt-out-keuze geldt in principe voor het volledige jaar; vrijstelling terugvorderen via de aangifte', label: 'Saxo België, meerwaardebelasting (FAQ op basis van info van 31/03/2026, gelezen 24/11/2026)', href: BRON.saxoMwb },
   { staaft: 'Storting bij AutoInvest en Bolero-spaarplan', label: 'Curvo, ETF-spaarplannen in België, 27/07/2026 (gelezen 22/10/2026)', href: BRON.spaarplannen },
   { staaft: 'Overstappen naar Saxo: kosten van de vorige bank vergoed tot €1.000 als transactietegoed, 1 tot 2 maanden (buitenland 3 tot 6), effecten onderweg niet verkopen', label: 'Saxo België, overstappen naar Saxo (gelezen 03/12/2026)', href: BRON.saxoOverstap },
+  { staaft: 'Wisselkoerskost Saxo: middenkoers plus of min 0,25%', label: 'Saxo België, commissies, kosten en margeschema (gelezen 03/12/2026)', href: BRON.saxoTarieven },
   ...saxo.veiligheid!.sancties.map(s => ({ staaft: 'Boete Saxo', label: `${s.bron.label} (gelezen 23/10/2026)`, href: s.bron.href })),
 ]
 
@@ -308,7 +315,7 @@ export default function BoleroVsSaxoPage() {
           <h2 id="profielen" className="font-display text-xl font-bold text-primary mb-2">Rekenvoorbeeld: welk beleggersprofiel ben jij?</h2>
           <p className="text-sm text-gray-600 mb-4">
             Wat je in een jaar aan makelaarsloon betaalt, hangt minder af van hoeveel je belegt dan van hoe je het doet: hoeveel orders,
-            hoeveel verschillende ETF’s, en hoe groot elke order is. Vijf voorbeelden, berekend met de tarieven uit de tabel hierboven.
+            hoeveel verschillende ETF’s, en hoe groot elke order is. Vijf voorbeelden, berekend met de tarieven uit de vergelijkingstabel.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm table-fixed break-words hyphens-auto">
@@ -326,9 +333,9 @@ export default function BoleroVsSaxoPage() {
                       <span className="block font-medium text-gray-700">{p.naam}</span>
                       <span className="block text-xs font-normal text-gray-500">{p.wat}</span>
                     </th>
-                    <td className={`py-2.5 text-center align-top ${p.bolero < p.saxo ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>{eur(p.bolero)}</td>
+                    <td className={`py-2.5 text-center align-top ${p.bolero < p.saxo ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>{p.munt === 'usd' ? usd(p.bolero) : eur(p.bolero)}</td>
                     <td className={`py-2.5 text-center align-top ${p.saxo < p.bolero ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>
-                      {eur(p.saxo)}
+                      {p.munt === 'usd' ? usd(p.saxo) : eur(p.saxo)}
                       <span className="block text-xs font-normal text-gray-500">{p.saxoUitleg}</span>
                     </td>
                   </tr>
@@ -337,8 +344,11 @@ export default function BoleroVsSaxoPage() {
             </table>
           </div>
           <p className="text-xs text-gray-400 mt-3">
-            Makelaarsloon voor aankopen op Euronext, zonder beurstaks (bij beide gelijk) en zonder verkopen. Saxo op niveau Bronze.
-            Bij AutoInvest en bij Bolero koop je enkel hele stuks: de ETF-prijs moet onder je maandbedrag per ETF liggen.
+            Makelaarsloon per jaar voor aankopen, zonder beurstaks (bij beide gelijk) en zonder verkopen. Saxo op niveau Bronze.
+            Amerikaanse aandelen in dollar; daar komt bij Saxo een wisselkoerskost van 0,25% bij als je euro’s omzet (die van Bolero
+            vergelijken we hier niet). Bij AutoInvest en bij Bolero koop je enkel hele stuks: de ETF-prijs moet onder je maandbedrag liggen.
+            Tarieven Saxo nagelezen op 03/12/2026. Tarieven Bolero uit de tarievenlijst S101 (geldig vanaf 11/06/2025, gelezen 22/10/2026)
+            en het KBC-persbericht (gelezen 06/11/2026); bolero.be konden we op 03/12/2026 niet opnieuw openen.
             Rekenvoorbeeld, geen advies.
           </p>
 
