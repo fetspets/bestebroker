@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { KrososBlok } from '@/components/partners/KrososBlok'
+import { Bronnen, articleJsonLd } from '@/components/ui/Bronnen'
+import { mwbBronnen, MWB_NAGEKEKEN } from '@/data/mwbBronnen'
 
 export const metadata: Metadata = {
   title: 'Meerwaardebelasting 2026 — Alles voor Belgische beleggers',
@@ -59,7 +61,7 @@ const faqJsonLd = {
       name: 'Wat als ik meerdere brokers gebruik?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'De €10.000 vrijstelling geldt voor al je transacties samen, niet per broker. Als je meerdere brokers gebruikt, moet je zelf (of via een boekhouder) de totale meerwaarde berekenen en aangeven als je ook bij buitenlandse brokers belegt.',
+        text: 'De €10.000 vrijstelling geldt voor al je transacties samen, niet per broker. Elke Belgische broker houdt apart 10% in op zijn eigen verkopen, zonder vrijstelling. In je aangifte breng je alles samen: daar krijg je de vrijstelling en trek je verliezen af. Meerwaarden bij een broker die niets inhoudt, geef je daar zelf aan.',
       },
     },
   ],
@@ -75,6 +77,19 @@ export default function MeerwaardebelastingUitlegPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            articleJsonLd({
+              headline: 'Meerwaardebelasting 2026 — Alles wat Belgische beleggers moeten weten',
+              description: 'Wat de meerwaardebelasting 2026 is, hoe de €10.000 vrijstelling werkt en wat je broker wel en niet voor je regelt.',
+              url: 'https://www.bestebroker.be/belgie/meerwaardebelasting-2026-uitleg',
+              dateModified: MWB_NAGEKEKEN,
+            }),
+          ),
+        }}
+      />
 
       <div className="section-container py-10">
         <BreadcrumbNav items={[{ label: 'België', href: '/belgie/tob-uitleg' }, { label: 'Meerwaardebelasting 2026' }]} />
@@ -88,7 +103,7 @@ export default function MeerwaardebelastingUitlegPage() {
             We leggen uit wat het precies betekent, hoeveel je betaalt, welke vrijstellingen gelden
             en hoe je broker dit (al dan niet) regelt.
           </p>
-          <LastUpdated date="2026-04-01" />
+          <LastUpdated date={MWB_NAGEKEKEN} />
         </header>
 
         {/* Kernpunten */}
@@ -102,8 +117,8 @@ export default function MeerwaardebelastingUitlegPage() {
             <p className="text-sm text-gray-600">Jaarlijkse vrijstelling per persoon</p>
           </div>
           <div className="card text-center">
-            <p className="text-xl font-bold text-primary mb-1">Automatisch</p>
-            <p className="text-sm text-gray-600">Bij Belgische brokers (Saxo, Bolero, MeDirect)</p>
+            <p className="text-xl font-bold text-primary mb-1">Ingehouden</p>
+            <p className="text-sm text-gray-600">Bij Belgische brokers; de vrijstelling vraag je zelf terug</p>
           </div>
         </div>
 
@@ -159,8 +174,10 @@ export default function MeerwaardebelastingUitlegPage() {
             <li>✅ Aandelen (Belgisch en buitenlands)</li>
             <li>✅ ETFs en indexfondsen</li>
             <li>✅ Obligaties</li>
-            <li>✅ Cryptomunten</li>
-            <li>✅ Opties en derivaten</li>
+            <li>✅ Crypto-activa</li>
+            <li>✅ Goud als belegging</li>
+            <li>✅ Bepaalde derivaten</li>
+            <li>✅ Levensverzekeringen tak 21, 23 en 44</li>
             <li>❌ Vastgoed (daar geldt een aparte regeling)</li>
             <li>❌ Dividenden (belast via roerende voorheffing 30%)</li>
             <li>❌ Rente-inkomsten (belast via roerende voorheffing)</li>
@@ -173,19 +190,19 @@ export default function MeerwaardebelastingUitlegPage() {
 
           <h3>✅ Belgische brokers — automatische inhouding</h3>
           <p>
-            Belgische brokers houden de meerwaardebelasting automatisch in bij verkoop en storten dit door
-            aan de belastingdienst. Jij moet niets extra doen:
+            Belgische brokers houden de meerwaardebelasting sinds 1 juni 2026 in bij verkoop en storten ze door
+            aan de belastingdienst. Uitzetten (opt-out) kan; dan geef je alles zelf aan. Zo doen het:
           </p>
           <ul>
-            <li><strong>Saxo Bank</strong> — volledig automatisch, inclusief meerwaardebelasting</li>
-            <li><strong>Bolero</strong> — automatisch vanaf 1 juni 2026 (controleer actuele datum)</li>
-            <li><strong>MeDirect</strong> — automatisch (verifieer status voor 2026)</li>
-            <li><strong>Keytrade Bank</strong> — automatisch</li>
+            <li><strong>Saxo Bank</strong> — houdt in bij verkoop; verkopen van januari tot mei 2026 later alsnog</li>
+            <li><strong>Bolero</strong> — houdt in bij verkoop (niet op crypto)</li>
+            <li><strong>MeDirect</strong> — houdt in bij verkoop</li>
+            <li><strong>Keytrade Bank</strong> — houdt in bij verkoop</li>
           </ul>
           <p>
-            Let op: de vrijstelling van €10.000 houdt je broker bij <em>per transactie via jouw account</em>.
-            Als je bij meerdere Belgische brokers belegt, heb je kans dat de vrijstelling dubbel wordt
-            toegepast. De eindafrekening via de belastingaangifte corrigeert dit.
+            Let op: je broker houdt 10% in op de <em>volledige</em> meerwaarde, zonder rekening te houden met je
+            vrijstelling van €10.000 of met je verliezen. Die verreken je zelf in je belastingaangifte; wat te veel is
+            ingehouden, krijg je zo terug. Dat geldt ook als je bij meerdere Belgische brokers belegt.
           </p>
 
           <h3>❌ Buitenlandse brokers — zelf aangifte doen</h3>
@@ -217,13 +234,10 @@ export default function MeerwaardebelastingUitlegPage() {
           </p>
           <ul>
             <li>Je verkoopt zelden (soms jaren niet) → weinig gerealiseerde meerwaarden</li>
-            <li>De vrijstelling van €10.000/jaar dekt de meeste kleine beleggers volledig</li>
-            <li>Bij rebalancering of opname in pensioen: plan je verkopen om de vrijstelling optimaal te benutten</li>
+            <li>Realiseer je in een jaar minder dan €10.000 meerwaarde, dan betaal je na je aangifte niets</li>
+            <li>Bij rebalancering of opname: de vrijstelling geldt per jaar, dus verkopen gespreid over meerdere jaren
+              kunnen elk jaar onder de vrijstelling vallen</li>
           </ul>
-          <p>
-            Praktische tip: overweeg je meerwaarden te spreiden over meerdere jaren om de vrijstelling
-            elk jaar optimaal te benutten.
-          </p>
 
           <h2>Meerwaardebelasting en TOB — niet verwarren</h2>
           <p>
@@ -251,6 +265,8 @@ export default function MeerwaardebelastingUitlegPage() {
             </Link>.
           </p>
         </div>
+
+        <Bronnen bronnen={mwbBronnen} nagekeken={MWB_NAGEKEKEN} datumPerBron />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
