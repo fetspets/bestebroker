@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { KrososBlok } from '@/components/partners/KrososBlok'
+import { Bronnen, articleJsonLd } from '@/components/ui/Bronnen'
+import { mwbBronnen, MWB_NAGEKEKEN } from '@/data/mwbBronnen'
 
 export const metadata: Metadata = {
   title: 'Meerwaardebelasting in België — Uitleg voor Beleggers 2026',
@@ -34,12 +36,12 @@ const faqJsonLd = {
     {
       '@type': 'Question',
       name: 'Kan ik verliezen verrekenen met de meerwaardebelasting?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Ja. Gerealiseerde verliezen kunnen worden verrekend met gerealiseerde winsten binnen hetzelfde belastingjaar.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Ja, maar enkel binnen hetzelfde jaar: gerealiseerde verliezen mag je aftrekken van gerealiseerde winsten uit datzelfde jaar. Overdragen naar een volgend jaar kan niet. De bank houdt bij de inhouding geen rekening met je verliezen; je trekt ze af in je aangifte.' },
     },
     {
       '@type': 'Question',
       name: 'Moet ik de meerwaardebelasting zelf aangeven?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Belgische brokers (Saxo, Bolero) houden de 10% automatisch in bij verkoop (vanaf 1 juni 2026). De €10.000 vrijstelling en eventuele carry-forward moet je echter altijd zelf claimen via de jaarlijkse belastingaangifte. Bij buitenlandse brokers (DEGIRO, Trade Republic) ben je ook voor de berekening en betaling zelf verantwoordelijk.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Belgische brokers (zoals Saxo en Bolero) houden de 10% in bij verkoop sinds 1 juni 2026, tenzij je kiest voor opt-out. De €10.000 vrijstelling en een eventuele overgedragen vrijstelling vraag je altijd zelf aan via je belastingaangifte. Bij DEGIRO, en bij een oude Duitse rekening van Trade Republic, bereken en geef je de meerwaarde zelf aan. Verkopen van 1 januari tot 31 mei 2026: het verschilt per bank of die later werden ingehouden.' },
     },
   ],
 }
@@ -48,6 +50,19 @@ export default function MeerwaardebelastingBrokerPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            articleJsonLd({
+              headline: 'Meerwaardebelasting in België — alles wat beleggers moeten weten',
+              description: 'De Belgische meerwaardebelasting van 10%: vrijstelling, verliezen, welke activa, wat je broker inhoudt en wat je zelf aangeeft.',
+              url: 'https://www.bestebroker.be/belgie/meerwaardebelasting-broker',
+              dateModified: MWB_NAGEKEKEN,
+            }),
+          ),
+        }}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ label: 'België fiscaal', href: '/beste-broker-belgie' }, { label: 'Meerwaardebelasting' }])) }} />
 
       <div className="section-container py-10">
@@ -58,11 +73,10 @@ export default function MeerwaardebelastingBrokerPage() {
             Meerwaardebelasting in België — alles wat beleggers moeten weten
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mb-4">
-            Vanaf 2026 betalen Belgische beleggers 10% belasting op gerealiseerde vermogenswinsten boven
+            Sinds 1 januari 2026 betalen Belgische beleggers 10% belasting op gerealiseerde vermogenswinsten boven
             €10.000 per jaar. Wij leggen uit hoe het werkt, wat je zelf moet doen en welke broker dit automatisch regelt.
           </p>
-          <LastUpdated date="2026-04-01" />
-          <p className="text-xs text-orange-600 mt-1">⚠ De wetgeving is nog in finalisatiefase. Controleer altijd de meest recente officiële bronnen.</p>
+          <LastUpdated date={MWB_NAGEKEKEN} />
         </header>
 
         {/* Key facts */}
@@ -70,7 +84,7 @@ export default function MeerwaardebelastingBrokerPage() {
           {[
             { label: 'Tarief', value: '10%', sub: 'op netto vermogenswinst' },
             { label: 'Vrijstelling', value: '€10.000', sub: 'per persoon per jaar' },
-            { label: 'Inwerkingtreding', value: '2026', sub: 'exacte datum nog te bevestigen' },
+            { label: 'Geldt sinds', value: '1/1/2026', sub: 'wet van 6 april 2026, met terugwerkende kracht' },
           ].map(({ label, value, sub }) => (
             <div key={label} className="card text-center">
               <p className="text-3xl font-bold text-accent font-display">{value}</p>
@@ -95,7 +109,8 @@ export default function MeerwaardebelastingBrokerPage() {
           <h2>De vrijstelling van €10.000</h2>
           <p>
             De eerste €10.000 aan netto vermogenswinst per jaar per persoon is vrijgesteld.
-            Twee partners met elk een eigen rekening kunnen elk €10.000 vrijstelling benutten.
+            Gehuwden hebben elk een eigen vrijstelling; volgens Argenta geldt dat bij een gemeenschapsstelsel ook als de
+            rekening op naam van één partner staat.
           </p>
 
           <h3>Rekenvoorbeeld</h3>
@@ -129,9 +144,9 @@ export default function MeerwaardebelastingBrokerPage() {
 
           <h2>Verliesverrekening</h2>
           <p>
-            Gerealiseerde verliezen kunnen worden verrekend met gerealiseerde winsten <strong>binnen
-            hetzelfde belastingjaar</strong>. Verliezen overdragen naar een volgend jaar is (in het huidige
-            voorstel) niet mogelijk.
+            Gerealiseerde verliezen mag je aftrekken van gerealiseerde winsten <strong>binnen
+            hetzelfde inkomstenjaar</strong>. Verliezen overdragen naar een volgend jaar kan niet. Je broker houdt
+            bij de inhouding geen rekening met je verliezen: je trekt ze af in je aangifte.
           </p>
 
           <h2>Welke assets vallen eronder?</h2>
@@ -140,15 +155,19 @@ export default function MeerwaardebelastingBrokerPage() {
             <li>✅ Accumulerende ETFs</li>
             <li>✅ Distribuerende ETFs</li>
             <li>✅ Obligaties (de meerwaarde, niet de rente)</li>
-            <li>❓ Cryptomunten — nog te bevestigen in definitieve wetgeving</li>
-            <li>❌ Vastgoed — valt onder ander stelsel</li>
+            <li>✅ Fondsen</li>
+            <li>✅ Crypto-activa</li>
+            <li>✅ Goud als belegging</li>
+            <li>✅ Bepaalde derivaten</li>
+            <li>✅ Levensverzekeringen tak 21, 23 en 44</li>
+            <li>❌ Vastgoed — valt onder een ander stelsel</li>
           </ul>
 
           <h2>Welke broker regelt dit voor mij?</h2>
           <p>
-            Belgische brokers zoals <strong>Saxo Bank</strong> en <strong>Bolero</strong> (v.a. juni 2026)
-            houden de meerwaardebelasting automatisch in bij elke verkoop — net zoals ze TOB inhouden.
-            Jij hoeft niets te doen.
+            Belgische brokers zoals <strong>Saxo Bank</strong> en <strong>Bolero</strong> houden sinds 1 juni 2026
+            de meerwaardebelasting in bij elke verkoop, net zoals ze de TOB inhouden. Uitzetten (opt-out) kan; dan geef je
+            alles zelf aan. Ook met inhouding vraag je je vrijstelling zelf terug via je aangifte.
           </p>
           <p>
             <strong>DEGIRO</strong> doet dit niet: jij bent dan zelf verantwoordelijk voor de berekening en aangifte in de
@@ -167,7 +186,8 @@ export default function MeerwaardebelastingBrokerPage() {
             <p className="text-orange-900 leading-relaxed">
               Belgische banken en brokers houden de taks pas automatisch in vanaf <strong>1 juni 2026</strong>. Voor
               verkopen tussen 1 januari en 31 mei 2026 verschilt het per bank: Saxo zou die later alsnog inhouden
-              (eind van de zomer, volgens de Saxo-FAQ van 31/03/2026), Argenta houdt niets in voor die periode
+              (eind van de zomer, volgens de Saxo-FAQ van 31/03/2026), Belfius stuurde zijn klanten midden 2026 een brief
+              om de taks voor die periode te betalen (Belfius, 15/06/2026), en Argenta houdt niets in voor die periode
               (Argenta, 23/04/2026). Kijk in je jaaroverzicht na wat er voor jou werd ingehouden; wat niet werd
               ingehouden, geef je zelf aan.
             </p>
@@ -205,20 +225,16 @@ export default function MeerwaardebelastingBrokerPage() {
 
           <h2>Geldt de meerwaardebelasting ook voor crypto?</h2>
           <p>
-            Ja. In de definitieve wetgeving (goedgekeurd op <strong>3 april 2026</strong>) vallen
-            crypto-activa expliciet onder de meerwaardebelasting van 10%. De vrijstelling van
-            €10.000 geldt ook hier.
+            Ja. Crypto-activa vallen onder de meerwaardebelasting van 10% (Belfius, 15/06/2026). De vrijstelling van
+            €10.000 geldt voor al je financiële activa samen, crypto inbegrepen.
           </p>
           <p>
-            Praktisch verschil met effecten: <strong>geen enkele cryptobeurs of -broker voorziet
-            momenteel automatische bronheffing</strong> voor Belgische klanten. Je bent dus altijd
-            zelf verantwoordelijk voor het berekenen en aangeven van cryptomeerwaarden — ook na 1 juni 2026.
-          </p>
-          <p className="text-sm text-gray-500">
-            Let op: cryptoverliezen zijn verrekenbaar met cryptowinsten binnen hetzelfde belastingjaar,
-            maar <em>niet</em> met verliezen op gewone effecten (en omgekeerd).
+            Praktisch verschil met effecten: op crypto wordt de taks vaak niet ingehouden. Bolero bijvoorbeeld houdt op
+            crypto geen meerwaardebelasting in. Kijk bij je cryptoplatform na wat het doet; wat niet is ingehouden, geef je zelf aan.
           </p>
         </div>
+
+        <Bronnen bronnen={mwbBronnen} nagekeken={MWB_NAGEKEKEN} datumPerBron />
 
         <nav className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[

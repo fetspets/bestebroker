@@ -4,6 +4,8 @@ import { brokers } from '@/data/brokers'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav } from '@/components/layout/BreadcrumbNav'
 import { KrososBlok } from '@/components/partners/KrososBlok'
+import { Bronnen, articleJsonLd } from '@/components/ui/Bronnen'
+import { mwbBronnen, MWB_NAGEKEKEN } from '@/data/mwbBronnen'
 
 export const metadata: Metadata = {
   title: 'Meerwaardebelasting en Brokers 2026 — Wie regelt het automatisch?',
@@ -35,7 +37,7 @@ const faqJsonLd = {
       name: 'Hoeveel bedraagt de vrijstelling voor de meerwaardebelasting?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'De jaarlijkse vrijstelling bedraagt €10.000 per persoon. Op de winst boven dit bedrag betaal je 10% belasting. Verliezen kunnen worden verrekend.',
+        text: 'De jaarlijkse vrijstelling bedraagt €10.000 per persoon. Op de winst boven dit bedrag betaal je 10% belasting. Verliezen mag je aftrekken van meerwaarden uit hetzelfde jaar; overdragen naar een volgend jaar kan niet. Een Belgische bank houdt bij verkoop 10% in zonder rekening te houden met je vrijstelling: die vraag je terug via je aangifte.',
       },
     },
     {
@@ -53,6 +55,19 @@ export default function MeerwaardebelastingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            articleJsonLd({
+              headline: 'Meerwaardebelasting 2026 en brokers — wie regelt het voor jou?',
+              description: 'Welke Belgische broker de meerwaardebelasting van 10% inhoudt, wat je zelf nog moet doen en wat er gebeurt met verkopen van januari tot mei 2026.',
+              url: 'https://www.bestebroker.be/broker-meerwaardebelasting-2026',
+              dateModified: MWB_NAGEKEKEN,
+            }),
+          ),
+        }}
+      />
 
       <div className="section-container py-10">
         <BreadcrumbNav items={[{ label: 'Beste broker België', href: '/beste-broker-belgie' }, { label: 'Meerwaardebelasting 2026' }]} />
@@ -62,22 +77,22 @@ export default function MeerwaardebelastingPage() {
             Meerwaardebelasting 2026 en brokers — wie regelt het voor jou?
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mb-4">
-            In 2026 voert België een vermogenswinstaanslag in van 10% op financiële meerwaarden boven €10.000/jaar.
-            Dit verandert de vergelijking tussen Belgische en buitenlandse brokers fundamenteel.
+            Sinds 1 januari 2026 betaal je in België 10% op financiële meerwaarden boven €10.000 per jaar.
+            Of je broker die taks inhoudt of jij ze zelf aangeeft, is nu een echt verschil tussen Belgische en buitenlandse brokers.
           </p>
-          <LastUpdated date="2026-04-01" />
+          <LastUpdated date={MWB_NAGEKEKEN} />
         </header>
 
         {/* Broker table */}
         <section className="mb-10 card">
           <h2 className="font-display text-xl font-bold text-primary mb-4">Welke broker regelt de meerwaardebelasting?</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-sm table-fixed break-words hyphens-auto" lang="nl-BE">
               <thead className="text-left border-b border-gray-100">
                 <tr>
-                  <th className="pb-3 font-semibold">Broker</th>
-                  <th className="pb-3 font-semibold">Type</th>
-                  <th className="pb-3 font-semibold text-center">MWB automatisch</th>
+                  <th className="pb-3 font-semibold w-[28%]">Broker</th>
+                  <th className="pb-3 font-semibold w-[22%]">Type</th>
+                  <th className="pb-3 font-semibold text-center w-[18%]">Inhouding</th>
                   <th className="pb-3 font-semibold">Opmerking</th>
                 </tr>
               </thead>
@@ -113,8 +128,9 @@ export default function MeerwaardebelastingPage() {
             <span className="flex-shrink-0">⚠</span>
             <span>
               <strong>Let op:</strong> de €10.000 vrijstelling wordt <em>niet automatisch</em> verrekend
-              bij bronheffing. Claim dit zelf via de belastingaangifte. Meerwaarden van
-              1 jan t.e.m. 31 mei 2026 moet iedereen zelf aangeven — ook bij Belgische brokers.
+              bij de inhouding. Je vraagt ze zelf terug via je belastingaangifte. Voor verkopen van
+              1 januari t.e.m. 31 mei 2026 verschilt het per bank: Belfius stuurde een brief om te betalen,
+              Saxo houdt later alsnog in, Argenta hield niets in. Wat niet is ingehouden, geef je zelf aan.
             </span>
           </p>
           <p className="text-sm text-gray-600 mt-3">
@@ -144,7 +160,7 @@ export default function MeerwaardebelastingPage() {
             <li>Te betalen: 10% × €25.000 = <strong>€2.500</strong></li>
           </ul>
 
-          <h3>Waarom kies je best een broker die dit automatisch regelt?</h3>
+          <h3>Wat als je broker niets inhoudt?</h3>
           <p>
             Als je belegt via een broker die de belasting niet inhoudt (bv. DEGIRO, of een oude Duitse rekening bij Trade Republic), ben jij verantwoordelijk voor:
           </p>
@@ -155,8 +171,9 @@ export default function MeerwaardebelastingPage() {
             <li>Betaling van de belasting</li>
           </ul>
           <p>
-            Belgische brokers houden de taks automatisch voor je in. De vrijstelling van €10.000 vraag je wel altijd zelf aan in
-            je aangifte.
+            Belgische brokers houden de taks bij verkoop voor je in, tenzij je kiest voor opt-out. Ze houden 10% in op de volledige
+            meerwaarde, zonder je vrijstelling of verliezen mee te tellen. De vrijstelling van €10.000 vraag je dus altijd zelf aan
+            in je aangifte; wat te veel is ingehouden, krijg je zo terug.
           </p>
 
           <p>
@@ -179,7 +196,9 @@ export default function MeerwaardebelastingPage() {
 
           <h3>Geldt de vrijstelling per persoon of per huishouden?</h3>
           <p>
-            Per persoon. Twee partners kunnen elk €10.000 vrijstelling claimen als ze elk een eigen rekening hebben.
+            Per persoon. Gehuwden hebben elk een eigen vrijstelling van €10.000. Volgens Argenta geldt dat bij een
+            gemeenschapsstelsel ook als de rekening op naam van één partner staat. Voorbeelden voor koppels staan in{' '}
+            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent hover:underline">belastingvrij verkopen vóór 31 december</Link>.
           </p>
 
           <h3>Telt een niet-gerealiseerde meerwaarde mee?</h3>
@@ -195,6 +214,8 @@ export default function MeerwaardebelastingPage() {
             is €5.000 extra: wie vijf jaar niets realiseert, komt op een vrijstelling van €15.000.
           </p>
         </div>
+
+        <Bronnen bronnen={mwbBronnen} nagekeken={MWB_NAGEKEKEN} datumPerBron />
 
         {/* Related links */}
         <nav className="grid grid-cols-1 sm:grid-cols-2 gap-4">
