@@ -14,7 +14,7 @@ const bolero = getBrokerById('bolero')!
 const saxo = getBrokerById('saxo')!
 const medirect = getBrokerById('medirect')!
 
-const NAGEKEKEN = '2026-11-24'
+const NAGEKEKEN = '2026-12-03'
 const URL = 'https://www.bestebroker.be/vergelijking/bolero-vs-saxo'
 const TITLE = 'Bolero vs Saxo (2026): wie is voor jou goedkoper?'
 const DESCRIPTION =
@@ -41,6 +41,7 @@ const BRON = {
   boleroOptOut: 'https://www.bolero.be/nl/lp/meerwaardebelasting/bronheffing-en-opt-out',
   boleroVrijstelling: 'https://www.bolero.be/nl/lp/meerwaardebelasting/vrijstelling-en-minderwaarde',
   saxoMwb: 'https://www.home.saxo/nl-be/campaigns/meerwaardebelasting-arizona-regering',
+  saxoOverstap: 'https://www.home.saxo/nl-be/accounts/switch-to-saxo',
 }
 
 const rows: { label: string; bolero: string; saxo: string }[] = [
@@ -70,6 +71,49 @@ const kosten = [150, 300, 1000, 2000, 5000].map(b => ({
 // Eén grote order: hier kantelt het verschil, omdat Bolero tot €70.000 op €50 afgetopt is en Saxo een percentage rekent.
 const groteOrders = [2500, 10000, 25000, 50000, 62500, 70000]
 const eur = (n: number) => `€${n.toFixed(2).replace('.', ',')}`
+
+// Rekenvoorbeeld per beleggersprofiel: makelaarsloon voor één jaar, berekend uit brokers.ts (zonder beurstaks, zonder verkopen).
+type Profiel = { naam: string; wat: string; bolero: number; saxo: number; saxoUitleg: string }
+const profielen: Profiel[] = [
+  {
+    naam: 'De starter',
+    wat: '€150 per maand in 1 ETF',
+    bolero: 12 * transactiekost(bolero.fees, 150),
+    saxo: 12 * Math.min(saxo.fees.autoinvestMonthly ?? Infinity, transactiekost(saxo.fees, 150)),
+    saxoUitleg: 'AutoInvest of losse order',
+  },
+  {
+    naam: 'De spreider',
+    wat: '€300 per maand, verdeeld over 3 ETF’s van €100',
+    bolero: 12 * 3 * transactiekost(bolero.fees, 100),
+    saxo: 12 * Math.min(saxo.fees.autoinvestMonthly ?? Infinity, 3 * transactiekost(saxo.fees, 100)),
+    saxoUitleg: 'AutoInvest: één vaste kost voor alle ETF’s',
+  },
+  {
+    naam: 'De aandelenkoper',
+    wat: '2 aandelenorders van €1.500 per maand op Euronext',
+    bolero: 12 * 2 * aandelenKost(bolero.fees, 1500),
+    saxo: 12 * 2 * aandelenKost(saxo.fees, 1500),
+    saxoUitleg: 'losse orders, 0,08% met minimum €2',
+  },
+  {
+    naam: 'De jaarlijkse belegger',
+    wat: '1 order van €12.000 per jaar',
+    bolero: aandelenKost(bolero.fees, 12000),
+    saxo: aandelenKost(saxo.fees, 12000),
+    saxoUitleg: 'losse order',
+  },
+  {
+    naam: 'De grote eenmalige order',
+    wat: '1 order van €65.000',
+    bolero: aandelenKost(bolero.fees, 65000),
+    saxo: aandelenKost(saxo.fees, 65000),
+    saxoUitleg: 'losse order, niveau Bronze',
+  },
+]
+const OVERSTAP_LIJNEN = 5
+const boleroVertrek = OVERSTAP_LIJNEN * 50 // Bolero S101: €50 per lijn naar een andere bank
+const SAXO_OVERSTAP_MAX = 1000 // Saxo België, overstappen naar Saxo: tot €1.000 als transactietegoed
 
 const faq = [
   {
@@ -104,6 +148,10 @@ const faq = [
     q: 'Wat kost het om van Bolero of Saxo weg te gaan?',
     a: 'Bolero rekent €50 per lijn om effecten naar een andere bank over te zetten (gratis naar KBC of CBC). Saxo rekent €75 per lijn. Met 5 verschillende ETF’s is dat €250 bij Bolero en €375 bij Saxo.',
   },
+  {
+    q: 'Wat kost overstappen van Bolero naar Saxo?',
+    a: 'Bolero rekent €50 per lijn om effecten naar een andere bank over te zetten (gratis enkel naar KBC of CBC); met 5 lijnen is dat €250. Saxo vergoedt de kosten van je vorige bank tot €1.000, maar als tegoed voor transactiekosten, niet in cash. Een overdracht duurt volgens Saxo gemiddeld 1 tot 2 maanden, en in die tijd kan je de effecten niet verkopen.',
+  },
 ]
 
 const bronnen: Bron[] = [
@@ -120,6 +168,7 @@ const bronnen: Bron[] = [
   { staaft: 'Vrijstelling €10.000 per persoon (niet per rekening), €20.000 voor gehuwden, overdracht max. €1.000 per jaar tot €15.000, minderwaarden enkel in de aangifte, hogere aankoopwaarde vóór 2026 zelf opgeven tot 31/12/2030', label: 'Bolero, vrijstelling en minderwaarde (gelezen 24/11/2026)', href: BRON.boleroVrijstelling },
   { staaft: 'Saxo houdt standaard in; opt-out-keuze geldt in principe voor het volledige jaar; vrijstelling terugvorderen via de aangifte', label: 'Saxo België, meerwaardebelasting (FAQ op basis van info van 31/03/2026, gelezen 24/11/2026)', href: BRON.saxoMwb },
   { staaft: 'Storting bij AutoInvest en Bolero-spaarplan', label: 'Curvo, ETF-spaarplannen in België, 27/07/2026 (gelezen 22/10/2026)', href: BRON.spaarplannen },
+  { staaft: 'Overstappen naar Saxo: kosten van de vorige bank vergoed tot €1.000 als transactietegoed, 1 tot 2 maanden (buitenland 3 tot 6), effecten onderweg niet verkopen', label: 'Saxo België, overstappen naar Saxo (gelezen 03/12/2026)', href: BRON.saxoOverstap },
   ...saxo.veiligheid!.sancties.map(s => ({ staaft: 'Boete Saxo', label: `${s.bron.label} (gelezen 23/10/2026)`, href: s.bron.href })),
 ]
 
@@ -253,6 +302,60 @@ export default function BoleroVsSaxoPage() {
             </table>
           </div>
           <p className="text-xs text-gray-400 mt-3">Aandelen en ETF’s op Euronext, zonder beurstaks, Saxo op niveau Bronze. Op Silver (vanaf €200.000 vermogen) rekent Saxo 0,05%, en is Saxo ook bij deze orders goedkoper.</p>
+        </section>
+
+        <section className="card mb-10" aria-labelledby="profielen">
+          <h2 id="profielen" className="font-display text-xl font-bold text-primary mb-2">Rekenvoorbeeld: welk beleggersprofiel ben jij?</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Wat je in een jaar aan makelaarsloon betaalt, hangt minder af van hoeveel je belegt dan van hoe je het doet: hoeveel orders,
+            hoeveel verschillende ETF’s, en hoe groot elke order is. Vijf voorbeelden, berekend met de tarieven uit de tabel hierboven.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm table-fixed break-words hyphens-auto">
+              <thead className="border-b border-gray-100">
+                <tr>
+                  <th scope="col" className="w-[46%] text-left py-3 pr-2 text-gray-600 font-semibold">Profiel</th>
+                  <th scope="col" className="text-center py-3 font-semibold text-red-600">Bolero per jaar</th>
+                  <th scope="col" className="text-center py-3 font-semibold text-blue-700">Saxo per jaar</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {profielen.map(p => (
+                  <tr key={p.naam}>
+                    <th scope="row" className="py-2.5 pr-2 text-left align-top">
+                      <span className="block font-medium text-gray-700">{p.naam}</span>
+                      <span className="block text-xs font-normal text-gray-500">{p.wat}</span>
+                    </th>
+                    <td className={`py-2.5 text-center align-top ${p.bolero < p.saxo ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>{eur(p.bolero)}</td>
+                    <td className={`py-2.5 text-center align-top ${p.saxo < p.bolero ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>
+                      {eur(p.saxo)}
+                      <span className="block text-xs font-normal text-gray-500">{p.saxoUitleg}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-400 mt-3">
+            Makelaarsloon voor aankopen op Euronext, zonder beurstaks (bij beide gelijk) en zonder verkopen. Saxo op niveau Bronze.
+            Bij AutoInvest en bij Bolero koop je enkel hele stuks: de ETF-prijs moet onder je maandbedrag per ETF liggen.
+            Rekenvoorbeeld, geen advies.
+          </p>
+
+          <h3 className="font-semibold text-primary mt-6 mb-2">Ben je al klant bij Bolero en wil je overstappen?</h3>
+          <p className="text-sm text-gray-700">
+            Bolero rekent {eur(50)} per lijn om je effecten naar een andere bank over te zetten (gratis enkel naar KBC of CBC). Met{' '}
+            {OVERSTAP_LIJNEN} verschillende ETF’s of aandelen is dat {eur(boleroVertrek)}. Saxo vergoedt de kosten van je vorige bank tot{' '}
+            {eur(SAXO_OVERSTAP_MAX)}, maar <strong>als tegoed voor transactiekosten, niet in cash</strong>. Dat tegoed gebruik je dus enkel
+            als je daarna bij Saxo orders plaatst. Reken ook op 1 tot 2 maanden overdrachtstijd, waarin je de effecten niet kan verkopen.
+            Of Bolero een gelijkaardige vergoeding geeft voor wie van Saxo naar Bolero gaat, staat niet in onze bronnen.
+            Wie wil vertrekken bij Saxo, betaalt daar {eur(75)} per lijn.
+          </p>
+          <p className="text-sm text-gray-700 mt-2">
+            Hoe de overstap praktisch verloopt, lees je op{' '}
+            <Link href="/belgie/saxo-rekening-openen#overstappen" className="text-accent hover:underline">Saxo-rekening openen: je beleggingen meenemen</Link>.
+          </p>
+          <RekeningOpenen brokers={[bolero, saxo]} bron="bolero-vs-saxo-profielen" className="mt-5" />
         </section>
 
         <section className="card mb-10 border-l-4 border-l-accent" aria-labelledby="alternatief">
