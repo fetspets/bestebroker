@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import { aandelenKost, getBrokerById } from '@/data/brokers'
+import { aandelenKost, getBrokerById, transactiekost } from '@/data/brokers'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { goLink, knopNaam } from '@/lib/affiliateLinks'
@@ -13,7 +13,7 @@ import { EindejaarTip } from '@/components/partners/EindejaarTip'
 const saxo = getBrokerById('saxo')!
 const medirect = getBrokerById('medirect')!
 
-const NAGEKEKEN = '2026-11-05'
+const NAGEKEKEN = '2026-12-04'
 const URL = 'https://www.bestebroker.be/vergelijking/saxo-vs-medirect'
 const TITLE = 'Saxo vs MeDirect (2026): wie is goedkoper? Reken het na'
 const DESCRIPTION =
@@ -33,6 +33,8 @@ const BRON = {
   saxoRekening: 'https://www.home.saxo/nl-be/accounts/individual',
   saxoAutoInvest: 'https://www.home.saxo/nl-be/products/autoinvest',
   saxoTarieven: 'https://www.home.saxo/nl-be/campaigns/invest-for-less',
+  saxoOverstap: 'https://www.home.saxo/nl-be/accounts/switch-to-saxo',
+  saxoMarge: 'https://www.home.saxo/nl-be/rates-and-conditions/commissions-charges-and-margin-schedule',
   saxoReview: 'https://curvo.eu/nl/artikel/saxo-bank-review',
   saxoBoete: 'https://www.fintechfutures.com/regulatory-actions/saxo-bank-fined-by-danish-fsa',
   spaarplannen: 'https://curvo.eu/article/best-etf-savings-plan-belgium',
@@ -58,6 +60,53 @@ const rows: { label: string; saxo: string; medirect: string }[] = [
 const aandelenBedragen = [500, 1000, 2500, 5000, 10000]
 const lijnenVoorbeeld = [1, 3, 5]
 const eur = (n: number) => `€${n.toFixed(2).replace('.', ',')}`
+
+// Rekenvoorbeeld per beleggersprofiel: makelaarsloon voor één jaar, berekend uit brokers.ts (zonder beurstaks, zonder verkopen).
+// Amerikaanse aandelen: Saxo 0,08% met minimum $1 (Saxo nl-be, 03/12/2026); MeDirect 0,15% met minimum 2,50 in lokale munt (Test-Aankoop 29/06/2026, Curvo).
+const saxoVs = (bedrag: number) => Math.max(1, bedrag * 0.0008)
+const medirectVs = (bedrag: number) => Math.max(2.5, bedrag * 0.0015)
+const usd = (n: number) => `$${n.toFixed(2).replace('.', ',')}`
+type Profiel = { naam: string; wat: string; saxo: number; medirect: number; saxoUitleg: string; munt?: 'usd' }
+const profielen: Profiel[] = [
+  {
+    naam: 'Maandelijks in één ETF',
+    wat: '€100 per maand in 1 ETF op Euronext',
+    saxo: 12 * Math.min(saxo.fees.autoinvestMonthly ?? Infinity, transactiekost(saxo.fees, 100)),
+    medirect: 12 * transactiekost(medirect.fees, 100),
+    saxoUitleg: 'AutoInvest of losse order',
+  },
+  {
+    naam: 'Twee keer per jaar een grotere som',
+    wat: '2 × per jaar €5.000 in ETF’s op Euronext',
+    saxo: 2 * transactiekost(saxo.fees, 5000),
+    medirect: 2 * transactiekost(medirect.fees, 5000),
+    saxoUitleg: 'losse orders, 0,08% met minimum €2',
+  },
+  {
+    naam: 'Losse aandelen op Euronext Brussel',
+    wat: '6 aandelenorders per jaar van €2.000',
+    saxo: 6 * aandelenKost(saxo.fees, 2000),
+    medirect: 6 * aandelenKost(medirect.fees, 2000),
+    saxoUitleg: '0,08% met minimum €2',
+  },
+  {
+    naam: 'Amerikaanse aandelen',
+    wat: '6 orders per jaar van $1.000 op NYSE of Nasdaq',
+    saxo: 6 * saxoVs(1000),
+    medirect: 6 * medirectVs(1000),
+    saxoUitleg: '0,08% met minimum $1, plus wisselkoerskost',
+    munt: 'usd',
+  },
+  {
+    naam: 'Eén grote aandelenorder',
+    wat: '1 aandelenorder van €65.000 op Euronext',
+    saxo: aandelenKost(saxo.fees, 65000),
+    medirect: aandelenKost(medirect.fees, 65000),
+    saxoUitleg: 'losse order, niveau Bronze',
+  },
+]
+const OVERSTAP_LIJNEN = 3
+const SAXO_OVERSTAP_MAX = 1000 // Saxo België, overstappen naar Saxo (gelezen 03/12/2026): tot €1.000 als transactietegoed
 
 const faq = [
   {
@@ -85,7 +134,11 @@ const faq = [
 const faqExtra = [
   {
     q: 'Wat kost overstappen van Saxo naar MeDirect?',
-    a: 'Saxo rekent €75 per lijn om effecten over te zetten. Met 3 verschillende ETF’s is dat €225. Omgekeerd rekent MeDirect €50 per lijn, plus eventuele externe kosten. Je kan bestaande effecten ook laten staan en enkel nieuwe aankopen bij de andere broker doen, maar dan beheer je twee rekeningen.',
+    a: 'Saxo rekent €75 per lijn om effecten over te zetten. Met 3 verschillende ETF’s is dat €225. Of MeDirect die kosten vergoedt, staat niet in onze bronnen. Je kan bestaande effecten ook laten staan en enkel nieuwe aankopen bij de andere broker doen, maar dan beheer je twee rekeningen.',
+  },
+  {
+    q: 'Wat kost overstappen van MeDirect naar Saxo?',
+    a: 'MeDirect rekent €50 per lijn, plus eventuele externe kosten: €150 voor 3 ETF’s. Saxo vergoedt de kosten van je vorige bank tot €1.000, maar als tegoed voor transactiekosten bij Saxo, niet in cash. De overdracht duurt 1 tot 2 maanden; in die tijd kan je de effecten niet verkopen.',
   },
 ]
 
@@ -94,10 +147,12 @@ const bronnen: Bron[] = [
   { staaft: 'Minimum €2,50 op aandelen vanaf 1 juli 2026, voorbeeld €1.000', label: 'Test Aankoop Invest (29/06/2026)', href: BRON.medirectAandelen },
   { staaft: 'Voorbeeld €1.000 IWDA met beurstaks, fracties, overdrachtkosten, securities lending en bescherming van beide', label: 'Curvo, MeDirect vs Saxo (04/11/2026)', href: BRON.medirectVsSaxo },
   { staaft: 'Tarief en niveaus Saxo (Bronze, Silver, Gold), voorbeeld €5.000', label: 'Saxo België, tarieven (gelezen 05/11/2026, pagina zonder geldigheidsdatum)', href: BRON.saxoTarieven },
-  { staaft: 'Bewaarloon en toezicht Saxo', label: 'Saxo België, individuele rekening (gelezen 22/10/2026)', href: BRON.saxoRekening },
+  { staaft: 'Transactiekosten (ook minimum $1 in de VS), bewaarloon en toezicht Saxo', label: 'Saxo België, individuele rekening (gelezen 03/12/2026)', href: BRON.saxoRekening },
+  { staaft: 'Overstappen naar Saxo: kosten van de vorige bank vergoed tot €1.000 als transactietegoed, 1 tot 2 maanden (buitenland 3 tot 6), effecten onderweg niet verkopen', label: 'Saxo België, overstappen naar Saxo (gelezen 03/12/2026)', href: BRON.saxoOverstap },
+  { staaft: 'Wisselkoerskost Saxo: middenkoers plus of min 0,25%; overdracht €75 per lijn', label: 'Saxo België, commissies, kosten en margeschema (gelezen 03/12/2026)', href: BRON.saxoMarge },
   { staaft: 'Opt-out meerwaardebelasting en enkel hele stuks bij AutoInvest', label: 'Curvo, Saxo Bank review (03/09/2026)', href: BRON.saxoReview },
   { staaft: 'Boete Saxo', label: 'FinTech Futures, Saxo Bank fined by Danish FSA', href: BRON.saxoBoete },
-  { staaft: 'AutoInvest-kost Saxo', label: 'Saxo België, AutoInvest (gelezen 22/10/2026)', href: BRON.saxoAutoInvest },
+  { staaft: 'AutoInvest-kost Saxo', label: 'Saxo België, AutoInvest (gelezen 03/12/2026)', href: BRON.saxoAutoInvest },
   { staaft: 'Storting bij AutoInvest', label: 'Curvo, ETF-spaarplannen in België (27/07/2026)', href: BRON.spaarplannen },
 ]
 
@@ -188,7 +243,7 @@ export default function SaxoVsMeDirectPage() {
               ))}
             </table>
           </div>
-          <p className="text-xs text-gray-400 mt-3">Tarieven exclusief beurstaks. Bronnen onderaan deze pagina, nagekeken op 5 november 2026.</p>
+          <p className="text-xs text-gray-400 mt-3">Tarieven exclusief beurstaks. Bronnen onderaan deze pagina, elk met de datum waarop we ze lazen.</p>
           <RekeningOpenen brokers={[saxo, medirect]} bron="saxo-vs-medirect-tabel" className="mt-5" />
         </section>
 
@@ -221,7 +276,48 @@ export default function SaxoVsMeDirectPage() {
           </p>
         </section>
 
-        <section className="card mb-10">
+        <section className="card mb-10" aria-labelledby="profielen">
+          <h2 id="profielen" className="font-display text-xl font-bold text-primary mb-2">Rekenvoorbeeld: welk beleggersprofiel ben jij?</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Bij Saxo en MeDirect draait het voordeel om naargelang je ETF’s of aandelen koopt. Vijf voorbeelden, berekend met de
+            tarieven uit de vergelijkingstabel.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm table-fixed break-words hyphens-auto">
+              <thead className="border-b border-gray-100">
+                <tr>
+                  <th scope="col" className="w-[46%] text-left py-3 pr-2 text-gray-600 font-semibold">Profiel</th>
+                  <th scope="col" className="text-center py-3 font-semibold text-blue-700">Saxo per jaar</th>
+                  <th scope="col" className="text-center py-3 font-semibold text-green-700">MeDirect per jaar</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {profielen.map(p => (
+                  <tr key={p.naam}>
+                    <th scope="row" className="py-2.5 pr-2 text-left align-top">
+                      <span className="block font-medium text-gray-700">{p.naam}</span>
+                      <span className="block text-xs font-normal text-gray-500">{p.wat}</span>
+                    </th>
+                    <td className={`py-2.5 text-center align-top ${p.saxo < p.medirect ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>
+                      {p.munt === 'usd' ? usd(p.saxo) : eur(p.saxo)}
+                      <span className="block text-xs font-normal text-gray-500">{p.saxoUitleg}</span>
+                    </td>
+                    <td className={`py-2.5 text-center align-top ${p.medirect < p.saxo ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>{p.munt === 'usd' ? usd(p.medirect) : eur(p.medirect)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-400 mt-3">
+            Makelaarsloon per jaar voor aankopen, zonder beurstaks (bij beide gelijk) en zonder verkopen. Saxo op niveau Bronze.
+            Amerikaanse aandelen in dollar; daar komt bij Saxo een wisselkoerskost van 0,25% bij als je euro’s omzet (die van MeDirect
+            vergelijken we hier niet). Bij geen van beide koop je fracties. Een grote ETF-order blijft bij MeDirect €0.
+            Tarieven Saxo nagelezen op 03/12/2026; MeDirect volgens Curvo en Test-Aankoop (bronnen onderaan). Rekenvoorbeeld, geen advies.
+          </p>
+          <RekeningOpenen brokers={[saxo, medirect]} bron="saxo-vs-medirect-profielen" className="mt-5" />
+        </section>
+
+        <section className="card mb-10" id="overstappen">
           <h2 className="font-display text-xl font-bold text-primary mb-2">Wat kost overstappen?</h2>
           <p className="text-sm text-gray-600 mb-4">Effecten overzetten naar een andere bank kost per lijn. Eén lijn is één soort ETF of aandeel, ongeacht hoeveel stuks je hebt.</p>
           <div className="overflow-x-auto">
@@ -245,7 +341,17 @@ export default function SaxoVsMeDirectPage() {
             </table>
           </div>
           <p className="text-sm text-gray-600 mt-4">
-            Een rekenvoorbeeld: wie 3 ETF’s van Saxo naar MeDirect overzet, betaalt €225. Bespaart die persoon daarna €24 per jaar op AutoInvest, dan duurt het ruim 9 jaar voor die kost is terugverdiend.
+            <strong>Van Saxo naar MeDirect:</strong> wie {OVERSTAP_LIJNEN} ETF’s overzet, betaalt {eur(OVERSTAP_LIJNEN * (saxo.transferOutFee ?? 0))} bij Saxo.
+            Bespaart die persoon daarna €24 per jaar op AutoInvest, dan duurt het ruim 9 jaar voor die kost is terugverdiend.
+            Of MeDirect de kosten van je vorige bank vergoedt, staat niet in onze bronnen.
+          </p>
+          <p className="text-sm text-gray-600 mt-2">
+            <strong>Van MeDirect naar Saxo:</strong> MeDirect rekent {eur(OVERSTAP_LIJNEN * (medirect.transferOutFee ?? 0))} voor {OVERSTAP_LIJNEN} lijnen.
+            Saxo vergoedt de kosten van je vorige bank tot €{SAXO_OVERSTAP_MAX.toLocaleString('nl-BE')}, maar <strong>als tegoed voor transactiekosten, niet in cash</strong>:
+            je hebt er dus enkel iets aan als je daarna bij Saxo orders plaatst. Reken op 1 tot 2 maanden overdrachtstijd, waarin je de effecten niet kan verkopen.
+            Hoe dat praktisch gaat: <Link href="/belgie/saxo-rekening-openen#overstappen" className="text-accent hover:underline">Saxo-rekening openen: je beleggingen meenemen</Link>.
+          </p>
+          <p className="text-sm text-gray-600 mt-2">
             Je kan ook alles laten staan en enkel nieuwe aankopen bij de andere broker doen. Verkopen en opnieuw kopen is iets anders: dan betaal je beurstaks en mogelijk meerwaardebelasting.
           </p>
           <p className="text-xs text-gray-400 mt-3">* Plus eventuele externe kosten. Tarieven: bronnen onderaan.</p>
