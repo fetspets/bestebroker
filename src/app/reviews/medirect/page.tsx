@@ -13,9 +13,9 @@ import { EindejaarTip } from '@/components/partners/EindejaarTip'
 
 const broker = getBrokerById('medirect')!
 const URL = 'https://www.bestebroker.be/reviews/medirect'
-const TITLE = 'MeDirect review 2026: echt gratis? Dit betaal je wél'
+const TITLE = 'MeDirect review 2026: €0 op ETF’s, maar let op 2 kosten'
 const DESCRIPTION =
-  'ETF’s zonder makelaarsloon, maar wat kosten aandelen, taksen en maandelijks beleggen? Rekenvoorbeelden per bedrag en wat er bij MeDirect ontbreekt.'
+  'Gratis ETF’s klopt. Maar wat kost een Amerikaans aandeel echt, en kan je toch automatisch beleggen vanaf €25 per maand? Nagerekend met de tarievenlijst.'
 
 const eur = (n: number) =>
   new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(n)
@@ -30,16 +30,33 @@ const jaarKost = brokers
   })
   .sort((x, y) => x.perJaar - y.perJaar || x.b.name.localeCompare(y.b.name))
 
+// Wisselkoers: 0,8% marge op de marktkoers (MeDirect, Tariffs & charges, geldig vanaf 01/07/2026, gelezen 07/12/2026)
+const MEDIRECT_FX = 0.008
+// Saxo: 0,25% boven/onder de middenkoers, niveau Bronze 0,08% met minimum $1 in de VS (Saxo België, gelezen 03/12/2026)
+const SAXO_FX = 0.0025
+const SAXO_VS = { percent: 0.0008, min: 1 }
+const MEDIRECT_VS = { percent: 0.0015, min: 2.5 }
+const usdBedragen = [1000, 5000]
+const usd = (n: number) =>
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'USD', minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(n)
+const vsKost = (t: { percent: number; min: number }, fx: number, bedrag: number) => {
+  const loon = Math.max(t.min, bedrag * t.percent)
+  return { loon, wissel: bedrag * fx, totaal: loon + bedrag * fx }
+}
+
 // MeManaged (Curvo, 03/11/2026): 0,90% MeDirect + 0,40% fondskosten = 1,3% per jaar
 const MEMANAGED_PCT = 0.013
 const MEMANAGED_VOORBEELD = 10000
 
 const bronnen: Bron[] = [
+  { staaft: 'Officiële tarieven sinds 1 juli 2026: ETF’s €0, aandelen Euronext Brussel 0,15% met minimum €2,50, obligaties in euro 0,20% met minimum €15, fondsen zonder transactiekost, wisselkoers 0,8% marge op de marktkoers, overdracht €50 per effect, beurstaks 1,32% (max. €4.000) bij verkoop van kapitaliserende fondsen', label: 'MeDirect, Tariffs & charges (geldig vanaf 01/07/2026, gelezen 07/12/2026)', href: 'https://www.medirect.be/wp-content/uploads/Tariffs-charges-EN.pdf' },
+  { staaft: 'Beleggingsplannen: kant-en-klare fondsenportefeuille samengesteld door MeDirect, vanaf €100, maandelijkse bijdrage vanaf €25 op de 27e, geen extra kosten van MeDirect, geen instap- of uitstapkosten, lopende fondskosten in het KID, op elk moment stoppen of opnemen', label: 'MeDirect, Beleggingsplannen (gelezen 07/12/2026)', href: 'https://www.medirect.be/nl-be/beleggingsplannen-2/' },
+  { staaft: 'Saxo: 0,08% met minimum $1 op Amerikaanse aandelen (Bronze), wisselkoers middenkoers plus of min 0,25%', label: 'Saxo België, commissies, kosten en margeschema (gelezen 03/12/2026)', href: 'https://www.home.saxo/nl-be/rates-and-conditions/commissions-charges-and-margin-schedule' },
   { staaft: 'ETF-transacties €0 sinds augustus 2025 (blijvend)', label: 'Test Aankoop Invest (26/08/2025)', href: 'https://www.test-aankoop.be/invest/beleggen/etf/artikels/2025/08/medirect-etf-0-commissie' },
   { staaft: 'Minimum €2,50 per aandelenorder op de meeste Europese beurzen sinds 1 juli 2026 (voordien €7), ook in de VS, het VK en Zwitserland in hun eigen munt', label: 'Test Aankoop Invest (29/06/2026)', href: 'https://www.test-aankoop.be/invest/beleggen/aandelen/artikels/2026/06/medirect-verlaagt-transactiekosten-aandelen' },
   { staaft: 'Aandelen 0,15%, obligaties minstens €15, fondsen zonder instapkost maar met retrocessie, geen spaarplan op het brokerplatform, geen fracties, overdracht €50 per lijn, ingehouden taksen en opt-out meerwaardebelasting, itsme, gezamenlijke rekening wel, kinder- en bedrijfsrekening niet', label: 'Curvo, MeDirect review (03/11/2026)', href: 'https://curvo.eu/nl/artikel/medirect-review' },
   { staaft: 'MeManaged: 0,90% + 0,40% fondskosten, minimum €5.000, maandplan vanaf €100 boven €5.000, enkel BlackRock-fondsen', label: 'Curvo, MeManaged review (03/11/2026)', href: 'https://curvo.eu/nl/artikel/medirect-memanaged-review' },
-  { staaft: 'Spaarplan enkel via MeManaged, geen fracties, app', label: 'Curvo, Bolero vs MeDirect (04/11/2026)', href: 'https://curvo.eu/nl/artikel/bolero-vs-medirect' },
+  { staaft: 'Geen fracties, geen ETF-spaarplan, app', label: 'Curvo, Bolero vs MeDirect (04/11/2026)', href: 'https://curvo.eu/nl/artikel/bolero-vs-medirect' },
   { staaft: 'TOB-tarieven (0,12% voor de meeste ETF’s, 1,32% voor een in België geregistreerde kapitaliserende ETF, 0,35% voor aandelen)', label: 'Curvo, beurstaks ETF (08/10/2026)', href: 'https://curvo.eu/nl/artikel/hoe-je-de-beurstaks-van-een-etf-berekent' },
 ]
 
@@ -50,7 +67,7 @@ const faq = [
   },
   {
     q: 'Kan je bij MeDirect maandelijks automatisch beleggen?',
-    a: 'Niet op het brokerplatform: daar plaats je elke aankoop zelf. Een maandplan kan enkel via MeManaged, het beheerde portefeuilleaanbod van MeDirect. Dat kost samen 1,3% per jaar, vraagt minstens €5.000 en een maandplan kan vanaf €100 zodra er meer dan €5.000 belegd is.',
+    a: 'In ETF’s niet: die koop je elke keer zelf. Automatisch kan wel in fondsen. Met een beleggingsplan (een kant-en-klare fondsenportefeuille van MeDirect) start je vanaf €100 en leg je vanaf €25 per maand in, telkens op de 27e. MeDirect rekent daar geen extra kosten op, maar de fondsen hebben wel jaarlijkse kosten. Daarnaast is er MeManaged: vanaf €5.000, samen ongeveer 1,3% per jaar.',
   },
   {
     q: 'Houdt MeDirect de Belgische taksen in?',
@@ -59,6 +76,10 @@ const faq = [
   {
     q: 'Is MeDirect veilig?',
     a: 'MeDirect Bank SA is een bank naar Belgisch recht. Effecten worden gescheiden bewaard en MeDirect leent ze niet uit. Bij een faillissement beschermt het Belgische stelsel effecten tot €20.000 en cash tot €100.000. Koersverliezen zijn nooit beschermd.',
+  },
+  {
+    q: 'Wat kost een Amerikaans aandeel bij MeDirect?',
+    a: 'Makelaarsloon 0,15% met een minimum van $2,50, plus 0,8% wisselkoerskost als je euro’s omzet naar dollars. Voor een aankoop van $1.000 is dat samen $10,50, zonder beurstaks. De wisselkoerskost weegt dus zwaarder dan het makelaarsloon.',
   },
   {
     q: 'Wat kost het om je effecten bij MeDirect weg te halen?',
@@ -112,8 +133,9 @@ export default function MeDirectReviewPage() {
           <h1 className="font-display text-3xl md:text-4xl font-bold text-primary mb-3">MeDirect review 2026: wat kost het echt?</h1>
           <p className="text-lg text-gray-600 max-w-3xl mb-4">
             MeDirect is een bank naar Belgisch recht. Voor ETF&apos;s betaal je geen makelaarsloon en alle Belgische taksen
-            worden ingehouden. Maar aandelen zijn betalend, en maandelijks automatisch beleggen kan alleen tegen een
-            jaarlijkse beheerkost. Hieronder reken je per bedrag na wat je betaalt.
+            worden ingehouden. Maar let op twee kosten: dollars of andere munten
+            omzetten kost 0,8%, en automatisch maandelijks beleggen kan enkel in fondsen, met jaarlijkse fondskosten. Hieronder
+            reken je per bedrag na wat je betaalt.
           </p>
           <LastUpdated date={broker.lastVerified} label="Laatst nagekeken" />
           {broker.affiliateUrl && (
@@ -145,8 +167,9 @@ export default function MeDirectReviewPage() {
             <div>
               <p className="font-semibold text-primary mb-1">Minder sterk</p>
               <ul className="space-y-1.5 list-disc pl-5">
-                <li>Geen spaarplan op het brokerplatform</li>
+                <li>Geen automatisch ETF-spaarplan (wel in fondsen, vanaf €25)</li>
                 <li>Aandelen: 0,15%, minimum €2,50 per order</li>
+                <li>Wisselkoerskost 0,8% op dollars en andere munten</li>
                 <li>Geen fracties, geen kinder- of bedrijfsrekening</li>
               </ul>
             </div>
@@ -167,7 +190,12 @@ export default function MeDirectReviewPage() {
               <strong>Aandelen:</strong> 0,15% van het orderbedrag. Sinds 1 juli 2026 is het minimum €2,50 per order op de
               meeste Europese beurzen (voordien €7). In de VS, het VK en Zwitserland geldt hetzelfde minimum in de lokale munt.
             </li>
-            <li><strong>Obligaties:</strong> minstens €15 per order voor obligaties in euro.</li>
+            <li><strong>Obligaties:</strong> 0,20% per order, minstens €15, voor obligaties in euro.</li>
+            <li>
+              <strong>Wisselkoers:</strong> 0,8% marge op de marktkoers, telkens als je euro&apos;s omzet naar een andere munt
+              (of terug). Dat speelt bij Amerikaanse, Britse of Zwitserse aandelen en bij ETF&apos;s die niet in euro noteren.{' '}
+              <a href="#dollar" className="text-accent underline">Rekenvoorbeeld hieronder</a>.
+            </li>
             <li>
               <strong>Fondsen:</strong> geen instapkost, maar MeDirect ontvangt een vergoeding van de fondsbeheerder. Die zit in
               de jaarlijkse kosten van het fonds.
@@ -215,6 +243,51 @@ export default function MeDirectReviewPage() {
           </p>
         </section>
 
+        <section className="max-w-3xl mb-10" aria-labelledby="dollar" id="dollar-sectie">
+          <h2 id="dollar" className="font-display text-2xl font-bold text-primary mb-2">Amerikaanse aandelen: de wisselkoers kost meer dan het makelaarsloon</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Aankoop van een Amerikaans aandeel met euro&apos;s. Makelaarsloon plus wisselkoerskost, zonder beurstaks (0,35%, bij
+            elke broker gelijk). Saxo ter vergelijking op niveau Bronze.
+          </p>
+          <div className="overflow-hidden">
+            <table className="w-full text-sm table-fixed break-words hyphens-auto">
+              <caption className="sr-only">Kosten van een aankoop van een Amerikaans aandeel bij MeDirect en Saxo</caption>
+              <thead className="text-left border-b border-gray-200">
+                <tr>
+                  <th scope="col" className="py-2 pr-2 font-semibold text-gray-700">Aankoop</th>
+                  <th scope="col" className="py-2 px-2 font-semibold text-gray-700 text-right">MeDirect</th>
+                  <th scope="col" className="py-2 pl-2 font-semibold text-gray-700 text-right">Saxo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {usdBedragen.map(bedrag => {
+                  const m = vsKost(MEDIRECT_VS, MEDIRECT_FX, bedrag)
+                  const x = vsKost(SAXO_VS, SAXO_FX, bedrag)
+                  return (
+                    <tr key={bedrag}>
+                      <th scope="row" className="py-2 pr-2 text-left font-medium text-primary tabular-nums">{usd(bedrag)}</th>
+                      <td className="py-2 px-2 text-right tabular-nums">
+                        <span className="font-semibold">{usd(m.totaal)}</span>
+                        <span className="block text-xs text-gray-500">{usd(m.loon)} loon + {usd(m.wissel)} wissel</span>
+                      </td>
+                      <td className="py-2 pl-2 text-right tabular-nums">
+                        <span className="font-semibold">{usd(x.totaal)}</span>
+                        <span className="block text-xs text-gray-500">{usd(x.loon)} loon + {usd(x.wissel)} wissel</span>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-600 mt-3">
+            Verkoop je later en zet je de dollars terug om naar euro, dan betaal je de wisselkoerskost opnieuw. Wie vooral
+            ETF&apos;s in euro koopt, merkt hier niets van. De volledige vergelijking lees je in{' '}
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect</Link>. Rekenvoorbeeld,
+            geen advies.
+          </p>
+        </section>
+
         <section className="max-w-3xl mb-10" aria-labelledby="per-maand">
           <h2 id="per-maand" className="font-display text-2xl font-bold text-primary mb-2">
             {eur(MAAND)} per maand in een ETF: MeDirect tegenover de andere brokers
@@ -247,18 +320,49 @@ export default function MeDirectReviewPage() {
             </tbody>
           </table>
           <p className="text-sm text-gray-600 mt-3">
-            Het verschil: bij MeDirect plaats je die aankoop elke maand zelf. Wie het automatisch wil, betaalt elders een
-            kleine kost per maand. Zie{' '}
+            Het verschil: bij MeDirect plaats je die ETF-aankoop elke maand zelf. Wie het automatisch wil, betaalt elders een
+            kleine kost per maand, of kiest bij MeDirect een fondsenplan (zie hieronder). Zie{' '}
             <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect met rekenhulp</Link>.
           </p>
         </section>
 
         <div className="prose-custom max-w-3xl mb-10">
-          <h2>Maandelijks beleggen: enkel via MeManaged</h2>
+          <h2>Maandelijks beleggen bij MeDirect: drie manieren</h2>
           <p>
-            Op het brokerplatform van MeDirect bestaat geen automatisch spaarplan. Een maandplan kan wel via{' '}
-            <strong>MeManaged</strong>, het beheerde aanbod van MeDirect. Daar kies je een profiel en belegt MeDirect voor jou
-            in fondsen van BlackRock.
+            Een automatisch spaarplan in ETF&apos;s heeft MeDirect niet. Maandelijks beleggen kan wel, op drie manieren:
+          </p>
+          <ol>
+            <li><strong>Zelf elke maand een ETF kopen:</strong> €0 makelaarsloon, enkel beurstaks. Je plaatst elke order zelf.</li>
+            <li><strong>Een beleggingsplan:</strong> automatisch, in fondsen. Zie hieronder.</li>
+            <li><strong>MeManaged:</strong> beheerd, vanaf €5.000. Zie verder.</li>
+          </ol>
+
+          <h3>Beleggingsplannen: automatisch vanaf €25 per maand</h3>
+          <p>
+            Een beleggingsplan is een kant-en-klare portefeuille van beleggingsfondsen, samengesteld en opgevolgd door MeDirect.
+            Er zijn plannen als Gebalanceerd, Inkomen &amp; Groei en Megatrends.
+          </p>
+          <ul>
+            <li><strong>Instap:</strong> vanaf €100. Daarna kan je vanaf €25 per maand automatisch bijleggen, telkens op de 27e.</li>
+            <li>
+              <strong>Kosten:</strong> MeDirect rekent geen extra kosten en er zijn geen instap- of uitstapkosten. Elk fonds heeft
+              wel jaarlijkse beheerkosten, die in de koers zitten. Het precieze percentage staat in het KID van elk fonds, niet op de
+              plannenpagina: kijk dat na vóór je start. MeDirect krijgt een deel van die beheerkost terug van de fondsbeheerder.
+            </li>
+            <li>
+              <strong>Taksen bij verkoop:</strong> bij een kapitaliserend fonds betaal je 1,32% beurstaks bij de verkoop (maximum
+              €4.000), bij de aankoop niets. Zit er 10% of meer obligaties in het fonds, dan betaal je bij verkoop ook 30% Reynderstaks op het deel van de winst dat uit obligaties komt.
+            </li>
+            <li><strong>Stoppen</strong> of geld opnemen kan op elk moment.</li>
+          </ul>
+          <p>
+            Het verschil met zelf een ETF kopen: je hoeft niets te doen en je belegt al met €25, maar je betaalt de jaarlijkse
+            fondskosten en 1,32% beurstaks bij verkoop. Een brede ETF heeft meestal lagere jaarlijkse kosten; vergelijk het KID.
+          </p>
+
+          <h3>MeManaged: beheerde portefeuille</h3>
+          <p>
+            Bij <strong>MeManaged</strong> kies je een profiel en belegt MeDirect voor jou in fondsen van BlackRock.
           </p>
           <ul>
             <li><strong>Kosten:</strong> 0,90% per jaar voor MeDirect plus ongeveer 0,40% fondskosten, samen 1,3% per jaar.</li>
@@ -278,7 +382,7 @@ export default function MeDirectReviewPage() {
           <ul>
             <li><strong>Geen fracties:</strong> je koopt hele aandelen of ETF-deelbewijzen. Met €100 koop je dus geen ETF van €110.</li>
             <li><strong>Geen kinderrekening en geen bedrijfsrekening.</strong> Een gezamenlijke rekening kan wel.</li>
-            <li><strong>Geen automatisch spaarplan</strong> op het brokerplatform (zie hierboven).</li>
+            <li><strong>Geen automatisch spaarplan in ETF&apos;s</strong>, enkel in fondsen (zie hierboven).</li>
           </ul>
 
           <h2>Taksen: wat houdt MeDirect in?</h2>
@@ -313,8 +417,8 @@ export default function MeDirectReviewPage() {
           <ul>
             <li><strong>Past:</strong> wie vooral ETF&apos;s koopt, zelf de orders plaatst en de Belgische taksen wil laten inhouden.</li>
             <li>
-              <strong>Past minder:</strong> wie automatisch maandelijks wil beleggen zonder beheerkost, wie vaak kleine
-              aandelenorders plaatst, of een rekening voor een kind zoekt. Vergelijk dan eerst in het{' '}
+              <strong>Past minder:</strong> wie automatisch maandelijks in ETF&apos;s wil beleggen, wie vaak Amerikaanse aandelen
+              koopt (0,8% wisselkoerskost), wie vaak kleine aandelenorders plaatst, of een rekening voor een kind zoekt. Vergelijk dan eerst in het{' '}
               <Link href="/beste-broker-belgie" className="text-accent underline">overzicht van alle brokers</Link>.
             </li>
           </ul>

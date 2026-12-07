@@ -46,7 +46,7 @@ const rows: { label: string; saxo: string; medirect: string }[] = [
   { label: 'Aandelen (Euronext)', saxo: '0,08% met minimum €2', medirect: '0,15% met minimum €2,50 (minimum sinds 1 juli 2026)' },
   { label: 'Lager tarief bij groot vermogen', saxo: '0,05% vanaf €200.000 en 0,03% vanaf €1.000.000 (minimum blijft €2)', medirect: 'Geen niveaus gevonden' },
   { label: 'Fracties van een aandeel of ETF', saxo: 'Nee, enkel hele stuks', medirect: 'Nee, enkel hele stuks' },
-  { label: 'Automatisch spaarplan', saxo: 'AutoInvest: €2 per maand voor de aankopen', medirect: 'Niet op het brokerplatform (enkel via het beheerde MeManaged, vanaf €5.000)' },
+  { label: 'Automatisch spaarplan', saxo: 'AutoInvest: €2 per maand voor de aankopen', medirect: 'Niet in ETF’s; wel in fondsen: beleggingsplan vanaf €25 per maand of het beheerde MeManaged vanaf €5.000' },
   { label: 'Bewaarloon', saxo: 'Geen', medirect: 'Geen' },
   { label: 'Belgische taksen (TOB, roerende voorheffing, Reynders, meerwaardebelasting)', saxo: 'Ingehouden door Saxo', medirect: 'Ingehouden door MeDirect' },
   { label: 'Inhouding meerwaardebelasting weigeren en zelf aangeven', saxo: 'Kan (opt-out)', medirect: 'Kan (opt-out)' },
@@ -119,7 +119,7 @@ const faq = [
   },
   {
     q: 'Heeft MeDirect een spaarplan voor ETF’s?',
-    a: 'Niet op het gewone brokerplatform: daar plaats je elke aankoop zelf. MeDirect heeft wel een beheerde formule (MeManaged) met een automatisch plan, vanaf €5.000 en minstens €100 per maand. Saxo heeft AutoInvest voor €2 per maand.',
+    a: 'Niet op het gewone brokerplatform: daar plaats je elke aankoop zelf. Automatisch kan bij MeDirect enkel in fondsen: een beleggingsplan (kant-en-klare fondsenportefeuille) vanaf €25 per maand, of de beheerde formule MeManaged vanaf €5.000. Saxo heeft AutoInvest voor €2 per maand.',
   },
   {
     q: 'Houden MeDirect en Saxo de meerwaardebelasting in?',
@@ -143,6 +143,7 @@ const faqExtra = [
 ]
 
 const bronnen: Bron[] = [
+  { staaft: 'MeDirect: wisselkoerskost 0,8% marge (tarievenlijst geldig vanaf 01/07/2026); beleggingsplannen in fondsen vanaf €25 per maand', label: 'MeDirect, Tariffs & charges en Beleggingsplannen (gelezen 07/12/2026)', href: 'https://www.medirect.be/wp-content/uploads/Tariffs-charges-EN.pdf' },
   { staaft: 'ETF-kosten, 0,15% op aandelen, spaarplan, taksen, opt-out, overdracht en bescherming MeDirect', label: 'Curvo, MeDirect review (03/09/2026; vermeldt nog het oude minimum van €7)', href: BRON.medirectReview },
   { staaft: 'Minimum €2,50 op aandelen vanaf 1 juli 2026, voorbeeld €1.000', label: 'Test Aankoop Invest (29/06/2026)', href: BRON.medirectAandelen },
   { staaft: 'Voorbeeld €1.000 IWDA met beurstaks, fracties, overdrachtkosten, securities lending en bescherming van beide', label: 'Curvo, MeDirect vs Saxo (04/11/2026)', href: BRON.medirectVsSaxo },
@@ -310,8 +311,8 @@ export default function SaxoVsMeDirectPage() {
           </div>
           <p className="text-xs text-gray-400 mt-3">
             Makelaarsloon per jaar voor aankopen, zonder beurstaks (bij beide gelijk) en zonder verkopen. Saxo op niveau Bronze.
-            Amerikaanse aandelen in dollar; daar komt bij Saxo een wisselkoerskost van 0,25% bij als je euro’s omzet (die van MeDirect
-            vergelijken we hier niet). Bij geen van beide koop je fracties. Een grote ETF-order blijft bij MeDirect €0.
+            Amerikaanse aandelen in dollar; daar komt bij Saxo een wisselkoerskost van 0,25% bij als je euro’s omzet (bij MeDirect 0,8%
+            volgens de tarievenlijst van 1 juli 2026). Bij geen van beide koop je fracties. Een grote ETF-order blijft bij MeDirect €0.
             Tarieven Saxo nagelezen op 03/12/2026; MeDirect volgens Curvo en Test-Aankoop (bronnen onderaan). Rekenvoorbeeld, geen advies.
           </p>
           <RekeningOpenen brokers={[saxo, medirect]} bron="saxo-vs-medirect-profielen" className="mt-5" />
@@ -369,7 +370,7 @@ export default function SaxoVsMeDirectPage() {
           <p>
             Met Saxo AutoInvest kies je ETF’s en een maandbedrag, en Saxo koopt op een vaste dag als er genoeg geld op je rekening staat.
             Je zet dat geld er zelf op, bijvoorbeeld met een doorlopende overschrijving. Bij MeDirect plaats je elke aankoop zelf;
-            het automatische plan bestaat enkel in de beheerde formule MeManaged (vanaf €5.000). Bij geen van beide koop je fracties:
+            automatisch kan daar enkel in fondsen: een beleggingsplan vanaf €25 per maand of de beheerde formule MeManaged (vanaf €5.000). Bij geen van beide koop je fracties:
             is je maandbedrag lager dan de koers van één stuk, dan spaar je eerst op.
           </p>
 
