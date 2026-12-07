@@ -372,7 +372,7 @@ export default function BoleroVsSaxoPage() {
           <h2 id="alternatief" className="font-display text-xl font-bold text-primary mb-2">Koop je enkel ETF’s en plaats je zelf je orders?</h2>
           <p className="text-sm text-gray-700 mb-3">
             Dan is er een derde optie: MeDirect rekent {eur(medirect.fees.etfStandard ?? 0)} makelaarsloon per ETF-aankoop. Daar staat tegenover
-            dat MeDirect geen spaarplan heeft en dat aandelen minimaal €2,50 per order kosten. Vergelijk het in{' '}
+            dat MeDirect geen ETF-spaarplan heeft en dat aandelen minimaal €2,50 per order kosten. Vergelijk het in{' '}
             <Link href="/vergelijking/saxo-vs-medirect" className="text-accent hover:underline">Saxo vs MeDirect</Link> of lees de{' '}
             <Link href="/reviews/medirect" className="text-accent hover:underline">review van MeDirect</Link>.
           </p>

@@ -247,7 +247,7 @@ export const brokers: Broker[] = [
     color: '#00a651',
     fees: {
       etfStandard: 0,
-      // aandelen: 0,15% (Curvo 03/11/2026), minimum €2,50 op de meeste Europese beurzen en in VS/VK/CH (in lokale munt) sinds 01/07/2026 (Test-Aankoop 29/06/2026)
+      // aandelen: 0,15% min €2,50 op Euronext Brussel; wisselkoers 0,8% marge (MeDirect, Tariffs & charges, geldig vanaf 01/07/2026, gelezen 07/12/2026); 0,15% (Curvo 03/11/2026), minimum €2,50 op de meeste Europese beurzen en in VS/VK/CH (in lokale munt) sinds 01/07/2026 (Test-Aankoop 29/06/2026)
       stocksEuronext: 0.15,
       aandelenTarief: { percent: 0.0015, min: 2.5 },
       transactionFeeFixed: 0,
@@ -298,7 +298,8 @@ export const brokers: Broker[] = [
       'Geen securities lending',
     ],
     cons: [
-      'Geen spaarplan op het brokerplatform (maandelijks enkel via MeManaged, 1,3% per jaar)',
+      'Geen automatisch ETF-spaarplan: maandelijks automatisch kan enkel in fondsen (beleggingsplannen vanaf €25, of MeManaged aan 1,3% per jaar)',
+      'Wisselkoerskost 0,8% bij elke omzetting van euro naar dollar of een andere munt (tarievenlijst 01/07/2026)',
       'Geen fracties van aandelen of ETF’s',
       'Platform is minder gebruiksvriendelijk dan Bolero of Saxo',
       'Aandelen betalend: minimum €2,50 per order op de meeste Europese beurzen (sinds 1/7/2026)',
@@ -307,7 +308,7 @@ export const brokers: Broker[] = [
     bestFor: ['Wie vooral ETF\'s koopt en zelf orders plaatst', 'Wie geen effecten wil laten uitlenen'],
     transferOutFee: 50,
     nbbRegistrationRequired: false,
-    lastVerified: '2026-11-09',
+    lastVerified: '2026-12-07',
   },
   {
     id: 'degiro',
