@@ -329,8 +329,13 @@ export default function BesteBrokerPage() {
           <p>
             Twijfel je tussen twee brokers? Lees{' '}
             <Link href="/vergelijking/bolero-vs-saxo" className="text-accent hover:underline">Bolero vs Saxo</Link>,{' '}
-            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent hover:underline">Saxo vs MeDirect</Link> of{' '}
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent hover:underline">Saxo vs MeDirect</Link>,{' '}
+            <Link href="/vergelijking/saxo-vs-keytrade" className="text-accent hover:underline">Saxo vs Keytrade</Link>,{' '}
+            <Link href="/vergelijking/mexem-vs-saxo" className="text-accent hover:underline">Mexem vs Saxo</Link> of{' '}
             <Link href="/vergelijking/degiro-vs-bolero" className="text-accent hover:underline">DEGIRO vs Bolero</Link>.
+            Liever iemand anders laten beleggen? Zie{' '}
+            <Link href="/vergelijking/curvo-vs-brokers" className="text-accent hover:underline">Curvo vs brokers</Link> en{' '}
+            <Link href="/vergelijking/easyvest-vs-brokers" className="text-accent hover:underline">Easyvest vs brokers</Link>.
           </p>
         </section>
 

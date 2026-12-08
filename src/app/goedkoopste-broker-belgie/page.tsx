@@ -108,7 +108,10 @@ export default function GoedkoopsteBrokerPage() {
             <Link href="/vergelijking/saxo-vs-medirect" className="text-accent hover:underline">Saxo vs MeDirect</Link>,{' '}
             <Link href="/vergelijking/saxo-vs-degiro" className="text-accent hover:underline">Saxo vs DEGIRO</Link>,{' '}
             <Link href="/vergelijking/degiro-vs-bolero" className="text-accent hover:underline">DEGIRO vs Bolero</Link> en{' '}
-            <Link href="/vergelijking/bolero-vs-saxo" className="text-accent hover:underline">Bolero vs Saxo</Link>.
+            <Link href="/vergelijking/bolero-vs-saxo" className="text-accent hover:underline">Bolero vs Saxo</Link>. Alle tarieven per broker:{' '}
+            <Link href="/belgie/bolero-kosten" className="text-accent hover:underline">Bolero kosten</Link> en{' '}
+            <Link href="/belgie/saxo-kosten" className="text-accent hover:underline">Saxo kosten</Link>; wat 1% beheerkost per jaar kost, zie{' '}
+            <Link href="/vergelijking/curvo-vs-brokers" className="text-accent hover:underline">Curvo vs brokers</Link>.
           </p>
           <Link href="/tools/brokerkosten-calculator" className="text-accent hover:underline">
             → Gebruik onze kostencalculator om het 20-jaar verschil te berekenen
