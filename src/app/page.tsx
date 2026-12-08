@@ -58,6 +58,12 @@ const vergelijkingen = [
   { href: '/vergelijking/saxo-vs-medirect', title: 'Saxo vs MeDirect', sub: 'AutoInvest of €0 per ETF-order' },
   { href: '/vergelijking/saxo-vs-degiro', title: 'Saxo vs DEGIRO', sub: 'Alles ingehouden of alles zelf aangeven' },
   { href: '/vergelijking/degiro-vs-bolero', title: 'DEGIRO vs Bolero', sub: '€1 per ETF-order of een Belgische bank' },
+  { href: '/vergelijking/saxo-vs-keytrade', title: 'Saxo vs Keytrade', sub: 'Goedkoper per order of beter beschermd' },
+  { href: '/vergelijking/mexem-vs-saxo', title: 'Mexem vs Saxo', sub: 'Goedkoper, maar zelf je aangifte doen' },
+  { href: '/vergelijking/curvo-vs-brokers', title: 'Curvo vs brokers', sub: 'Wanneer kost 1% per jaar te veel?' },
+  { href: '/vergelijking/easyvest-vs-brokers', title: 'Easyvest vs brokers', sub: 'Beheer op maat of zelf twee ETF’s kopen' },
+  { href: '/belgie/bolero-kosten', title: 'Bolero kosten', sub: 'Alle tarieven met rekenvoorbeelden' },
+  { href: '/belgie/saxo-kosten', title: 'Saxo kosten', sub: 'Tarief per niveau, AutoInvest, wisselkoers' },
 ]
 
 const NAGEKEKEN_HOME = '2026-11-26'
@@ -282,7 +288,7 @@ export default function HomePage() {
       {/* Quick links */}
       <section className="py-14 bg-gray-50">
         <div className="section-container">
-          <h2 className="font-display text-2xl font-bold text-primary text-center mb-8">Twee brokers rechtstreeks vergelijken</h2>
+          <h2 className="font-display text-2xl font-bold text-primary text-center mb-8">Brokers rechtstreeks vergelijken en kosten per broker</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {vergelijkingen.map(({ href, title, sub }) => (
               <Link
