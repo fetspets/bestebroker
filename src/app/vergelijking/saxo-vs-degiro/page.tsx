@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getBrokerById } from '@/data/brokers'
+import { getBrokerById, transactiekost } from '@/data/brokers'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { goLink, knopNaam } from '@/lib/affiliateLinks'
@@ -38,7 +38,63 @@ const BRON = {
   saxoTarieven: 'https://www.home.saxo/nl-be/campaigns/invest-for-less',
   saxoReview: 'https://curvo.eu/nl/artikel/saxo-bank-review',
   degiroKostenEtf: 'https://curvo.eu/nl/artikel/degiro-kosten-etf',
+  saxoOverstap: 'https://www.home.saxo/nl-be/accounts/switch-to-saxo',
+  degiroKostenQr: 'https://quantroutine.com/brokers/degiro-fees-explained/',
 }
+
+// Rekenvoorbeeld per beleggersprofiel: makelaarsloon voor één jaar aankopen, zonder beurstaks (bij beide gelijk) en zonder verkopen.
+// Enkel ETF's: voor aandelen spreken de bronnen elkaar tegen over het DEGIRO-tarief voor Belgen (€2 tot €3 per order, al dan niet + 0,03%;
+// Curvo 03/11/2026, HelloSafe 08/10/2026, Quantroutine 08/2026) en de officiële Belgische tarievenlijst vonden we niet (8/12/2026).
+const eur = (n: number) => `€${n.toFixed(2).replace('.', ',')}`
+const DEGIRO_KERN = degiro.fees.transactionFeeFixed // €1 per order, ETF uit de kernselectie via Tradegate
+const DEGIRO_ANDERE = degiro.fees.etfStandard ?? 3 // €3 per order, andere ETF's
+const saxoMaand = (bedrag: number) => Math.min(saxo.fees.autoinvestMonthly ?? Infinity, transactiekost(saxo.fees, bedrag))
+type Profiel = { naam: string; wat: string; saxo: number; degiro: number; saxoUitleg: string; degiroUitleg: string }
+const profielen: Profiel[] = [
+  {
+    naam: 'Maandelijks in één ETF uit de kernselectie',
+    wat: '€200 per maand in 1 ETF',
+    saxo: 12 * saxoMaand(200),
+    degiro: 12 * DEGIRO_KERN,
+    saxoUitleg: 'AutoInvest €2 per maand',
+    degiroUitleg: '12 orders van €1',
+  },
+  {
+    naam: 'Maandelijks in één ETF buiten de kernselectie',
+    wat: '€200 per maand in 1 ETF',
+    saxo: 12 * saxoMaand(200),
+    degiro: 12 * DEGIRO_ANDERE,
+    saxoUitleg: 'AutoInvest €2 per maand',
+    degiroUitleg: '12 orders van €3',
+  },
+  {
+    naam: 'Maandelijks gespreid over drie ETF’s',
+    wat: '€600 per maand, €200 in elk van 3 ETF’s uit de kernselectie',
+    saxo: 12 * (saxo.fees.autoinvestMonthly ?? 0),
+    degiro: 12 * 3 * DEGIRO_KERN,
+    saxoUitleg: 'AutoInvest €2 per maand',
+    degiroUitleg: '36 orders van €1',
+  },
+  {
+    naam: 'Twee keer per jaar een grotere som',
+    wat: '2 × per jaar €5.000 in 1 ETF uit de kernselectie',
+    saxo: 2 * transactiekost(saxo.fees, 5000),
+    degiro: 2 * DEGIRO_KERN,
+    saxoUitleg: 'losse orders, 0,08% met minimum €2',
+    degiroUitleg: '2 orders van €1',
+  },
+  {
+    naam: 'Eén grote aankoop',
+    wat: '1 order van €50.000 in een ETF uit de kernselectie',
+    saxo: transactiekost(saxo.fees, 50000),
+    degiro: DEGIRO_KERN,
+    saxoUitleg: 'losse order, niveau Bronze',
+    degiroUitleg: 'vast €1, ook bij een groot bedrag',
+  },
+]
+const lijnenVoorbeeld = [1, 3, 5]
+const OVERSTAP_LIJNEN = 3
+const SAXO_OVERSTAP_MAX = 1000 // Saxo België, overstappen naar Saxo (gelezen 03/12/2026): tot €1.000 als transactietegoed
 
 const rows: { label: string; saxo: string; degiro: string }[] = [
   { label: 'Wie is het?', saxo: 'Belgisch bijkantoor van Saxo Bank A/S (Denemarken)', degiro: 'flatexDEGIRO (Duitsland), toezicht BaFin; buitenlandse rekening, openen via degiro.nl' },
@@ -85,6 +141,18 @@ const faq = [
   },
 ]
 
+const faqOverstap = [
+  {
+    q: 'Wat kost overstappen van DEGIRO naar Saxo?',
+    a: 'DEGIRO rekent €20 per lijn om effecten over te zetten, plus eventuele externe kosten: €60 voor 3 ETF’s. Saxo vergoedt de kosten van je vorige bank tot €1.000, maar als tegoed voor transactiekosten bij Saxo, niet in cash. De overdracht vanuit het buitenland duurt volgens Saxo 3 tot 6 maanden; in die tijd kan je de effecten niet verkopen.',
+  },
+  {
+    q: 'Wat kost overstappen van Saxo naar DEGIRO?',
+    a: 'Saxo rekent €75 per lijn: €225 voor 3 ETF’s. Of DEGIRO die kosten vergoedt, staat niet in onze bronnen. Je kan je bestaande effecten ook laten staan en enkel nieuwe aankopen bij de andere broker doen, maar dan beheer je twee rekeningen.',
+  },
+]
+const alleFaq = [...faq, ...faqOverstap]
+
 const bronnen: Bron[] = [
   { staaft: 'Kosten, taksen, NBB-melding, securities lending, bescherming en overdracht DEGIRO', label: 'Curvo, DEGIRO review (03/09/2026)', href: BRON.degiroReview },
   { staaft: 'DEGIRO houdt de beurstaks in', label: 'Test-Aankoop, taks op beursverrichtingen (gelezen 23/10/2026)', href: BRON.tobDegiro },
@@ -96,6 +164,8 @@ const bronnen: Bron[] = [
   { staaft: 'Taksen per broker, inhouding en recuperatie meerwaardebelasting bij Saxo, itsme, soorten rekeningen, overdracht', label: 'Curvo, DEGIRO vs Saxo (03/09/2026)', href: BRON.degiroVsSaxo },
   { staaft: 'Opt-out meerwaardebelasting bij Saxo', label: 'Curvo, Saxo Bank review (03/09/2026)', href: BRON.saxoReview },
   { staaft: 'DEGIRO €1 enkel via Tradegate; anders €2 + €1 behandelingskosten', label: 'Curvo, DEGIRO-kosten voor ETF’s (22/10/2026)', href: BRON.degiroKostenEtf },
+  { staaft: 'Overstappen naar Saxo: kosten van de vorige bank vergoed tot €1.000 als transactietegoed, 1 tot 2 maanden (buitenland 3 tot 6), effecten onderweg niet verkopen', label: 'Saxo België, overstappen naar Saxo (gelezen 03/12/2026)', href: BRON.saxoOverstap },
+  { staaft: 'DEGIRO: €1 per ETF-order in de kernselectie, €3 (= €2 + €1) voor andere ETF’s, overdracht €20 per positie plus externe kosten, wisselkoerskost AutoFX 0,25%', label: 'Quantroutine, DEGIRO fees explained (bijgewerkt augustus 2026, gelezen 08/12/2026)', href: BRON.degiroKostenQr },
 ]
 
 export default function SaxoVsDegiroPage() {
@@ -106,7 +176,7 @@ export default function SaxoVsDegiroPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        mainEntity: alleFaq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       }) }} />
 
       <div className="section-container py-10">
@@ -175,6 +245,97 @@ export default function SaxoVsDegiroPage() {
           </p>
         </section>
 
+        <section className="card mb-10" aria-labelledby="profielen">
+          <h2 id="profielen" className="font-display text-xl font-bold text-primary mb-2">Rekenvoorbeeld: welk ETF-profiel ben jij?</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Of Saxo of DEGIRO goedkoper is, hangt af van hoe vaak je koopt, in hoeveel ETF’s en of je ETF in de kernselectie van DEGIRO
+            zit. Vijf voorbeelden, berekend met de tarieven uit de vergelijkingstabel.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm table-fixed break-words hyphens-auto">
+              <thead className="border-b border-gray-100">
+                <tr>
+                  <th scope="col" className="w-[44%] text-left py-3 pr-2 text-gray-600 font-semibold">Profiel</th>
+                  <th scope="col" className="text-center py-3 px-1 font-semibold text-blue-700">Saxo per jaar</th>
+                  <th scope="col" className="text-center py-3 pl-1 font-semibold text-orange-600">DEGIRO per jaar</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {profielen.map(p => (
+                  <tr key={p.naam}>
+                    <th scope="row" className="py-2.5 pr-2 text-left align-top">
+                      <span className="block font-medium text-gray-700">{p.naam}</span>
+                      <span className="block text-xs font-normal text-gray-500">{p.wat}</span>
+                    </th>
+                    <td className={`py-2.5 px-1 text-center align-top ${p.saxo < p.degiro ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>
+                      {eur(p.saxo)}
+                      <span className="block text-xs font-normal text-gray-500">{p.saxoUitleg}</span>
+                    </td>
+                    <td className={`py-2.5 pl-1 text-center align-top ${p.degiro < p.saxo ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>
+                      {eur(p.degiro)}
+                      <span className="block text-xs font-normal text-gray-500">{p.degiroUitleg}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-600 mt-4">
+            DEGIRO is goedkoper zolang je één ETF uit de kernselectie koopt, en zeker bij grote bedragen: daar blijft het €1 per order,
+            terwijl Saxo 0,08% rekent. Saxo wint als je ETF buiten de kernselectie valt of als je elke maand over drie of meer ETF’s spreidt (bij twee is het gelijk: €24 per jaar).
+            Wat de tabel niet toont: bij DEGIRO reken je de meerwaardebelasting zelf uit en meld je de rekening bij de Nationale Bank.
+          </p>
+          <p className="text-xs text-gray-400 mt-3">
+            Makelaarsloon per jaar voor aankopen, zonder beurstaks (bij beide gelijk) en zonder verkopen. Saxo op niveau Bronze.
+            AutoInvest koopt enkel hele stuks, dus je maandbedrag per ETF moet hoger zijn dan de koers van één stuk. Koop je in een andere
+            munt dan de euro, dan komt er een wisselkoerskost bij: 0,25% bij beide. Losse aandelen staan niet in dit voorbeeld: voor het
+            DEGIRO-tarief op aandelen voor Belgische klanten spreken onze bronnen elkaar tegen (€2 tot €3 per order) en een officiële
+            Belgische tarievenlijst vonden we niet. Tarieven nagelezen tot 08/12/2026 (bronnen onderaan). Rekenvoorbeeld, geen advies.
+          </p>
+          <RekeningOpenen brokers={[saxo, degiro]} bron="saxo-vs-degiro-profielen" className="mt-5" />
+        </section>
+
+        <section className="card mb-10" id="overstappen">
+          <h2 className="font-display text-xl font-bold text-primary mb-2">Wat kost overstappen tussen Saxo en DEGIRO?</h2>
+          <p className="text-sm text-gray-600 mb-4">Effecten overzetten naar een andere bank kost per lijn. Eén lijn is één soort ETF of aandeel, ongeacht hoeveel stuks je hebt.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="border-b border-gray-100">
+                <tr>
+                  <th scope="col" className="text-left py-3 text-gray-600 font-semibold">Aantal lijnen</th>
+                  <th scope="col" className="text-center py-3 font-semibold text-blue-700">Weg bij Saxo</th>
+                  <th scope="col" className="text-center py-3 font-semibold text-orange-600">Weg bij DEGIRO*</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {lijnenVoorbeeld.map(n => (
+                  <tr key={n}>
+                    <th scope="row" className="py-2.5 text-left font-medium text-gray-700">{n}</th>
+                    <td className="py-2.5 text-center text-gray-600">{eur(n * (saxo.transferOutFee ?? 0))}</td>
+                    <td className="py-2.5 text-center text-gray-600">{eur(n * (degiro.transferOutFee ?? 0))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-600 mt-4">
+            <strong>Van DEGIRO naar Saxo:</strong> wie {OVERSTAP_LIJNEN} ETF’s overzet, betaalt {eur(OVERSTAP_LIJNEN * (degiro.transferOutFee ?? 0))} bij DEGIRO,
+            plus eventuele externe kosten. Saxo vergoedt de kosten van je vorige bank tot €{SAXO_OVERSTAP_MAX.toLocaleString('nl-BE')}, maar{' '}
+            <strong>als tegoed voor transactiekosten, niet in cash</strong>: je hebt er dus enkel iets aan als je daarna bij Saxo orders plaatst.
+            DEGIRO is een buitenlandse broker; voor een overdracht vanuit het buitenland rekent Saxo op 3 tot 6 maanden, en in die tijd kan je
+            de effecten niet verkopen. Hoe dat praktisch gaat:{' '}
+            <Link href="/belgie/saxo-rekening-openen#overstappen" className="text-accent hover:underline">Saxo-rekening openen: je beleggingen meenemen</Link>.
+          </p>
+          <p className="text-sm text-gray-600 mt-2">
+            <strong>Van Saxo naar DEGIRO:</strong> Saxo rekent {eur(OVERSTAP_LIJNEN * (saxo.transferOutFee ?? 0))} voor {OVERSTAP_LIJNEN} lijnen. Of DEGIRO
+            de kosten van je vorige bank vergoedt, staat niet in onze bronnen.
+          </p>
+          <p className="text-sm text-gray-600 mt-2">
+            Je kan ook alles laten staan en enkel nieuwe aankopen bij de andere broker doen. Verkopen en opnieuw kopen is iets anders: dan betaal je beurstaks en mogelijk meerwaardebelasting.
+          </p>
+          <p className="text-xs text-gray-400 mt-3">* Plus eventuele externe kosten, die DEGIRO niet vooraf publiceert. Tarieven: bronnen onderaan.</p>
+        </section>
+
         <div className="prose-custom max-w-3xl mb-10">
           <h2>Belastingen: wat doe je zelf bij DEGIRO?</h2>
           <p>
@@ -203,7 +364,7 @@ export default function SaxoVsDegiroPage() {
             <li><strong>Je wil zo weinig mogelijk administratie:</strong> Saxo houdt alle taksen in en een NBB-melding is niet nodig.</li>
             <li><strong>Je wil elke maand automatisch kopen:</strong> Saxo heeft AutoInvest; bij DEGIRO plaats je elke order zelf.</li>
             <li><strong>Je koopt vooral ETF’s uit de kernselectie:</strong> dan is DEGIRO met €1 per order het goedkoopst per order.</li>
-            <li><strong>Je wil later misschien overstappen:</strong> overzetten kost €20 per lijn bij DEGIRO en €75 bij Saxo.</li>
+            <li><strong>Je wil later misschien overstappen:</strong> overzetten kost €20 per lijn bij DEGIRO en €75 bij Saxo (zie <a href="#overstappen">overstappen</a>).</li>
           </ul>
           <RekeningOpenen brokers={[saxo, degiro]} bron="saxo-vs-degiro-conclusie" className="my-6" />
           <p>
@@ -219,7 +380,7 @@ export default function SaxoVsDegiroPage() {
         <section className="mb-10">
           <h2 className="font-display text-2xl font-bold text-primary mb-5">Veelgestelde vragen over Saxo en DEGIRO</h2>
           <div className="space-y-4">
-            {faq.map(({ q, a }) => (
+            {alleFaq.map(({ q, a }) => (
               <div key={q} className="card">
                 <h3 className="font-semibold text-primary mb-2">{q}</h3>
                 <p className="text-sm text-gray-600">{a}</p>
