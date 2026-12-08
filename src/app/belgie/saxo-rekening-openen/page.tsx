@@ -237,7 +237,7 @@ export default function SaxoRekeningOpenenPage() {
           <ul>
             <li>Een overdracht duurt gemiddeld 1 tot 2 maanden, vanuit een buitenlandse bank 3 tot 6 maanden.</li>
             <li>Zolang je effecten onderweg zijn, kan je ze niet verkopen. Het koersrisico draag je zelf.</li>
-            <li>Wil je later van Saxo weg, dan betaal je <strong>€75 per lijn</strong>. Bij vier ETF&apos;s is dat €300.</li>
+            <li>Wil je later van Saxo weg, dan betaal je <strong>€75 per lijn</strong>. Bij vier ETF&apos;s is dat €300. Alle andere tarieven: <Link href="/belgie/saxo-kosten" className="text-accent underline">Saxo kosten</Link>.</li>
           </ul>
           <p>Wat je vorige bank aanrekent om te vertrekken, staat in de reviews van <Link href="/reviews/bolero" className="text-accent underline">Bolero</Link> en <Link href="/reviews/degiro-belgie" className="text-accent underline">DEGIRO</Link>.</p>
 

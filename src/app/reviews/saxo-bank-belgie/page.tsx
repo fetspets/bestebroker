@@ -167,7 +167,7 @@ export default function SaxoReviewPage() {
             van {eur(VS_ORDER)} is dat {eur(VS_ORDER * FX)} bovenop de orderkost.
           </p>
           <p>
-            Beleg je meer dan €200.000 (Silver) of €1.000.000 (Gold) bij Saxo, dan krijg je lagere tarieven. Er is{' '}
+            Beleg je meer dan €200.000 (Silver) of €1.000.000 (Gold) bij Saxo, dan krijg je lagere tarieven. Alle tarieven en kleine extra kosten op één pagina: <Link href="/belgie/saxo-kosten" className="text-accent underline">Saxo kosten</Link>. Er is{' '}
             <strong>geen bewaarloon</strong> en geen jaarlijkse rekeningkost. Een order die je telefonisch laat plaatsen,
             kost €15.
           </p>
