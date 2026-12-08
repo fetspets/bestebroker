@@ -79,6 +79,8 @@ const rows: { label: string; curvo: string; broker: string }[] = [
   { label: 'Kost van de fondsen zelf', curvo: '0,05% tot 0,25% per jaar', broker: 'Afhankelijk van de ETF, bv. ±0,20% voor een wereld-ETF' },
   { label: 'Beurstaks', curvo: 'Geen, volgens Curvo vallen de fondsen onder een vrijstelling', broker: '0,12% tot 1,32% per aankoop, afhankelijk van de ETF' },
   { label: 'Meerwaardebelasting (sinds 2026)', curvo: 'Geldt ook; hoe Curvo ze afhandelt, staat niet op de prijzenpagina', broker: 'Saxo, Bolero en MeDirect houden in (opt-out kan)' },
+  { label: 'Melding bij de Nationale Bank', curvo: 'Ja: het is een buitenlandse rekening', broker: 'Niet nodig bij Saxo, Bolero en MeDirect' },
+  { label: 'Reynderstaks (obligatiefondsen)', curvo: 'Niet ingehouden: zelf aangeven, Curvo bereidt de bedragen voor', broker: 'Ingehouden bij Saxo, Bolero en MeDirect' },
   { label: 'Herbalanceren en kiezen', curvo: 'Gebeurt automatisch', broker: 'Doe je zelf' },
   { label: 'Fracties', curvo: 'Ja, elke euro wordt belegd', broker: 'Trade Republic ja; Saxo, Bolero en MeDirect hele stuks' },
   { label: 'Minimum', curvo: '€50', broker: 'Geen, maar de kost van één stuk' },
@@ -107,6 +109,7 @@ const faq = [
 const bronnen: Bron[] = [
   { staaft: 'Curvo: beheerkost 1% tot €50.000, 0,85% tot €100.000, 0,70% tot €250.000, 0,60% daarboven, per schijf, per kwartaal vooraf; fondsen 0,06–0,25%; geen transactie- of opnamekosten; geen beurstaks volgens Curvo; Reynderstaks bij obligatiefondsen; fracties; handelsnaam van NNEK, AFM 14001587; €20.000 beleggersbescherming', label: 'Curvo, prijzen (gelezen 8/12/2026)', href: BRON.curvoPrijzen },
   { staaft: 'Curvo: bewaring bij NNBG, minimum €50, vier portefeuilles (30–100% aandelen), fondsen van Vanguard, Amundi en iShares', label: 'Investing in the Web, Curvo review (bijgewerkt 24/11/2026)', href: BRON.curvoReview },
+  { staaft: 'Curvo: buitenlandse rekening, melden bij de Nationale Bank; 30% op meerwaarden van obligatiefondsen niet ingehouden, zelf aangeven (Curvo bereidt voor); start vanaf €50', label: 'Test-Aankoop Invest, robotadviseurs (6/07/2026)', href: 'https://www.test-aankoop.be/invest/beleggen/etf/artikels/2026/07/robot-adviseurs-beste' },
   { staaft: 'Saxo AutoInvest €2 per maand voor de aankopen', label: 'Saxo België, AutoInvest (gelezen 8/12/2026)', href: BRON.saxoAutoInvest },
   { staaft: 'Saxo 0,08% met minimum €2', label: 'Saxo België, tarieven aandelen (gelezen 8/12/2026)', href: BRON.saxoAandelen },
   { staaft: 'MeDirect: ETF’s €0', label: 'MeDirect, Tariffs & charges (geldig vanaf 01/07/2026, gelezen 7/12/2026)', href: BRON.medirect },
@@ -234,6 +237,7 @@ export default function CurvoVsBrokersPage() {
             <li><strong>Je wil automatisch beleggen, maar goedkoper:</strong> Saxo AutoInvest (€2 per maand) of het gratis spaarplan van Trade Republic. Herbalanceren doe je dan zelf, bv. door je maandelijkse inleg te verschuiven.</li>
           </ul>
           <p>
+            Een Belgische variant met hetzelfde model is Easyvest: zie <Link href="/vergelijking/easyvest-vs-brokers">Easyvest vs brokers</Link>.
             Wil je zelf beginnen? Lees eerst <Link href="/beste-etf-broker-belgie">de beste ETF-broker in België</Link> of vergelijk
             twee brokers in <Link href="/vergelijking/saxo-vs-medirect">Saxo vs MeDirect</Link> en{' '}
             <Link href="/vergelijking/bolero-vs-saxo">Bolero vs Saxo</Link>. Alle tarieven van Saxo staan op{' '}

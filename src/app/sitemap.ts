@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/vergelijking/saxo-vs-keytrade`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/mexem-vs-saxo`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/curvo-vs-brokers`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/vergelijking/easyvest-vs-brokers`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/bolero-kosten`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/saxo-rekening-openen`, lastModified: new Date('2026-11-30'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/saxo-kosten`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
