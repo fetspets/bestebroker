@@ -178,7 +178,9 @@ export default function BoleroReviewPage() {
           </p>
           <p>
             Let op de grens van €1.000: een order van {eur(1000)} kost {eur(kost1000)}, een order van {eur(1001)} al {eur(kost1001)}.
-            Wie maandelijks belegt, blijft dus best net onder zo&apos;n grens.
+            Wie maandelijks belegt, blijft dus best net onder zo&apos;n grens. Tarieven voor Amerikaanse aandelen, de
+            wisselkoersmarge en de kost op buitenlandse dividenden staan op{' '}
+            <Link href="/belgie/bolero-kosten" className="text-accent underline">Bolero kosten: alle tarieven</Link>.
           </p>
 
           <h2 id="rekenvoorbeeld">Rekenvoorbeeld: €300 per maand in een ETF</h2>

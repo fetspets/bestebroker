@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/belgie/pensioensparen-vs-etf`, lastModified: new Date('2026-04-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/meerwaardebelasting-2026-uitleg`, lastModified: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/vergelijking/saxo-vs-trade-republic`, lastModified: new Date('2026-12-01'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/belgie/bolero-kosten`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/saxo-rekening-openen`, lastModified: new Date('2026-11-30'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/belastingvrij-verkopen-voor-31-december`, lastModified: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/over-mij`, lastModified: new Date('2026-04-01'), changeFrequency: 'yearly', priority: 0.5 },
