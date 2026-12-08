@@ -70,7 +70,7 @@ const zelf = [
 
 const WAARDEN = [10000, 50000, 100000]
 const eur = (n: number) =>
-  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 }).format(n)
 
 const rows: { label: string; curvo: string; broker: string }[] = [
   { label: 'Wat is het?', curvo: 'Automatisch beleggen in een kant-en-klare portefeuille van fondsen (vier profielen, 30% tot 100% aandelen)', broker: 'Je kiest zelf je ETF’s en plaatst orders (of zet een spaarplan of AutoInvest op)' },

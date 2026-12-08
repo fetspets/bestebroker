@@ -64,7 +64,7 @@ const zelf = [
 
 const WAARDEN = [10000, 50000, 100000]
 const eur = (n: number) =>
-  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 }).format(n)
 const pct = (n: number) => (n * 100).toLocaleString('nl-BE', { maximumFractionDigits: 2 }) + '%'
 
 const rows: { label: string; ev: string; broker: string }[] = [
