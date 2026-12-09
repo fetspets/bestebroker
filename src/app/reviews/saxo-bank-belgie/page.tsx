@@ -164,7 +164,8 @@ export default function SaxoReviewPage() {
           <p>
             Aandelen op de Amerikaanse beurs kosten 0,08% met een minimum van $1. Je betaalt dan wel <strong>0,25%
             wisselkoerskost</strong> bij de omzetting van euro naar dollar, en opnieuw als je terug wisselt. Op een aankoop
-            van {eur(VS_ORDER)} is dat {eur(VS_ORDER * FX)} bovenop de orderkost.
+            van {eur(VS_ORDER)} is dat {eur(VS_ORDER * FX)} bovenop de orderkost. Sinds 7/12/2026 kan je een selectie Amerikaanse
+            aandelen bij Saxo ook ’s nachts verhandelen: zie <Link href="/belgie/amerikaanse-aandelen-nachts-handelen" className="text-accent underline">Amerikaanse aandelen ’s nachts handelen</Link>.
           </p>
           <p>
             Beleg je meer dan €200.000 (Silver) of €1.000.000 (Gold) bij Saxo, dan krijg je lagere tarieven. Alle tarieven en kleine extra kosten op één pagina: <Link href="/belgie/saxo-kosten" className="text-accent underline">Saxo kosten</Link>. Er is{' '}

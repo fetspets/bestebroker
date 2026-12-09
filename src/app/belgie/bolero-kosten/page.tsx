@@ -247,7 +247,7 @@ export default function BoleroKostenPage() {
               ))}
             </tbody>
           </table>
-          <p className="text-xs text-gray-500 mt-2">Andere beurzen (Londen, Zwitserland, Scandinavië, Spanje …) hebben weer andere tarieven; die staan in de tarieflijst S101 van Bolero.</p>
+          <p className="text-xs text-gray-500 mt-2">Andere beurzen (Londen, Zwitserland, Scandinavië, Spanje …) hebben weer andere tarieven; die staan in de tarieflijst S101 van Bolero. Of Bolero ook de nieuwe Amerikaanse nachtsessie aanbiedt, lees je in <Link href="/belgie/amerikaanse-aandelen-nachts-handelen" className="text-accent underline">Amerikaanse aandelen ’s nachts handelen</Link>.</p>
         </div>
 
         <section className="card mb-10 max-w-3xl" aria-labelledby="wisselkoers">
