@@ -113,8 +113,8 @@ function KrososEindejaar() {
       <p className="font-semibold text-primary text-base mb-1">Reken uit hoeveel je nog belastingvrij kan verkopen</p>
       <p className="text-gray-700 leading-relaxed mb-2">
         <strong>Krosos</strong> heeft een gratis rekenhulp die uitrekent hoeveel meerwaarde je dit jaar nog kan realiseren
-        binnen je vrijstelling. Wie de berekening per verkoop wil laten bijhouden voor de aangifte, kan de betalende app van
-        Krosos gebruiken.
+        binnen je vrijstelling. De knop opent eerst een ingevuld voorbeeld; vervang de bedragen daarna door je eigen cijfers.
+        Wie de berekening per verkoop wil laten bijhouden voor de aangifte, kan de betalende app van Krosos gebruiken.
       </p>
       {krosos.kortingscode && (
         <p className="text-gray-700 leading-relaxed mb-3">

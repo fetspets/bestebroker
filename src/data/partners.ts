@@ -24,9 +24,10 @@ export const partners: Partner[] = [
   {
     // Tweede rekenhulp van Krosos (belastingvrij verkopen vóór 31/12), voorgesteld door Krosos op 24/11/2026;
     // zelfde code en voorwaarden als 'krosos' (bewijslogboek 25/11/2026). Eigen id zodat de klikken apart meetbaar zijn.
+    // Sinds 9/12/2026 met het ingevulde voorbeeld (#r=…) dat Krosos op 4/12 en 8/12 per mail aanleverde.
     id: 'krosos-eindejaar',
     name: 'Krosos',
-    affiliateUrl: 'https://krosos.com/nl/belastingvrij-verkopen-berekenen?utm_source=bestebroker',
+    affiliateUrl: 'https://krosos.com/nl/belastingvrij-verkopen-berekenen?utm_source=bestebroker#r=3000,20000,28000,40000,1.32',
     affiliateActive: true,
     kortingscode: 'BESTEBROKER',
   },
