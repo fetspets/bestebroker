@@ -261,7 +261,8 @@ export default function SaxoKostenPage() {
           </table>
           <p className="text-xs text-gray-500 mt-3">
             Wisselmarge: Saxo 0,25%, Bolero 0,60%, MeDirect 0,8%. Bij verkoop en terugwisselen betaal je ze opnieuw. Daarbovenop
-            komt bij elke broker {usd(VS * 0.0035)} beurstaks (0,35%).
+            komt bij elke broker {usd(VS * 0.0035)} beurstaks (0,35%). Saxo laat je sinds 7/12/2026 ook ’s nachts Amerikaanse aandelen
+            kopen, tegen hetzelfde tarief: <Link href="/belgie/amerikaanse-aandelen-nachts-handelen" className="text-accent underline">Amerikaanse aandelen ’s nachts handelen</Link>.
           </p>
         </section>
 

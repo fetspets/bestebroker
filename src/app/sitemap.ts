@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/vergelijking/curvo-vs-brokers`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/easyvest-vs-brokers`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/bolero-kosten`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/belgie/amerikaanse-aandelen-nachts-handelen`, lastModified: new Date('2026-12-09'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/saxo-rekening-openen`, lastModified: new Date('2026-11-30'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/saxo-kosten`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/belgie/belastingvrij-verkopen-voor-31-december`, lastModified: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.8 },
