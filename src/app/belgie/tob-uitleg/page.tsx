@@ -6,17 +6,18 @@ import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbN
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 
 const URL = 'https://www.bestebroker.be/belgie/tob-uitleg'
-const NAGEKEKEN = '2026-11-12'
-const TITLE = 'TOB (beurstaks) 2026: tarieven, berekening en aangifte'
+const NAGEKEKEN = '2026-12-10'
+const TITLE = 'TOB betekenis: waarom VWCE 11× zoveel beurstaks kost als IWDA'
 const DESCRIPTION =
-  '0,12%, 0,35% of 1,32%? Zo zie je welk TOB-tarief jouw ETF krijgt, welke brokers de beurstaks inhouden en wat een te late aangifte kost.'
+  'De TOB is een taks op elke aankoop én verkoop. Welk van de 3 tarieven geldt voor jouw ETF, welke broker ze inhoudt en wat een vergeten aangifte kost.'
 
 const bronnen: Bron[] = [
-  { staaft: 'Tarieven en maxima, obligaties, IPO, regel per compartiment, berekening zonder makelaarsloon, brokers die de TOB regelen', label: 'Curvo, beurstaks (TOB) (3/11/2026)', href: 'https://curvo.eu/nl/artikel/beurstaks-tob' },
-  { staaft: 'Zelf aangeven via MyMinfin of per post, termijn, rekeningnummer, boetes', label: 'Curvo, TOB-aangifte (4/11/2026)', href: 'https://curvo.eu/nl/artikel/tob-aangifte' },
+  { staaft: 'Definitie, tarieven en maxima per effecttype (ook obligaties, staatsbons, GVV, warrants), geen TOB bij uitgifte', label: 'Wikifin (FSMA), de belastingen op je Belgische beleggingen (aangepast 27/1/2026, gelezen 10/12/2026)', href: 'https://www.wikifin.be/nl/belasting-werk-en-inkomen/belastingaangifte/je-roerend-inkomen/de-belastingen-op-je-belgische' },
+  { staaft: 'Tarieven en maxima, OLO 0% (niet bevestigd door Wikifin of de wettekst), IPO, regel per compartiment, berekening zonder makelaarsloon, brokers die de TOB regelen', label: 'Curvo, beurstaks (TOB) (3/11/2026)', href: 'https://curvo.eu/nl/artikel/beurstaks-tob' },
+  { staaft: 'Zelf aangeven via MyMinfin (menu) of per post, geen aangifte per e-mail sinds juli 2025, termijn, rekeningnummer, mededeling, boetes (max. €2.600), nalatigheidsinterest 7%', label: 'Curvo, TOB-aangifte (4/11/2026, gelezen 10/12/2026)', href: 'https://curvo.eu/nl/artikel/tob-aangifte' },
   { staaft: 'Wanneer zelf aangeven, maxima, rekeningnummer, termijn', label: 'KBC Private Banking, beurstaks bij buitenlandse brokers (8/10/2026)', href: 'https://www.kbc.be/private-banking/nl/nieuws/fiscaal-juridisch/Belgische-beurstaks-een-vaak-vergeten-verplichting-bij-buitenlandse-broker.html' },
   { staaft: 'Tarieven per effecttype, beursintroductie 0%, TOB bij buitenlandse brokers sinds 2017', label: 'Test-Aankoop, taks op beursverrichtingen', href: 'https://www.test-aankoop.be/invest/fiscaliteit-en-wetgeving/belastingheffing/dossiers/taks-op-beursverrichtingen-tob' },
-  { staaft: 'Vrijstellingen (uitgifte, niet-inwoners, geen tussenpersoon), afgeleide producten, aansprakelijke vertegenwoordiger, boete per begonnen week', label: 'Forum for the Future, FAQ taks op de beursverrichtingen', href: 'https://blog.forumforthefuture.be/nl/article/faq-taks-op-de-beursverrichtingen/24406' },
+  { staaft: 'Wettelijke tarieftabel sinds 8/1/2018 (obligaties en effecten van de openbare schuld 0,12%, andere effecten 0,35%), vrijstellingen (uitgifte, niet-inwoners, geen tussenpersoon), afgeleide producten, aansprakelijke vertegenwoordiger, boete per begonnen week', label: 'Forum for the Future, FAQ taks op de beursverrichtingen', href: 'https://blog.forumforthefuture.be/nl/article/faq-taks-op-de-beursverrichtingen/24406' },
   { staaft: 'TOB VWCE 1,32% en IWDA 0,12%', label: 'Curvo, VWCE vs IWDA (22/10/2026)', href: 'https://curvo.eu/nl/artikel/vwce-vs-iwda' },
   { staaft: 'Officiële informatie en formulieren', label: 'FOD Financiën, taks op beursverrichtingen', href: 'https://financien.belgium.be/nl/experten_partners/investeerders/taks-op-beursverrichtingen' },
 ]
@@ -31,7 +32,8 @@ export const metadata: Metadata = {
 type Tarief = { type: string; noot?: string; tarief: string; max: string }
 
 const aandelenEnFondsen: Tarief[] = [
-  { type: 'Aandelen', noot: 'Ook op een buitenlandse beurs', tarief: '0,35%', max: '€1.600' },
+  { type: 'Aandelen', noot: 'Ook op een buitenlandse beurs. Ook warrants, rechten en vastgoedcertificaten', tarief: '0,35%', max: '€1.600' },
+  { type: 'Aandelen van een GVV', noot: 'Gereglementeerde vastgoedvennootschap, ingeschreven bij de FSMA', tarief: '0,12%', max: '€1.300' },
   { type: 'Aandelen bij een beursgang (IPO)', tarief: '0%', max: '–' },
   { type: 'ETF geregistreerd in de EER, niet in België', noot: 'Kapitaliserend of uitkerend, bv. IWDA, EMIM', tarief: '0,12%', max: '€1.300' },
   { type: 'ETF geregistreerd in België, kapitaliserend', noot: 'Bv. VWCE. Bij aankoop én verkoop', tarief: '1,32%', max: '€4.000' },
@@ -42,9 +44,8 @@ const aandelenEnFondsen: Tarief[] = [
 ]
 
 const obligaties: Tarief[] = [
-  { type: 'Lineaire obligatie (OLO)', tarief: '0%', max: '–' },
-  { type: 'Staatsbon', tarief: '0,12%', max: '€1.300' },
-  { type: 'Andere obligaties', noot: 'Aankoop 0%, verkoop 0,12%', tarief: '0 / 0,12%', max: '€1.300' },
+  { type: 'Obligaties, kasbons en staatsbons', noot: 'Bij aankoop én verkoop op de beurs (secundaire markt). Intekenen bij uitgifte: 0%', tarief: '0,12%', max: '€1.300' },
+  { type: 'Lineaire obligatie (OLO)', noot: 'Bronnen spreken elkaar tegen: zie de uitleg onder de tabel', tarief: '0 of 0,12%', max: '€1.300' },
 ]
 
 /** TOB per transactie: tarief × bedrag, met het wettelijke maximum per transactie. */
@@ -78,6 +79,10 @@ const faq = [
   {
     q: 'Hoeveel TOB betaal je op een ETF?',
     a: 'Dat hangt af van waar de ETF geregistreerd is. In de EER maar niet in België (zoals IWDA): 0,12%. In België geregistreerd en kapitaliserend (zoals VWCE): 1,32%. In België geregistreerd en uitkerend: 0,12%. Niet geregistreerd in de EER: 0,35%.',
+  },
+  {
+    q: 'Waarom betaal je op VWCE meer TOB dan op IWDA?',
+    a: 'VWCE is in België geregistreerd en kapitaliserend: 1,32% (max. €4.000). IWDA is niet in België geregistreerd: 0,12% (max. €1.300). Op €1.000 is dat €13,20 tegenover €1,20, telkens bij aankoop én bij verkoop: 11 keer zoveel.',
   },
   {
     q: 'Wordt de TOB berekend op het bedrag met of zonder makelaarsloon?',
@@ -150,7 +155,7 @@ export default function TobUitlegPage() {
 
         <header className="mb-8">
           <h1 className="font-display text-3xl md:text-4xl font-bold text-primary mb-3">
-            TOB (beurstaks) in 2026: tarieven, berekening en aangifte
+            TOB (beurstaks): betekenis, tarieven 2026 en aangifte
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mb-4">
             De taks op beursverrichtingen betaal je bij elke aankoop én elke verkoop. Voor de meeste ETF’s is dat 0,12%, voor
@@ -159,6 +164,21 @@ export default function TobUitlegPage() {
           </p>
           <LastUpdated date={NAGEKEKEN} />
         </header>
+
+        <section className="mb-10 max-w-3xl" aria-labelledby="betekenis">
+          <h2 id="betekenis" className="font-display text-xl font-bold text-primary mb-3">Wat betekent TOB?</h2>
+          <p className="text-gray-700 mb-3">
+            <strong>TOB</strong> staat voor <strong>taks op beursverrichtingen</strong>, in de volksmond de{' '}
+            <strong>beurstaks</strong>. Het is een Belgische belasting op elke aankoop en elke verkoop van een effect (aandeel,
+            ETF, obligatie, fonds) via een bank of broker. Je betaalt ze dus twee keer: bij het kopen en bij het verkopen, ook als
+            je verlies maakt.
+          </p>
+          <p className="text-gray-700">
+            Ze verschilt van de <Link href="/belgie/meerwaardebelasting-broker">meerwaardebelasting</Link> (10% op je winst
+            boven een vrijstelling, sinds 2026): de TOB is een klein percentage van het bedrag van elke order, ongeacht winst of
+            verlies.
+          </p>
+        </section>
 
         <section className="card mb-10" aria-labelledby="kort">
           <h2 id="kort" className="font-display text-xl font-bold text-primary mb-3">In het kort</h2>
@@ -176,7 +196,9 @@ export default function TobUitlegPage() {
           <TariefTabel rijen={obligaties} caption="Obligaties" />
           <p className="text-xs text-gray-500">
             Het maximum geldt per transactie: hetzelfde effect, dezelfde persoon, dezelfde markt. Bij intekening op nieuwe
-            effecten (uitgifte) betaal je geen TOB. Opties, futures en CFD’s vallen er niet onder. De tarieven en maxima zijn
+            effecten (uitgifte) betaal je geen TOB. OLO’s: Curvo vermeldt 0%, maar Wikifin (FSMA) en de wettelijke tarieftabel
+            noemen geen uitzondering en zetten obligaties en effecten van de openbare schuld op 0,12%. Wij konden dat niet in een
+            officiële bron van de FOD Financiën nalezen: kijk op de afrekening van je bank. Opties, futures en CFD’s vallen er niet onder. De tarieven en maxima zijn
             sinds 2018 niet gewijzigd; geen van de bronnen meldt een wijziging in 2025 of 2026.
           </p>
         </section>
@@ -296,17 +318,17 @@ export default function TobUitlegPage() {
             ze niet inhoudt. Je geeft aan en betaalt per maand waarin je transacties deed.
           </p>
           <ol>
-            <li>Log in op <strong>MyMinfin</strong> en zoek de aangifte voor de taks op beursverrichtingen (onder de diverse taksen). Per post kan ook, met het formulier van de FOD Financiën.</li>
+            <li>Log in op <strong>MyMinfin</strong> (eID of itsme) en kies <em>Mijn inzendingen</em> → <em>Diverse belastingen</em> → <em>TOB - Beursbelasting</em>. Per post kan ook, met het formulier van de FOD Financiën; doe niet allebei. Per e-mail aangeven kan sinds juli 2025 niet meer.</li>
             <li>Vul per transactie de datum, het type effect, het bedrag in euro en het tarief in.</li>
-            <li>Betaal het totaal op de rekening die MyMinfin opgeeft (volgens Curvo en KBC: BE39 6792 0022 9319), met de gestructureerde mededeling uit de aangifte.</li>
+            <li>Betaal het totaal op de rekening die MyMinfin opgeeft (volgens Curvo en KBC: BE39 6792 0022 9319), met de gestructureerde mededeling die je na het indienen krijgt. Neem het rekeningnummer altijd over uit MyMinfin zelf.</li>
             <li>Doe aangifte en betaling uiterlijk op de <strong>laatste werkdag van de tweede maand</strong> na de maand van de transactie. Een aankoop in maart geef je dus uiterlijk eind mei aan.</li>
           </ol>
 
           <h3>Wat kost een te late of foute aangifte?</h3>
           <ul>
-            <li>Te laat: <strong>€50 per begonnen week</strong>, tot maximaal 52 weken.</li>
+            <li>Te laat: <strong>€50 per begonnen week</strong>, tot maximaal 52 weken (dus hoogstens €2.600).</li>
             <li>Onjuist of onvolledig: tot <strong>vijf keer de ontdoken taks</strong>, met een minimum van €250.</li>
-            <li>Te laat betaald: daarbovenop nalatigheidsinterest.</li>
+            <li>Te laat betaald: daarbovenop nalatigheidsinterest (7% per jaar volgens Curvo).</li>
           </ul>
           <p>
             Vergeten? Geef de gemiste maanden zo snel mogelijk alsnog aan: de boete voor laattijdigheid loopt per week op.
@@ -315,7 +337,7 @@ export default function TobUitlegPage() {
           <h2>Wanneer betaal je geen TOB?</h2>
           <ul>
             <li>Bij intekening op nieuwe effecten (uitgifte, beursgang).</li>
-            <li>Bij een lineaire obligatie (OLO) en bij de aankoop van andere obligaties (bij verkoop wel 0,12%).</li>
+            <li>Bij intekening op nieuwe obligaties bij uitgifte (op de beurs betaal je wel 0,12%).</li>
             <li>Op opties, futures en CFD’s.</li>
             <li>Bij een rechtstreekse verkoop tussen twee particulieren, zonder tussenpersoon.</li>
             <li>Als je geen Belgische inwoner bent en voor eigen rekening handelt.</li>
