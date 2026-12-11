@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/beste-broker-belgie`, lastModified: new Date('2026-04-01'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/beste-etf-broker-belgie`, lastModified: new Date('2026-04-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/broker-meerwaardebelasting-2026`, lastModified: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/goedkoopste-broker-belgie`, lastModified: new Date('2026-04-01'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/goedkoopste-broker-belgie`, lastModified: new Date('2026-12-11'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/degiro-vs-bolero`, lastModified: new Date('2026-04-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/saxo-vs-degiro`, lastModified: new Date('2026-04-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/bolero-vs-saxo`, lastModified: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.8 },
