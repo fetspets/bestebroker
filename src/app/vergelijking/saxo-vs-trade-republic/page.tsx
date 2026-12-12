@@ -246,6 +246,7 @@ export default function SaxoVsTradeRepublicPage() {
           <RekeningOpenen brokers={[saxo, tr]} bron="saxo-vs-tr-conclusie" className="my-6" />
           <p>
             Meer details: <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>,{' '}
+            <Link href="/belgie/saxo-kosten">alle kosten van Saxo</Link>,{' '}
             <Link href="/reviews/trade-republic-belgie">review van Trade Republic</Link> en{' '}
             <Link href="/vergelijking/saxo-vs-degiro">Saxo vs DEGIRO</Link>. Kies je voor Saxo? Op{' '}
             <Link href="/belgie/saxo-rekening-openen">Saxo-rekening openen, stap voor stap</Link> lees je wat je nodig hebt.

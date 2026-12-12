@@ -462,7 +462,8 @@ export default function BoleroVsSaxoPage() {
           </ul>
           <RekeningOpenen brokers={[bolero, saxo]} bron="bolero-vs-saxo-conclusie" className="my-6" />
           <p>
-            Meer details: <Link href="/reviews/bolero">review van Bolero</Link>, <Link href="/belgie/bolero-kosten">alle kosten van Bolero</Link>, <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>{' '}
+            Meer details: <Link href="/reviews/bolero">review van Bolero</Link>, <Link href="/belgie/bolero-kosten">alle kosten van Bolero</Link>, <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>,{' '}
+            <Link href="/belgie/saxo-kosten">alle kosten van Saxo</Link>{' '}
             en <Link href="/vergelijking/saxo-vs-medirect">Saxo vs MeDirect</Link>.
           </p>
           <p>
