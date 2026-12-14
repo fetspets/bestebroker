@@ -218,7 +218,7 @@ export default function BoleroKostenPage() {
             </tbody>
           </table>
           <p className="text-xs text-gray-500 mt-3 mb-5">
-            Saxo: 0,08% met minimum €2 (niveau Bronze). MeDirect: €0 voor ETF&apos;s, maar 0,15% (min. €2,50) voor aandelen.
+            Saxo: 0,08% met minimum €2 (niveau Bronze; alle tarieven op <Link href="/belgie/saxo-kosten" className="text-accent underline">kosten van Saxo</Link>). MeDirect: €0 voor ETF&apos;s, maar 0,15% (min. €2,50) voor aandelen.
             Trade Republic rekent €1 per order, DEGIRO €1 voor ETF&apos;s uit zijn kernselectie. Wat dat over een jaar betekent,
             reken je na met de <Link href="/beste-etf-broker-belgie#rekenhulp" className="text-accent underline">ETF-rekenhulp met beurstaks</Link>.
           </p>

@@ -368,7 +368,8 @@ export default function SaxoVsDegiroPage() {
           </ul>
           <RekeningOpenen brokers={[saxo, degiro]} bron="saxo-vs-degiro-conclusie" className="my-6" />
           <p>
-            Meer details: <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>, <Link href="/reviews/degiro-belgie">review van DEGIRO</Link>{' '}
+            Meer details: <Link href="/reviews/saxo-bank-belgie">review van Saxo</Link>, <Link href="/belgie/saxo-kosten">alle kosten van Saxo</Link>,{' '}
+            <Link href="/reviews/degiro-belgie">review van DEGIRO</Link>{' '}
             en <Link href="/vergelijking/degiro-vs-bolero">DEGIRO vs Bolero</Link>.
           </p>
           <p>

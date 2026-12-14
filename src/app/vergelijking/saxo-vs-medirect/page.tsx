@@ -362,7 +362,8 @@ export default function SaxoVsMeDirectPage() {
           <h2>ETF-kosten: €0 tegenover €2</h2>
           <p>
             MeDirect maakte in augustus 2025 alle ETF’s provisievrij. Je betaalt enkel de <Link href="/belgie/tob-uitleg">beurstaks (TOB)</Link>,
-            die bij elke Belgische broker even hoog is. Bij Saxo betaal je 0,08% met minimum €2 per order, of €2 per maand als je via AutoInvest koopt.
+            die bij elke Belgische broker even hoog is. Bij Saxo betaal je 0,08% met minimum €2 per order, of €2 per maand als je via AutoInvest koopt. Alle tarieven, ook de wisselkoerskost en de overdracht, staan op{' '}
+            <Link href="/belgie/saxo-kosten">kosten van Saxo</Link>.
             Voor aandelen zijn beide betalend, en daar is Saxo goedkoper.
           </p>
 

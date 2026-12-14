@@ -319,6 +319,10 @@ export default function SaxoKostenPage() {
               { href: '/belgie/saxo-rekening-openen', label: 'Saxo-rekening openen', sub: 'Zo werkt het, in 3 stappen' },
               { href: '/vergelijking/bolero-vs-saxo', label: 'Bolero vs Saxo', sub: 'Welke is goedkoper voor jouw orders?' },
               { href: '/vergelijking/saxo-vs-medirect', label: 'Saxo vs MeDirect', sub: 'AutoInvest vs gratis ETF’s' },
+              { href: '/vergelijking/saxo-vs-degiro', label: 'Saxo vs DEGIRO', sub: 'Wat kost jouw maandelijkse ETF-aankoop?' },
+              { href: '/vergelijking/saxo-vs-trade-republic', label: 'Saxo vs Trade Republic', sub: 'Vijf gewone situaties doorgerekend' },
+              { href: '/vergelijking/saxo-vs-keytrade', label: 'Saxo vs Keytrade', sub: 'Vijf rekenvoorbeelden en de wisselkoerskost' },
+              { href: '/vergelijking/mexem-vs-saxo', label: 'Mexem vs Saxo', sub: 'Kosten, taksen en aangifte' },
             ].map(({ href, label, sub }) => (
               <Link key={href} href={href} className="card hover:shadow-md transition-shadow group">
                 <p className="font-semibold text-primary group-hover:text-accent transition-colors">{label}</p>
