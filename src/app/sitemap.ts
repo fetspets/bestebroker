@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/belgie/meerwaardebelasting-2026-uitleg`, lastModified: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/vergelijking/saxo-vs-trade-republic`, lastModified: new Date('2026-12-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/saxo-vs-keytrade`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/vergelijking/bolero-vs-medirect`, lastModified: new Date('2026-12-15'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/mexem-vs-saxo`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/curvo-vs-brokers`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/vergelijking/easyvest-vs-brokers`, lastModified: new Date('2026-12-08'), changeFrequency: 'monthly', priority: 0.8 },

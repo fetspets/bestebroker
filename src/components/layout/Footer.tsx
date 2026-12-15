@@ -59,6 +59,7 @@ export function Footer() {
                 ['/beste-etf-broker-belgie', 'Beste ETF-broker'],
                 ['/goedkoopste-broker-belgie', 'Goedkoopste broker'],
                 ['/vergelijking/degiro-vs-bolero', 'DEGIRO vs Bolero'],
+                ['/vergelijking/bolero-vs-medirect', 'Bolero vs MeDirect'],
                 ['/vergelijking/saxo-vs-degiro', 'Saxo vs DEGIRO'],
                 ['/vergelijking/saxo-vs-trade-republic', 'Saxo vs Trade Republic'],
                 ['/vergelijking/saxo-vs-keytrade', 'Saxo vs Keytrade'],

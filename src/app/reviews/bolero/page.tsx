@@ -286,7 +286,8 @@ export default function BoleroReviewPage() {
             Bolero past bij wie de Belgische taksen wil laten inhouden, een Belgische bank wil en geen effecten wil laten
             uitlenen. Voor kleine orders tot €250 is de kost €2,50; vanaf €1.000 tot €2.500 betaal je €7,50 per order.
             Wie maandelijks automatisch wil beleggen, vindt bij Bolero geen automatische afschrijving.
-            Vergelijk zelf met <Link href="/vergelijking/bolero-vs-saxo" className="text-accent underline">Bolero vs Saxo</Link>{' '}
+            Vergelijk zelf met <Link href="/vergelijking/bolero-vs-saxo" className="text-accent underline">Bolero vs Saxo</Link>,{' '}
+            <Link href="/vergelijking/bolero-vs-medirect" className="text-accent underline">Bolero vs MeDirect</Link>{' '}
             of <Link href="/vergelijking/degiro-vs-bolero" className="text-accent underline">DEGIRO vs Bolero</Link>.
             Dit is algemene informatie, geen persoonlijk advies.
           </p>
