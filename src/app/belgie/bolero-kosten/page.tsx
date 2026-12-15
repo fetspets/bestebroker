@@ -348,6 +348,7 @@ export default function BoleroKostenPage() {
             {[
               { href: '/reviews/bolero', label: 'Bolero review', sub: 'Taksen, opt-out, Invest & Repeat' },
               { href: '/vergelijking/bolero-vs-saxo', label: 'Bolero vs Saxo', sub: 'Welke is goedkoper voor jouw orders?' },
+              { href: '/vergelijking/bolero-vs-medirect', label: 'Bolero vs MeDirect', sub: 'ETF’s, Amerikaanse aandelen en overstappen' },
               { href: '/vergelijking/degiro-vs-bolero', label: 'DEGIRO vs Bolero', sub: 'Kosten en taksen naast elkaar' },
               { href: '/goedkoopste-broker-belgie', label: 'Goedkoopste broker in België', sub: 'Alle brokers per orderbedrag' },
             ].map(({ href, label, sub }) => (

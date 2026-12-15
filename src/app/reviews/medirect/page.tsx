@@ -459,6 +459,7 @@ export default function MeDirectReviewPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               { href: '/vergelijking/saxo-vs-medirect', label: 'Saxo vs MeDirect: AutoInvest of gratis ETF’s' },
+              { href: '/vergelijking/bolero-vs-medirect', label: 'Bolero vs MeDirect: kosten per orderbedrag' },
               { href: '/beste-etf-broker-belgie', label: 'Beste ETF-broker in België' },
               { href: '/goedkoopste-broker-belgie', label: 'Goedkoopste broker in België 2026' },
               { href: '/beste-broker-belgie', label: 'Alle brokers vergelijken' },
