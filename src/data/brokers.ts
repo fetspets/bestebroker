@@ -233,7 +233,7 @@ export const brokers: Broker[] = [
     bestFor: ['Wie effecten niet wil laten uitlenen', 'Wie al bij KBC of CBC bankiert', 'Wie kleine orders tot €250 plaatst'],
     transferOutFee: 50,
     nbbRegistrationRequired: false,
-    lastVerified: '2026-10-23',
+    lastVerified: '2026-12-16',
   },
   {
     id: 'medirect',
@@ -388,7 +388,7 @@ export const brokers: Broker[] = [
     bestFor: ['Beleggers die de meerwaardebelasting zelf willen aangeven', 'Wie vooral ETF\'s uit de kernselectie koopt'],
     transferOutFee: 20,
     nbbRegistrationRequired: true,
-    lastVerified: '2026-10-23',
+    lastVerified: '2026-12-16',
   },
   {
     id: 'trade-republic',
@@ -426,7 +426,7 @@ export const brokers: Broker[] = [
       itsmeOnboarding: false,
     },
     security: {
-      securitiesLending: 'default',
+      securitiesLending: 'never', // Curvo, Trade Republic review (03/11/2026): leent niet uit
       depositProtection: 20000,
       depositScheme: 'Duitse stelsels: €20.000 voor effecten, €100.000 voor cash',
       regulator: ['BaFin', 'FSMA'],
@@ -459,7 +459,7 @@ export const brokers: Broker[] = [
     bestFor: ['Wie in kleine bedragen periodiek in ETF\'s belegt', 'Wie een eenvoudige app zoekt'],
     transferOutFee: 25,
     nbbRegistrationRequired: false,
-    lastVerified: '2026-10-23',
+    lastVerified: '2026-12-16',
   },
   {
     id: 'keytrade',

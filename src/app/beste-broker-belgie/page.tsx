@@ -12,8 +12,8 @@ import { BookRecommendationBlock } from '@/components/book/BookRecommendationBlo
 const URL = 'https://www.bestebroker.be/beste-broker-belgie'
 const TITLE = 'Beste broker België 2026: wat kost €100 per maand echt?'
 const DESCRIPTION =
-  'Kleine maandbedragen, één grote aankoop of nooit zelf aangifte doen: per situatie verschilt de goedkoopste broker. Zes brokers met bronnen, november 2026.'
-const NAGEKEKEN = '2026-11-17'
+  'Kleine maandbedragen, één grote aankoop of nooit zelf aangifte doen: per situatie verschilt de goedkoopste broker. Zes brokers met bronnen, december 2026.'
+const NAGEKEKEN = '2026-12-16'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -44,7 +44,7 @@ const situaties: { vraag: string; antwoord: string; letOp: string; link: { href:
   {
     vraag: 'Je belegt elke maand €100 of €500 in één ETF',
     antwoord: laagste(b => maandelijkseEtfKost(b, 100).perMaand * 12).map(({ b, kost }) => `${b.name} ${eur(kost)}`).join(' · ') + ' per jaar',
-    letOp: `${laagste(b => maandelijkseEtfKost(b, 500).perMaand).map(x => x.b.id).join() === laagste(b => maandelijkseEtfKost(b, 100).perMaand).map(x => x.b.id).join() ? 'Bij €500 per maand zijn het dezelfde drie. ' : ''}DEGIRO: enkel voor een ETF uit de kernselectie via Tradegate, anders €3 per order. Trade Republic: via het gratis spaarplan. Bij Bolero en Keytrade stijgt de kost per order met het bedrag: ${eur(maandelijkseEtfKost(metNaam('bolero'), 500).perMaand)} en ${eur(maandelijkseEtfKost(metNaam('keytrade'), 500).perMaand)} per order van €500.`,
+    letOp: `${laagste(b => maandelijkseEtfKost(b, 500).perMaand).map(x => x.b.id).join() === laagste(b => maandelijkseEtfKost(b, 100).perMaand).map(x => x.b.id).join() ? 'Bij €500 per maand zijn het dezelfde drie. ' : ''}DEGIRO: enkel voor een ETF uit de kernselectie via Tradegate, anders €3 per order plus tot €2,50 per jaar per buitenlandse beurs. Trade Republic: via het gratis spaarplan. Bij Bolero en Keytrade stijgt de kost per order met het bedrag: ${eur(maandelijkseEtfKost(metNaam('bolero'), 500).perMaand)} en ${eur(maandelijkseEtfKost(metNaam('keytrade'), 500).perMaand)} per order van €500.`,
     link: { href: '/beste-etf-broker-belgie', label: 'Rekenhulp ETF-broker met beurstaks' },
   },
   {
@@ -65,7 +65,7 @@ const situaties: { vraag: string; antwoord: string; letOp: string; link: { href:
       .filter(b => b.taxes.tob && b.taxes.dividendTax && b.taxes.reynders && b.taxes.capitalGainsTax && !b.nbbRegistrationRequired)
       .map(b => b.name)
       .join(' · '),
-    letOp: 'Trade Republic houdt de meerwaardebelasting enkel in als je ervoor kiest. Bij DEGIRO geef je alles behalve de beurstaks zelf aan en meld je de rekening bij de Nationale Bank.',
+    letOp: 'Wie de meerwaardebelasting laat inhouden, moet de vrijstelling van €10.000 wel zelf terugvragen via de aangifte. Trade Republic houdt ze enkel in als je ervoor kiest. Bij DEGIRO geef je alles behalve de beurstaks zelf aan en meld je de rekening bij de Nationale Bank.',
     link: { href: '/broker-meerwaardebelasting-2026', label: 'Meerwaardebelasting per broker' },
   },
 ]
@@ -81,31 +81,49 @@ const BRON = {
   trReview: 'https://curvo.eu/nl/artikel/trade-republic-review',
   trTestAankoop: 'https://www.test-aankoop.be/invest/beleggen/etf/artikels/2026/09/trade-republic-belgie-beoordeling-kosten-fiscaliteit-beleggingen',
   spaarplannen: 'https://curvo.eu/article/best-etf-savings-plan-belgium',
-  besteEtf: 'https://curvo.eu/nl/artikel/beste-broker-belgie-etf',
+  besteEtf: 'https://curvo.eu/article/best-broker-belgium-etf',
+  degiroTarieven: 'https://www.degiro.nl/tarieven',
+  trReviewEn: 'https://curvo.eu/article/trade-republic-review',
+  keytradeKosten: 'https://brokerchooser.com/nl/broker-reviews/keytrade-bank-review/keytrade-bank-fees',
+  keytradeTrading: 'https://www.keytradebank.be/en/investing/trading',
+  taVergelijking: 'https://www.test-aankoop.be/geld/beleggen/nieuws/beleggen-etf-belfius-ing-kosten-vergelijking',
+  taMakelaars: 'https://www.test-aankoop.be/invest/beleggen/aandelen/news/makelaar-kosten-vergelijking',
+  mwbBolero: 'https://www.bolero.be/nl/lp/meerwaardebelasting/bronheffing-en-opt-out',
+  mwbBelfius: 'https://www.belfius.be/retail/nl/producten/sparen-beleggen/info-publicaties/meerwaardebelasting/index.aspx',
+  lightyear: 'https://curvo.eu/article/lightyear-review',
+  tobVfb: 'https://www.vfb.be/tob-of-taks-op-beursoperaties-of-beurstaks',
   degiroKostenEtf: 'https://curvo.eu/nl/artikel/degiro-kosten-etf',
   keytradeTarieven: 'https://keytradebank.be/en/new-trading-tariffs-2025',
   keytradeReview: 'https://curvo.eu/nl/artikel/keytrade-review',
   tob: 'https://curvo.eu/nl/artikel/hoe-je-de-beurstaks-van-een-etf-berekent',
-  mwb: 'https://kpmg.com/be/nl/insights/my-tax-compass-de-trends-die-op-uw-fiscale-radar-moeten-staan/people-services-updates/meerwaardebelasting-goedgekeurd-door-het-parlement.html',
 }
 
 const bronnen: Bron[] = [
-  { staaft: 'Kost per ETF-order van €1.000: Saxo €2, Trade Republic €1, DEGIRO €1, MeDirect €0, Bolero €5, Keytrade €5,95', label: 'Curvo, beste broker België voor ETF’s (03/11/2026)', href: BRON.besteEtf },
-  { staaft: 'DEGIRO: €1 enkel via Tradegate; €2 + €1 behandelingskosten buiten de kernselectie', label: 'Curvo, DEGIRO-kosten voor ETF’s (22/10/2026)', href: BRON.degiroKostenEtf },
+  { staaft: 'Kost per ETF-order van €1.000: Saxo €2, Trade Republic €1, DEGIRO €1, MeDirect €0, Bolero €5, Keytrade €5,95', label: 'Curvo, best brokers in Belgium for ETFs (24/11/2026)', href: BRON.besteEtf },
+  { staaft: 'Kost per jaar van een maandelijks plan van €100 en €500: Trade Republic €0, Saxo €24, Bolero €30 en €60; ING €1,20 en €6, Belfius €12', label: 'Test-Aankoop, Belfius en ING verlagen hun ETF-kosten (11/12/2026)', href: BRON.taVergelijking },
+  { staaft: 'Geen bewaarloon vermeld bij de zes brokers in deze vergelijking (wel bij o.a. BNP Paribas Fortis en Deutsche Bank)', label: 'Test-Aankoop, vergelijking van 19 brokers (4/9/2026)', href: BRON.taMakelaars },
+  { staaft: 'DEGIRO: kernselectie €0 + €1 via Tradegate, andere ETF’s €2 + €1; aansluitingskosten 0,25% met een maximum van €2,50 per beurs per jaar (niet voor Euronext Amsterdam en Brussel); geen bewaarloon', label: 'DEGIRO, tarieven (gelezen 16/12/2026)', href: BRON.degiroTarieven },
+  { staaft: 'DEGIRO: geen aansluitingskosten op Tradegate voor de kernselectie; €2 + €1 behandelingskosten buiten de kernselectie', label: 'Curvo, DEGIRO-kosten voor ETF’s (22/10/2026)', href: BRON.degiroKostenEtf },
   { staaft: 'Transactiekosten Saxo (0,08%, minimum €2) en securities lending', label: 'Curvo, Saxo review', href: BRON.saxoReview },
   { staaft: 'AutoInvest Saxo (€2 per maand)', label: 'Saxo, AutoInvest', href: BRON.saxoAutoInvest },
-  { staaft: 'Staffel Bolero (€2,50 tot €250, €5 tot €1.000, €7,50 tot €2.500, €15 per €10.000)', label: 'Bolero, tarievenlijst S101', href: BRON.boleroTarieven },
+  { staaft: 'Staffel Bolero (€2,50 tot €250, €5 tot €1.000, €7,50 tot €2.500, €15 per €10.000)', label: 'Bolero, tarievenlijst S101 (gelezen 16/12/2026)', href: BRON.boleroTarieven },
   { staaft: 'Taksen, spaarplan en bescherming Bolero', label: 'Curvo, Bolero review (08/10/2026)', href: BRON.boleroReview },
   { staaft: 'MeDirect: geen makelaarsloon op ETF’s, taksen ingehouden', label: 'Curvo, MeDirect review (03/09/2026)', href: BRON.medirectReview },
   { staaft: 'MeDirect: aandelen minimum €2,50 sinds 1/7/2026', label: 'Test-Aankoop (06/2026)', href: BRON.medirectAandelen },
   { staaft: 'DEGIRO: €1 kernselectie, €3 andere ETF’s, TOB ingehouden, rest zelf, NBB-melding', label: 'Curvo, DEGIRO review (03/09/2026)', href: BRON.degiroReview },
   { staaft: 'Trade Republic: Belgisch bijkantoor sinds 15/09/2026, taksen ingehouden', label: 'Test-Aankoop (15/09/2026)', href: BRON.trTestAankoop },
   { staaft: 'Trade Republic: €1 per order', label: 'Curvo, Trade Republic review (18/09/2026)', href: BRON.trReview },
+  { staaft: 'Trade Republic leent je effecten niet uit; spaarplan zonder transactiekost, in fracties; €2 als je zelf de beurs kiest', label: 'Curvo, Trade Republic review (3/11/2026)', href: BRON.trReviewEn },
   { staaft: 'Spaarplannen Saxo, Trade Republic (kosteloos, fracties) en Bolero (enkel hele stuks)', label: 'Curvo, beste ETF-spaarplan België (22/10/2026)', href: BRON.spaarplannen },
   { staaft: 'Staffel Keytrade (€2,45 / €5,95 / €14,95, +€7,50 per €10.000)', label: 'Keytrade Bank, tarieven 2025', href: BRON.keytradeTarieven },
+  { staaft: 'Zelfde staffel Keytrade nog van kracht; geen bewaarloon voor particulieren', label: 'BrokerChooser, kosten Keytrade Bank (10/12/2026)', href: BRON.keytradeKosten },
+  { staaft: 'Keytrade: vanaf €2,45 per order tot €250 op Euronext Brussel, Parijs en Amsterdam; geen uitlenen van effecten', label: 'Keytrade Bank, trading (gelezen 16/12/2026)', href: BRON.keytradeTrading },
   { staaft: 'Keytrade: taksen, bescherming FGDR', label: 'Curvo, Keytrade review', href: BRON.keytradeReview },
   { staaft: 'TOB-tarieven ETF’s (0,12% / 1,32% / 0,35%) en maxima; VWCE in België geregistreerd', label: 'Curvo, beurstaks ETF (08/10/2026)', href: BRON.tob },
-  { staaft: 'Meerwaardebelasting: 10%, vrijstelling €10.000, vanaf 1/1/2026, inhouding met opt-out', label: 'KPMG België, meerwaardebelasting goedgekeurd', href: BRON.mwb },
+  { staaft: 'Lightyear houdt geen TOB, roerende voorheffing of meerwaardebelasting in; NBB-melding nodig', label: 'Curvo, Lightyear review (3/11/2026)', href: BRON.lightyear },
+  { staaft: 'Beurstaks: 0,12% (max. €1.300), 0,35% (max. €1.600), 1,32% (max. €4.000) per transactie', label: 'Vlaamse Federatie van Beleggers, beurstaks (gelezen 16/12/2026)', href: BRON.tobVfb },
+  { staaft: 'Meerwaardebelasting: vast tarief 10%, vrijstelling €10.000 per persoon in 2026, jaarlijks geïndexeerd; de bank houdt in zonder rekening te houden met de vrijstelling of minderwaarden', label: 'Belfius, meerwaardebelasting (update 15/06/2026, gelezen 16/12/2026)', href: BRON.mwbBelfius },
+  { staaft: 'Bolero houdt 10% in bij verkoop, zonder vrijstelling of minderwaarden; teveel betaald komt terug via de aangifte; bij opt-out geeft Bolero je keuze en je meerwaarden door aan de fiscus', label: 'Bolero, bronheffing en opt-out (gelezen 16/12/2026)', href: BRON.mwbBolero },
 ]
 
 const faq = [
@@ -123,11 +141,11 @@ const faq = [
   },
   {
     q: 'Moet ik meerwaardebelasting betalen in België?',
-    a: 'Sinds 1 januari 2026 betaal je 10% op meerwaarden op financiële activa boven een vrijstelling van €10.000 per jaar. Brokers met een Belgische rekening houden de belasting in bij verkoop, tenzij je kiest voor opt-out en ze zelf aangeeft. Bij DEGIRO geef je ze altijd zelf aan.',
+    a: 'Sinds 1 januari 2026 betaal je 10% op meerwaarden op financiële activa boven een vrijstelling van €10.000 per persoon (bedrag 2026, elk jaar geïndexeerd). Let op: de broker past die vrijstelling niet toe. Laat je de belasting inhouden, dan gaat er bij verkoop 10% van de volledige meerwaarde af en vraag je het teveel terug via je aangifte. Kies je voor opt-out, dan houdt de broker niets in en geef je alles zelf aan. Bij Trade Republic gebeurt de inhouding enkel als je ervoor kiest; bij DEGIRO geef je ze altijd zelf aan.',
   },
   {
     q: 'Hoe veilig is mijn geld bij een broker?',
-    a: 'Je effecten blijven jouw eigendom en worden apart bewaard. Gaat een broker failliet, dan beschermt een Europees stelsel de effecten tot €20.000 en cash tot €100.000 (bij Keytrade via het Franse fonds: effecten tot €70.000). Die bescherming dekt geen koersverliezen.',
+    a: 'Je effecten blijven jouw eigendom en worden apart bewaard. Gaat een broker failliet, dan dekt het garantiestelsel van het land van de broker effecten tot €20.000 en cash tot €100.000 (bij Keytrade via het Franse fonds: effecten tot €70.000). Die bescherming dekt geen koersverliezen.',
   },
   {
     q: 'Waarom staat Interactive Brokers of Lightyear niet in deze vergelijking?',
@@ -187,7 +205,8 @@ export default function BesteBrokerPage() {
               DEGIRO hebben geen ETF-spaarplan.
             </li>
             <li>
-              <strong>Wil je zelf geen belastingaangifte doen voor je beleggingen?</strong> Vijf van de zes houden alles in.
+              <strong>Wil je zelf geen belastingaangifte doen voor je beleggingen?</strong> Bij vijf van de zes kan je alles
+              laten inhouden, al moet je de vrijstelling op de meerwaardebelasting dan zelf terugvragen in je aangifte.
               Bij DEGIRO geef je de meerwaardebelasting, de Reynderstaks en de buitenlandse dividenden zelf aan.{' '}
               <a href="#taksen" className="text-accent hover:underline">Zie wie wat inhoudt</a>.
             </li>
@@ -226,11 +245,17 @@ export default function BesteBrokerPage() {
         <section className="mb-10" aria-labelledby="kosten">
           <h2 id="kosten" className="font-display text-2xl font-bold text-primary mb-2">Wat kost beleggen per jaar bij elke broker?</h2>
           <p className="text-gray-600 max-w-3xl mb-4">
-            Transactiekosten voor één ETF-aankoop per maand, berekend met de tarieven die we in november 2026 nakeken. We nemen telkens de
+            Transactiekosten voor één ETF-aankoop per maand, berekend met de tarieven die we in december 2026 nakeken. We nemen telkens de
             goedkoopste manier bij die broker (losse order, spaarplan of AutoInvest). Geen enkele van de zes rekent
-            bewaarloon.
+            bewaarloon op ETF’s.
           </p>
           <EtfKostenTabel brokers={opScore} maandbedragen={[100, 500]} eenmalig={5000} id="kostentabel" />
+          <p className="text-sm text-gray-600 mt-3 max-w-3xl">
+            <strong>Nieuw in december 2026:</strong> ook bij een bank werd een ETF-plan veel goedkoper. Met €100 per maand kost
+            het automatische plan €1,20 per jaar bij ING Self Invest en €12 bij Belfius ReBel (Test-Aankoop, 11/12/2026). Wat er
+            nog bijkomt, lees je bij{' '}
+            <Link href="/beste-etf-broker-belgie#banken" className="text-accent hover:underline">ING en Belfius naast de brokers</Link>.
+          </p>
           <p className="text-sm text-gray-500 mt-3 max-w-3xl">
             Niet inbegrepen, want gelijk bij elke broker: de beurstaks (TOB), 0,12% per aankoop of verkoop voor een ETF die niet in België geregistreerd is (max.
             €1.300), 1,32% voor een in België geregistreerde kapitaliserende ETF zoals VWCE. Wisselkosten tellen enkel bij effecten in vreemde munt. Bereken je eigen bedrag met de{' '}
@@ -277,7 +302,8 @@ export default function BesteBrokerPage() {
             </table>
           </div>
           <p className="text-sm text-gray-500 mt-3 max-w-3xl">
-            Trade Republic: dit geldt voor de Belgische rekening (sinds 15/09/2026). Een oude Duitse rekening houdt niets in.
+            Bij inhouding van de meerwaardebelasting past geen enkele broker de vrijstelling van €10.000 toe: die vraag je terug
+            via je aangifte. Trade Republic: dit geldt voor de Belgische rekening (sinds 15/09/2026). Een oude Duitse rekening houdt niets in.
             Meer uitleg: <Link href="/belgie/tob-uitleg" className="text-accent hover:underline">TOB uitgelegd</Link> ·{' '}
             <Link href="/broker-meerwaardebelasting-2026" className="text-accent hover:underline">meerwaardebelasting per broker</Link> ·{' '}
             <Link href="/belgie/buitenlandse-broker-nbb-aangifte" className="text-accent hover:underline">NBB-melding</Link>.
@@ -289,13 +315,13 @@ export default function BesteBrokerPage() {
           <h2 id="veiligheid">Hoe veilig zijn je beleggingen bij deze brokers?</h2>
           <p>
             Bij alle zes blijven je effecten jouw eigendom en worden ze gescheiden van het geld van de broker bewaard. Gaat een
-            broker failliet, dan dekt een Europees beschermingsstelsel effecten tot €20.000 en cash tot €100.000. Bij
+            broker failliet, dan dekt het garantiestelsel van het land van de broker effecten tot €20.000 en cash tot €100.000. Bij
             Keytrade loopt dat via het Franse fonds FGDR, dat effecten tot €70.000 dekt. Bescherming dekt nooit koersverlies.
           </p>
           <p>
             Verschillen zitten in het toezicht en het uitlenen van effecten (securities lending). Bolero, MeDirect en Keytrade
-            lenen je effecten niet uit. Bij Saxo kan het enkel als je ervoor kiest. Bij DEGIRO en Trade Republic staat het in de
-            voorwaarden. Hoe we toezicht en publieke sancties in de veiligheidsscore verwerken, lees je op{' '}
+            lenen je effecten niet uit. Bij Saxo kan het enkel als je ervoor kiest. DEGIRO mag het volgens zijn voorwaarden, maar
+            zegt het nu niet te doen. Trade Republic doet het niet, volgens Curvo (3/11/2026). Hoe we toezicht en publieke sancties in de veiligheidsscore verwerken, lees je op{' '}
             <Link href="/methodologie" className="text-accent hover:underline">onze methodologie</Link>.
           </p>
         </section>
