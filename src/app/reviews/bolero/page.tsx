@@ -19,7 +19,7 @@ const medirect = getBrokerById('medirect')!
 
 const NAGEKEKEN = '2026-12-17'
 const URL = 'https://www.bestebroker.be/reviews/bolero'
-const TITLE = 'Bolero review 2026: app 4,4, Trustpilot 2,0. Wat klopt?'
+const TITLE = 'Bolero review 2026: is Bolero goed en betrouwbaar?'
 const DESCRIPTION =
   'Is Bolero (KBC) betrouwbaar? Nagekeken op 17/12: waar de klachten over gaan, wat je echt betaalt en wat je regelt vóór je eerste order van 2027.'
 const H1 = 'Bolero review 2026: ervaringen, kosten en betrouwbaarheid'
