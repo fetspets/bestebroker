@@ -16,25 +16,29 @@ import { EindejaarTip } from '@/components/partners/EindejaarTip'
 const broker = getBrokerById('degiro')!
 const vergelijk = ['degiro', 'bolero', 'saxo', 'trade-republic'].map(id => getBrokerById(id)!)
 
-const NAGEKEKEN = '2026-11-20'
+const NAGEKEKEN = '2026-12-19'
 const URL = 'https://www.bestebroker.be/reviews/degiro-belgie'
-const TITLE = 'DEGIRO België review: €1 per order, maar wat doe je zelf?'
+const TITLE = 'DEGIRO België 2026: 4 dingen die DEGIRO níet voor je regelt'
 const DESCRIPTION =
-  'DEGIRO nagekeken op 20/11: wanneer je echt €1 per order betaalt, welke taksen je zelf aangeeft en hoeveel dat scheelt met Bolero of Saxo.'
+  'Goedkoop, maar met huiswerk. Nagekeken op 19/12: wanneer €1 per order echt €1 is, wat met de meerwaardebelasting, en komt er eindelijk een spaarplan?'
 
 const BRON = {
   review: 'https://curvo.eu/nl/artikel/degiro-review',
   kostenEtf: 'https://curvo.eu/nl/artikel/degiro-kosten-etf',
   vsBolero: 'https://curvo.eu/nl/artikel/degiro-vs-bolero',
-  hellosafe: 'https://hellosafe.be/nl/investeren/broker/degiro',
   tob: 'https://www.test-aankoop.be/invest/fiscaliteit-en-wetgeving/belastingheffing/dossiers/taks-op-beursverrichtingen-tob',
+  tarieven: 'https://www.degiro.nl/data/pdf/Tarievenoverzicht.pdf',
+  autoInvest: 'https://www.investeerders.nl/degiro-werkt-aan-automatisch-en-fractioneel-beleggen/',
+  mwbInhouding: 'https://www.plutu.io/be-nl/kenniscentrum/meerwaardebelasting-inhouding-per-bank',
 }
 
 const bronnen: Bron[] = [
+  { staaft: 'Officieel: kernselectie op Tradegate €0 commissie + €1 handlingskosten; andere ETF’s €2 + €1; aansluitingskosten €2,50 per beurs per kalenderjaar (max. 0,25% van de accountwaarde), niet voor Euronext Amsterdam, Euronext Brussel en de kernselectie; Auto FX 0,25%; overboeken van DEGIRO €20 per regel + externe kosten, naar DEGIRO gratis; geen bewaarloon', label: 'DEGIRO, tarievenoverzicht Basic/Active/Trader (versie 01/01/2026, degiro.nl)', href: BRON.tarieven },
+  { staaft: 'Nieuwe voorwaarden voor Auto-Invest (periodiek beleggen) met fracties enkel binnen Auto-Invest, fracties niet over te boeken, geldrekening met Nederlandse IBAN vereist; flatex: eerste klanten rond eind 2026', label: 'Investeerders.nl (27/11/2026)', href: BRON.autoInvest },
+  { staaft: 'DEGIRO houdt de Belgische meerwaardebelasting niet in; opt-out is de standaard, je geeft de verkopen van 2026 zelf aan', label: 'Plutu, inhouding meerwaardebelasting per bank (07/12/2026)', href: BRON.mwbInhouding },
   { staaft: 'Kernselectie enkel via Tradegate sinds oktober 2025, geen fair-use-regel meer, €3 op andere beurzen; enkel Basis-account (geen kinder-, gezamenlijke of bedrijfsrekening); geen spaarplan, fracties of itsme; taksen die je zelf aangeeft; NBB-melding; uitlenen volgens de voorwaarden; bescherming €20.000/€100.000; aandelentarieven rekening via degiro.nl; registratie via degiro.nl of degiro.fr', label: 'Curvo, DEGIRO review (03/11/2026)', href: BRON.review },
   { staaft: '€1 enkel via Tradegate; elders €2 + €1 behandelingskosten; €2,50 aansluitingskosten per beurs per jaar buiten de thuisbeurs; overdracht €20 per lijn', label: 'Curvo, DEGIRO-kosten voor ETF’s (22/10/2026)', href: BRON.kostenEtf },
   { staaft: 'Taksen en NBB-melding DEGIRO naast Bolero; €1.000 IWDA: DEGIRO €1, Bolero €5', label: 'Curvo, DEGIRO vs Bolero (04/11/2026)', href: BRON.vsBolero },
-  { staaft: 'Wisselkoerskost 0,25% per conversie (AutoFX)', label: 'HelloSafe, DEGIRO review (update 08/10/2026)', href: BRON.hellosafe },
   { staaft: 'Beurstaks ETF’s: 0,12% (niet in België geregistreerd) en 1,32% (in België geregistreerd, kapitaliserend)', label: 'Curvo, beurstaks ETF (08/10/2026)', href: 'https://curvo.eu/nl/artikel/hoe-je-de-beurstaks-van-een-etf-berekent' },
   { staaft: 'DEGIRO houdt de beurstaks in en stort ze door aan de Belgische fiscus', label: 'Test-Aankoop, taks op beursverrichtingen', href: BRON.tob },
 ]
@@ -54,11 +58,11 @@ const tobHoog = MAAND * 0.0132
 const faq = [
   {
     q: 'Betaal je bij DEGIRO altijd €1 per order?',
-    a: `Nee. €1 geldt enkel voor ETF's uit de kernselectie die je koopt op de beurs Tradegate. Een andere ETF, of dezelfde ETF op Euronext of Xetra, kost €3 per order (€2 + €1 behandelingskosten). Handel je op een beurs buiten je thuisbeurs, dan komt er €2,50 aansluitingskosten per beurs per jaar bij.`,
+    a: `Nee. €1 geldt enkel voor ETF's uit de kernselectie die je koopt op de beurs Tradegate. Een andere ETF, of dezelfde ETF op Euronext of Xetra, kost €3 per order (€2 + €1 behandelingskosten). Handel je op een andere beurs dan Euronext Amsterdam of Brussel, dan komt er €2,50 aansluitingskosten per beurs per jaar bij (niet voor de kernselectie).`,
   },
   {
     q: 'Houdt DEGIRO de meerwaardebelasting in?',
-    a: 'Nee. DEGIRO houdt in België enkel de beurstaks in. De meerwaardebelasting (10% boven de jaarlijkse vrijstelling, sinds 2026), de Reynderstaks en de roerende voorheffing op buitenlandse dividenden geef je zelf aan in je belastingaangifte. Een eerste aangifte met meerwaarden over 2026 doe je in 2027.',
+    a: 'Nee. DEGIRO houdt in België enkel de beurstaks in. Je kunt bij DEGIRO ook niet kiezen voor inhouding (opt-in): opt-out is de standaard. De meerwaardebelasting (10% boven de jaarlijkse vrijstelling, sinds 2026), de Reynderstaks en de roerende voorheffing op buitenlandse dividenden geef je zelf aan in je belastingaangifte. Een eerste aangifte met meerwaarden over 2026 doe je in 2027.',
   },
   {
     q: 'Moet ik mijn DEGIRO-rekening melden bij de Nationale Bank?',
@@ -67,6 +71,10 @@ const faq = [
   {
     q: 'Wat kost €300 per maand in een ETF bij DEGIRO?',
     a: `In een ETF uit de kernselectie via Tradegate: ${eur(kernOrder)} per order, of ${eur(kernOrder * 12)} per jaar. Buiten de kernselectie: ${eur(andereOrder)} per order, of ${eur(andereOrder * 12)} per jaar. Daarbovenop betaal je de beurstaks: ${eur(tobLaag)} per aankoop bij 0,12% of ${eur(tobHoog)} bij 1,32%. Bij Bolero kost dezelfde order ${eur(boleroOrder)}.`,
+  },
+  {
+    q: 'Heeft DEGIRO een spaarplan of fractionele aandelen?',
+    a: 'Nog niet in België (stand 19/12/2026). DEGIRO werkt aan Auto-Invest: periodiek automatisch beleggen, met fracties enkel binnen dat plan. Volgens de voorwaarden is een geldrekening met Nederlandse IBAN nodig, en flatex mikt op de eerste klanten rond eind 2026. Of en wanneer Belgen het krijgen, en wat het kost, is nog niet bekend.',
   },
   {
     q: 'Is DEGIRO veilig voor Belgische beleggers?',
@@ -133,7 +141,7 @@ export default function DegiroReviewPage() {
             <li><strong>Kosten:</strong> €1 per order, maar <a href="#een-euro" className="text-accent hover:underline">enkel onder twee voorwaarden</a>. Anders €3. Geen bewaarloon.</li>
             <li><strong>Taksen:</strong> DEGIRO houdt enkel de beurstaks in. <a href="#zelf-doen" className="text-accent hover:underline">Vier dingen regel je zelf</a>, waaronder de meerwaardebelasting.</li>
             <li><strong>Rekening:</strong> buitenlandse rekening, dus melden bij de NBB. Openen via degiro.nl; geen itsme.</li>
-            <li><strong>Minpunten:</strong> geen spaarplan, geen fracties, enkel een rekening op eigen naam, uitlenen van effecten toegelaten volgens de voorwaarden.</li>
+            <li><strong>Minpunten:</strong> geen spaarplan, geen fracties (<a href="#spaarplan" className="text-accent hover:underline">Auto-Invest komt eraan, maar niet zeker voor Belgen</a>), enkel een rekening op eigen naam, uitlenen van effecten toegelaten volgens de voorwaarden.</li>
           </ul>
         </section>
 
@@ -152,17 +160,20 @@ export default function DegiroReviewPage() {
           </ol>
           <p>
             Koop je dezelfde ETF op Euronext Amsterdam of Xetra, of een ETF buiten de kernselectie, dan betaal je €3 per order:
-            €2 makelaarsloon plus €1 behandelingskosten. Handel je op een beurs buiten je thuisbeurs, dan rekent DEGIRO
-            daarbovenop €2,50 aansluitingskosten per beurs per jaar. Op Tradegate valt die kost weg voor de kernselectie.
+            €2 makelaarsloon plus €1 behandelingskosten. Handel je op een andere beurs dan Euronext Amsterdam of Brussel, dan
+            rekent DEGIRO daarbovenop €2,50 aansluitingskosten per beurs per kalenderjaar (hoogstens 0,25% van je
+            accountwaarde). Voor de kernselectie op Tradegate valt die kost weg.
             De oude fair-use-regel (één gratis order per ETF per maand) bestaat niet meer.
           </p>
           <p>
             <strong>Losse aandelen:</strong> het tarief hangt af van de beurs en van het land van je rekening. Curvo (3/11/2026)
             noemt voor een rekening via degiro.nl €2 tot €3 per order op Euronext en €2 in de VS. Voor aandelen in dollar komt er
-            0,25% wisselkoerskost bij (AutoFX, volgens HelloSafe). Kijk de tarievenlijst in je account na vóór je een order plaatst.
+            0,25% wisselkoerskost bij (Auto FX, officiële tarievenlijst). Kijk de tarievenlijst in je account na vóór je een order plaatst.
           </p>
           <p>
-            Er is geen bewaarloon. Effecten overzetten naar een andere bank kost €20 per lijn, plus eventuele externe kosten.
+            Er is geen bewaarloon. Effecten overzetten naar een andere bank kost €20 per lijn, plus eventuele externe kosten;
+            overboeken naar DEGIRO is gratis. Let op: ETF&apos;s die je via Tradegate kocht, kun je volgens Curvo doorgaans niet
+            overboeken. Wil je later weg, dan verkoop je ze, met beurstaks en eventueel meerwaardebelasting.
           </p>
 
           <h2 id="rekenvoorbeeld">Rekenvoorbeeld: €300 per maand in een ETF</h2>
@@ -217,6 +228,11 @@ export default function DegiroReviewPage() {
             meerwaarde pas bij verkoop. Wil je dat alles voor je geregeld wordt, lees dan{' '}
             <Link href="/broker-meerwaardebelasting-2026" className="text-accent underline">welke broker de meerwaardebelasting voor je inhoudt</Link>.
           </p>
+          <p>
+            Een keuze voor inhouding (opt-in) zoals bij Belgische banken bestaat bij DEGIRO niet: opt-out is de standaard.
+            Wat er precies in het jaaroverzicht van DEGIRO staat voor de Belgische meerwaardebelasting, hebben we niet
+            kunnen nagaan (ONBEKEND); reken erop dat je de meerwaarde zelf berekent.
+          </p>
           <KrososBlok bron="degiro-review" />
           <EindejaarTip />
 
@@ -225,6 +241,21 @@ export default function DegiroReviewPage() {
             Er is geen Belgische website: Belgen openen een rekening via degiro.nl (of degiro.fr). Je hebt een identiteitskaart
             of paspoort, een bankrekening op je naam en een adresbewijs nodig; itsme werkt niet. DEGIRO biedt één rekeningtype aan,
             het Basis-account, op eigen naam: geen kinderrekening, gezamenlijke rekening of bedrijfsrekening.
+          </p>
+
+          <h2 id="spaarplan">Komt er een spaarplan bij DEGIRO?</h2>
+          <p>
+            Vandaag plaats je elke aankoop zelf, en je koopt enkel hele stukken. Dat verandert misschien. In nieuwe
+            voorwaarden beschrijft DEGIRO <strong>Auto-Invest</strong>: periodiek automatisch beleggen, met fractionele
+            aandelen enkel binnen dat plan. Fracties kun je verkopen, maar niet overboeken naar een andere broker.
+            Moederbedrijf flatex mikt op de eerste klanten rond eind 2026.
+          </p>
+          <p>
+            Voor Belgen is het nog onzeker: de voorwaarden vragen een geldrekening met <strong>Nederlandse IBAN</strong>, en
+            DEGIRO heeft geen datum, prijs of minimumbedrag bekendgemaakt (stand 19/12/2026). Wil je nu al automatisch
+            beleggen met fracties, kijk dan naar de{' '}
+            <Link href="/reviews/trade-republic-belgie" className="text-accent underline">Trade Republic-review</Link> of de{' '}
+            <Link href="/beste-etf-broker-belgie" className="text-accent underline">beste ETF-brokers met een beleggingsplan</Link>.
           </p>
 
           <h2>Uitlenen van effecten</h2>
@@ -237,7 +268,8 @@ export default function DegiroReviewPage() {
           <ul>
             <li><strong>€1 met voorwaarden:</strong> buiten de kernselectie of buiten Tradegate betaal je €3 per order.</li>
             <li><strong>Taksen zelf aangeven:</strong> meerwaardebelasting, buitenlandse dividenden, Reynderstaks en NBB-melding.</li>
-            <li><strong>Geen spaarplan en geen fracties:</strong> elke maand zelf een order plaatsen, enkel hele stukken.</li>
+            <li><strong>Geen spaarplan en geen fracties (nog):</strong> elke maand zelf een order plaatsen, enkel hele stukken. <a href="#spaarplan" className="text-accent hover:underline">Auto-Invest is aangekondigd</a>, maar niet voor Belgen bevestigd.</li>
+            <li><strong>Tradegate-ETF&apos;s overboeken:</strong> doorgaans niet mogelijk; weggaan betekent verkopen.</li>
             <li><strong>Geen itsme</strong> en geen kinder- of bedrijfsrekening.</li>
             <li><strong>Sancties:</strong> de Duitse BaFin beboette flatexDEGIRO in 2023 en eind 2025 (zie de score hierboven).</li>
           </ul>
