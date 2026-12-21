@@ -23,6 +23,7 @@ const navLinks = [
       { href: '/vergelijking/saxo-vs-degiro', label: 'Saxo vs DEGIRO' },
       { href: '/vergelijking/bolero-vs-saxo', label: 'Bolero vs Saxo' },
       { href: '/vergelijking/bolero-vs-medirect', label: 'Bolero vs MeDirect' },
+      { href: '/vergelijking/bolero-vs-keytrade', label: 'Bolero vs Keytrade' },
       { href: '/vergelijking/saxo-vs-medirect', label: 'Saxo vs MeDirect' },
       { href: '/vergelijking/saxo-vs-trade-republic', label: 'Saxo vs Trade Republic' },
       { href: '/vergelijking/saxo-vs-keytrade', label: 'Saxo vs Keytrade' },

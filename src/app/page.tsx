@@ -59,6 +59,7 @@ const vergelijkingen = [
   { href: '/vergelijking/saxo-vs-degiro', title: 'Saxo vs DEGIRO', sub: 'Alles ingehouden of alles zelf aangeven' },
   { href: '/vergelijking/degiro-vs-bolero', title: 'DEGIRO vs Bolero', sub: '€1 per ETF-order of een Belgische bank' },
   { href: '/vergelijking/bolero-vs-medirect', title: 'Bolero vs MeDirect', sub: 'Automatische orders of €0 per ETF-order' },
+  { href: '/vergelijking/bolero-vs-keytrade', title: 'Bolero vs Keytrade', sub: 'Twee staffels: wie wint bij jouw bedrag?' },
   { href: '/vergelijking/saxo-vs-keytrade', title: 'Saxo vs Keytrade', sub: 'Goedkoper per order of beter beschermd' },
   { href: '/vergelijking/mexem-vs-saxo', title: 'Mexem vs Saxo', sub: 'Goedkoper, maar zelf je aangifte doen' },
   { href: '/vergelijking/curvo-vs-brokers', title: 'Curvo vs brokers', sub: 'Wanneer kost 1% per jaar te veel?' },
