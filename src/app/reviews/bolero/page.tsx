@@ -425,6 +425,7 @@ export default function BoleroReviewPage() {
             {[
               { href: '/belgie/bolero-kosten', label: 'Bolero kosten: alle tarieven met rekenvoorbeelden' },
               { href: '/vergelijking/bolero-vs-medirect', label: 'Bolero vs MeDirect: waar wint Bolero?' },
+              { href: '/vergelijking/bolero-vs-keytrade', label: 'Bolero vs Keytrade: kosten per orderbedrag' },
               { href: '/vergelijking/bolero-vs-saxo', label: 'Bolero vs Saxo — welke is goedkoper?' },
               { href: '/vergelijking/degiro-vs-bolero', label: 'DEGIRO vs Bolero: kosten en taksen' },
               { href: '/beste-etf-broker-belgie', label: 'Beste ETF-broker: broker en beurstaks samen' },

@@ -140,8 +140,9 @@ export default function KeytradeReviewPage() {
           <h2>Samengevat</h2>
           <p>
             Keytrade past bij wie de Belgische taksen wil laten inhouden, zelf orders plaatst en geen effecten wil laten uitlenen.
-            Voor een aankoop tussen €250 en €2.500 is de orderkost €5,95, iets hoger dan bij Bolero.
+            Voor een aankoop tussen €250 en €2.500 is de orderkost €5,95. Bij Bolero is dat €5 tot €1.000 en €7,50 tot €2.500.
             Vergelijk met de <Link href="/reviews/bolero" className="text-accent underline">Bolero review</Link>,{' '}
+            <Link href="/vergelijking/bolero-vs-keytrade" className="text-accent underline">Bolero vs Keytrade</Link>,{' '}
             <Link href="/vergelijking/saxo-vs-keytrade" className="text-accent underline">Saxo vs Keytrade</Link> of het{' '}
             <Link href="/beste-broker-belgie" className="text-accent underline">overzicht van alle brokers</Link>.
             Dit is algemene informatie, geen persoonlijk advies.
@@ -167,6 +168,7 @@ export default function KeytradeReviewPage() {
           <h2 className="font-display text-xl font-bold text-primary mb-4">Gerelateerde vergelijkingen</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
+              { href: '/vergelijking/bolero-vs-keytrade', label: 'Bolero vs Keytrade: kosten per orderbedrag' },
               { href: '/reviews/bolero', label: 'Bolero review: kosten per order en taksen' },
               { href: '/reviews/medirect', label: 'MeDirect review: ETF’s zonder makelaarsloon' },
               { href: '/beste-broker-belgie', label: 'Alle brokers vergelijken' },
