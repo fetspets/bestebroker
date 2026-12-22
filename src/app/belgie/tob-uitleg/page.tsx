@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import { brokers } from '@/data/brokers'
+import { brokers, type Broker } from '@/data/brokers'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
@@ -62,6 +63,14 @@ const euro = (n: number) =>
   new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n >= 1000 ? 0 : 2, maximumFractionDigits: n >= 1000 ? 0 : 2 }).format(n)
 
 const euroRond = (n: number) => new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
+
+/** Brokers met een review die de TOB inhouden, in scorevolgorde. */
+const houdtTobIn = brokers.filter(b => b.taxes.tob).sort((a, b) => b.rating - a.rating)
+const tobFeit = (b: Broker) => {
+  if (b.id === 'trade-republic') return 'Houdt TOB in op de Belgische rekening (sinds 15/09/2026). Oude Duitse rekening: zelf aangeven.'
+  const rest = b.taxes.dividendTax && b.taxes.reynders && b.taxes.capitalGainsTax
+  return rest ? 'Houdt TOB in, en ook de andere Belgische taksen' : 'Houdt TOB in, andere taksen deels zelf aangeven'
+}
 
 /** Brokers zonder review op deze site: stand volgens Curvo (3/11/2026). */
 const andereBrokers = [
@@ -269,6 +278,10 @@ export default function TobUitlegPage() {
             Houdt je broker de TOB in, dan zie je ze als aparte lijn op je afrekening en hoef je niets te doen. Doet hij dat niet,
             dan geef je ze zelf aan.
           </p>
+          <h3 className="font-semibold text-primary mb-2">Deze brokers houden de TOB voor je in</h3>
+          <BrokerSnelkeuze brokers={houdtTobIn} bron="tob-uitleg" feit={tobFeit} reviewLink className="mb-2" />
+          <p className="text-xs text-gray-500 mb-6">Volgorde: onze score, niet of een broker ons betaalt.</p>
+          <h3 className="font-semibold text-primary mb-2">Hier geef je de TOB zelf aan</h3>
           <table className="w-full text-sm">
             <thead className="border-b border-gray-100 text-gray-600">
               <tr>
@@ -277,19 +290,6 @@ export default function TobUitlegPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {brokers.map(b => (
-                <tr key={b.slug}>
-                  <td className="py-2.5">
-                    <Link href={`/reviews/${b.slug}`} className="font-medium text-accent hover:underline">{b.name}</Link>
-                  </td>
-                  <td className="py-2.5 pl-2">
-                    {b.taxes.tob ? 'Ja' : 'Nee, zelf aangeven'}
-                    {b.slug === 'trade-republic-belgie' && (
-                      <span className="block text-xs text-gray-500">Belgische rekening (sinds 15/09/2026). Oude Duitse rekening: zelf aangeven.</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
               {andereBrokers.map(b => (
                 <tr key={b.naam}>
                   <td className="py-2.5 font-medium">{b.naam}</td>
