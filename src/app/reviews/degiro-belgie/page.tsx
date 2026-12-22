@@ -302,7 +302,7 @@ export default function DegiroReviewPage() {
               </p>
             </div>
             <a href={goLink(broker.id, 'degiro-review-cta')} target="_blank" rel="sponsored nofollow noopener" className="btn-primary flex-shrink-0">
-              Open account →
+              Rekening openen →
             </a>
           </div>
         )}

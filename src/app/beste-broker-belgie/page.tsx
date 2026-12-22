@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { brokers, transactiekost, type Broker } from '@/data/brokers'
 import { BrokerComparisonTable } from '@/components/broker/BrokerComparisonTable'
 import { BrokerCard } from '@/components/broker/BrokerCard'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 import { EtfKostenTabel, maandelijkseEtfKost } from '@/components/broker/EtfKostenTabel'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
@@ -220,6 +221,13 @@ export default function BesteBrokerPage() {
             ))}
             . De score volgt uit vaste wegingen, niet uit een samenwerking. Geen persoonlijk advies.
           </p>
+        </section>
+
+        {/* Knoppen in de eerste schermen: volgorde = totaalscore, zelfde knop voor elke broker */}
+        <section className="mb-10 max-w-3xl" aria-labelledby="snelkeuze">
+          <h2 id="snelkeuze" className="font-display text-xl font-bold text-primary mb-1">De zes brokers op een rij</h2>
+          <p className="text-sm text-gray-600 mb-3">Volgorde = onze totaalscore, niet onze samenwerkingen. Kosten zonder beurstaks.</p>
+          <BrokerSnelkeuze brokers={opScore} bron="beste-broker-boven" />
         </section>
 
         {/* Per situatie */}
