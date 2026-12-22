@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { transactiekost, type Broker } from '@/data/brokers'
 import { goLink, knopNaam } from '@/lib/affiliateLinks'
 import { AffiliateLabel } from '@/components/ui/AffiliateLabel'
@@ -21,12 +22,18 @@ export function BrokerSnelkeuze({
   brokers,
   bron,
   feiten = true,
+  feit,
+  reviewLink = false,
   className = '',
 }: {
   brokers: Broker[]
   bron: string
   /** false = zonder kost en taksen, voor plaatsen waar die al vlak erboven staan */
   feiten?: boolean
+  /** eigen feitenregel per broker (uit brokers.ts), in plaats van orderkost en taksen */
+  feit?: (b: Broker) => string
+  /** true = de brokernaam linkt naar onze review */
+  reviewLink?: boolean
   className?: string
 }) {
   return (
@@ -36,15 +43,13 @@ export function BrokerSnelkeuze({
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-semibold text-primary">
-                {b.name}{' '}
+                {reviewLink ? (
+                  <Link href={`/reviews/${b.slug}`} className="hover:text-accent hover:underline">{b.name}</Link>
+                ) : (
+                  b.name
+                )}{' '}
                 <span className="text-xs font-normal text-gray-500">{b.rating.toFixed(1).replace('.', ',')}/5</span>
               </p>
-              {feiten && (
-                <p className="text-xs text-gray-600">
-                  ETF-order van €1.000: {eur(transactiekost(b.fees, 1000))}
-                  {b.id === 'degiro' ? ' (kernselectie)' : ''} · {taksen(b)}
-                </p>
-              )}
             </div>
             <a
               href={goLink(b.id, bron)}
@@ -56,6 +61,16 @@ export function BrokerSnelkeuze({
               Naar {knopNaam(b)} →
             </a>
           </div>
+          {feiten && (
+            <p className="mt-1.5 text-xs text-gray-600">
+              {feit ? feit(b) : (
+                <>
+                  ETF-order van €1.000: {eur(transactiekost(b.fees, 1000))}
+                  {b.id === 'degiro' ? ' (kernselectie)' : ''} · {taksen(b)}
+                </>
+              )}
+            </p>
+          )}
           <AffiliateLabel broker={b} />
         </li>
       ))}

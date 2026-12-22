@@ -1,17 +1,27 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import { brokers, getBrokerById, aandelenKost } from '@/data/brokers'
+import { brokers, getBrokerById, aandelenKost, type Broker } from '@/data/brokers'
 import { BrokerCard } from '@/components/broker/BrokerCard'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { goLink } from '@/lib/affiliateLinks'
 import { AffiliateLabel } from '@/components/ui/AffiliateLabel'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 import { ScoreBreakdown } from '@/components/broker/ScoreBreakdown'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 import { maandelijkseEtfKost } from '@/components/broker/EtfKostenTabel'
 import { EindejaarTip } from '@/components/partners/EindejaarTip'
 
 const broker = getBrokerById('medirect')!
+// Brokers met een periodiek ETF-plan (het minpunt van MeDirect), in scorevolgorde.
+const metSpaarplan = brokers.filter(b => b.features.savingsPlan).sort((a, b) => b.rating - a.rating)
+const spaarplanFeit = (b: Broker) => {
+  if (b.id === 'bolero') return 'Invest & Repeat: order herhaalt zich, geld stort je zelf · hele stuks'
+  const kost = b.fees.autoinvestMonthly
+    ? `${eur(b.fees.autoinvestMonthly)} per maand`
+    : `${eur(b.fees.spaarplanPerUitvoering ?? 0)} per uitvoering`
+  return `Automatisch ETF-plan: ${kost} · ${b.features.fractionalShares ? 'ook fracties' : 'hele stuks'}`
+}
 const URL = 'https://www.bestebroker.be/reviews/medirect'
 const TITLE = 'MeDirect review 2026: €0 op ETF’s, maar let op 2 kosten'
 const DESCRIPTION =
@@ -384,6 +394,16 @@ export default function MeDirectReviewPage() {
             <li><strong>Geen kinderrekening en geen bedrijfsrekening.</strong> Een gezamenlijke rekening kan wel.</li>
             <li><strong>Geen automatisch spaarplan in ETF&apos;s</strong>, enkel in fondsen (zie hierboven).</li>
           </ul>
+
+          <h3>Past dit niet bij jou?</h3>
+          <p>
+            Wil je toch elke maand vanzelf in ETF&apos;s beleggen, dan kan dat bij deze drie brokers. Je betaalt er wel
+            makelaarsloon op losse ETF-orders, en dat is bij MeDirect €0. Koop je vooral Amerikaanse aandelen? Bij Saxo is de
+            wisselkoerskost 0,25% in plaats van 0,8% (<a href="#dollar" className="text-accent underline">rekenvoorbeeld</a>).
+          </p>
+        </div>
+        <BrokerSnelkeuze brokers={metSpaarplan} bron="medirect-review-alternatief" feit={spaarplanFeit} reviewLink className="max-w-3xl mb-10" />
+        <div className="prose-custom max-w-3xl mb-10">
 
           <h2>Taksen: wat houdt MeDirect in?</h2>
           <ul>

@@ -1,17 +1,22 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getBrokerById } from '@/data/brokers'
+import { brokers, getBrokerById } from '@/data/brokers'
 import { BrokerCard } from '@/components/broker/BrokerCard'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { goLink } from '@/lib/affiliateLinks'
 import { AffiliateLabel } from '@/components/ui/AffiliateLabel'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 import { ScoreBreakdown } from '@/components/broker/ScoreBreakdown'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 import { KrososBlok } from '@/components/partners/KrososBlok'
 import { EindejaarTip } from '@/components/partners/EindejaarTip'
 
 const broker = getBrokerById('trade-republic')!
+// Brokers die op twee minpunten anders zijn: openen met itsme en meerwaardebelasting standaard ingehouden. Scorevolgorde.
+const alternatieven = brokers
+  .filter(b => b.id !== 'trade-republic' && b.features.itsmeOnboarding && b.taxes.capitalGainsTax)
+  .sort((a, b) => b.rating - a.rating)
 const NAGEKEKEN = '2026-11-17'
 const URL = 'https://www.bestebroker.be/reviews/trade-republic-belgie'
 
@@ -230,6 +235,16 @@ export default function TradeRepublicReviewPage() {
             <li><strong>Overdracht naar een andere bank:</strong> €25 per lijn.</li>
             <li><strong>Geen itsme</strong> bij het openen van een rekening.</li>
           </ul>
+
+          <h3>Past dit niet bij jou?</h3>
+          <p>
+            Bij deze brokers open je wel met itsme, en ze houden de meerwaardebelasting in zonder dat je daar zelf voor moet
+            kiezen. Daar staat iets tegenover: geen van hen heeft gratis ETF-spaarplannen met fracties, en effecten overzetten
+            naar een andere bank kost er meer dan de €25 per lijn van Trade Republic.
+          </p>
+        </div>
+        <BrokerSnelkeuze brokers={alternatieven} bron="tr-review-alternatief" reviewLink className="max-w-3xl mb-10" />
+        <div className="prose-custom max-w-3xl mb-10">
 
           <h2>Hoe veilig is je geld?</h2>
           <p>

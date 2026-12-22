@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getBrokerById } from '@/data/brokers'
+import { brokers, getBrokerById } from '@/data/brokers'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { goLink } from '@/lib/affiliateLinks'
@@ -8,9 +8,18 @@ import { AffiliateLabel } from '@/components/ui/AffiliateLabel'
 import { Bronnen, articleJsonLd, type Bron } from '@/components/ui/Bronnen'
 import { DegiroBoleroRekenhulp } from '@/components/tools/DegiroBoleroRekenhulp'
 import { transactiekost } from '@/data/brokers'
+import { RekeningOpenen } from '@/components/broker/RekeningOpenen'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 
 const degiro = getBrokerById('degiro')!
 const bolero = getBrokerById('bolero')!
+
+// Andere brokers die alle vier de taksen inhouden en per ETF-order van €1.000 minder kosten dan Bolero, in scorevolgorde.
+const alternatieven = brokers
+  .filter(b => b.id !== 'degiro' && b.id !== 'bolero')
+  .filter(b => b.taxes.tob && b.taxes.dividendTax && b.taxes.reynders && b.taxes.capitalGainsTax)
+  .filter(b => transactiekost(b.fees, 1000) < transactiekost(bolero.fees, 1000))
+  .sort((a, b) => b.rating - a.rating)
 
 const NAGEKEKEN = '2026-11-13'
 const URL = 'https://www.bestebroker.be/vergelijking/degiro-vs-bolero'
@@ -129,6 +138,7 @@ export default function DegiroVsBoleroPage() {
             <li><strong>Administratie:</strong> een DEGIRO-rekening meld je bij de Nationale Bank; bij Bolero hoeft dat niet.</li>
             <li><strong>Uitlenen van effecten:</strong> toegelaten in de voorwaarden van DEGIRO; Bolero doet het niet.</li>
           </ul>
+          <RekeningOpenen brokers={[degiro, bolero]} bron="degiro-vs-bolero-kort" className="mt-5" />
         </section>
 
         <section className="card mb-10" aria-labelledby="rekenhulp">
@@ -139,6 +149,15 @@ export default function DegiroVsBoleroPage() {
             bewaard of doorgestuurd.
           </p>
           <DegiroBoleroRekenhulp degiro={degiro} bolero={bolero} />
+        </section>
+
+        <section className="card mb-10" aria-labelledby="alternatief">
+          <h2 id="alternatief" className="font-display text-xl font-bold text-primary mb-2">Goedkoper dan Bolero, zonder de aangifte van DEGIRO?</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Dat bestaat ook. Deze brokers kosten minder dan Bolero voor een ETF-order van €1.000 en kunnen alle Belgische taksen
+            voor je inhouden. Volgorde: onze <Link href="/methodologie" className="text-accent hover:underline">score</Link>.
+          </p>
+          <BrokerSnelkeuze brokers={alternatieven} bron="degiro-vs-bolero-alternatief" reviewLink />
         </section>
 
         <section className="card mb-10">
