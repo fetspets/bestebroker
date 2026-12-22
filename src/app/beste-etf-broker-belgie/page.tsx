@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { brokers } from '@/data/brokers'
 import { BrokerCard } from '@/components/broker/BrokerCard'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 import { EtfKostenTabel, maandelijkseEtfKost } from '@/components/broker/EtfKostenTabel'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
@@ -184,6 +185,13 @@ export default function BestEtfBrokerPage() {
             <li><strong>Nieuw in december 2026:</strong> ING (0,25% per order, ETF-plan 0,10%) en Belfius (€1 per ETF op Euronext) zakten fors. <a href="#banken" className="text-accent hover:underline">Zo verhouden ze zich tot de brokers</a>.</li>
             <li><a href="#rekenhulp" className="text-accent hover:underline">Reken je eigen maandbedrag door</a> (broker + beurstaks).</li>
           </ul>
+        </section>
+
+        {/* Knoppen in de eerste schermen: volgorde = totaalscore, zelfde knop voor elke broker */}
+        <section className="mb-10 max-w-3xl" aria-labelledby="snelkeuze">
+          <h2 id="snelkeuze" className="font-display text-xl font-bold text-primary mb-1">De zes brokers op een rij</h2>
+          <p className="text-sm text-gray-600 mb-3">Volgorde = onze totaalscore, niet onze samenwerkingen. Kosten zonder beurstaks.</p>
+          <BrokerSnelkeuze brokers={opScore} bron="beste-etf-boven" />
         </section>
 
         {/* Kosten */}

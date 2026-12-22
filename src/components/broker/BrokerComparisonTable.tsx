@@ -212,7 +212,7 @@ export function BrokerComparisonTable({ brokers: allBrokers, highlightId }: Prop
                       rel="sponsored nofollow noopener"
                       className="text-xs bg-accent text-white px-3 py-1.5 rounded-lg hover:bg-opacity-90 font-medium whitespace-nowrap"
                     >
-                      Open account →
+                      Rekening openen →
                     </a>
                   )}
                   <AffiliateLabel broker={broker} />

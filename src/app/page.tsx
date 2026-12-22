@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { brokers, transactiekost } from '@/data/brokers'
 import { BrokerCard } from '@/components/broker/BrokerCard'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 
 // Zoekwoord van de startpagina: "brokers vergelijken België". "Beste broker België" hoort bij /beste-broker-belgie
@@ -181,6 +182,7 @@ export default function HomePage() {
             Volgorde = onze totaalscore (<Link href="/methodologie" className="text-accent hover:underline">methodologie</Link>), geen
             persoonlijk advies. Kosten zonder beurstaks; bronnen onderaan deze pagina.
           </p>
+          <BrokerSnelkeuze brokers={opScore} bron="home-boven" feiten={false} className="mt-5" />
           <p className="mt-5 text-gray-700">
             Wat is de <Link href="/beste-broker-belgie" className="text-accent font-semibold hover:underline">beste broker in België voor jouw situatie</Link>?
             Daar rekenen we €100 of €500 per maand, één aankoop van €5.000 en automatisch beleggen door. Twijfel je tussen twee

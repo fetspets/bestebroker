@@ -252,7 +252,7 @@ export default function TradeRepublicReviewPage() {
               <AffiliateLabel broker={broker} />
             </div>
             <a href={goLink(broker.id, 'tr-review-cta')} target="_blank" rel="sponsored nofollow noopener" className="btn-primary flex-shrink-0">
-              Open account →
+              Rekening openen →
             </a>
           </div>
         )}

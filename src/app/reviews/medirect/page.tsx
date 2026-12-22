@@ -449,7 +449,7 @@ export default function MeDirectReviewPage() {
               <AffiliateLabel broker={broker} />
             </div>
             <a href={goLink(broker.id, 'medirect-review-onder')} target="_blank" rel="sponsored nofollow noopener" className="btn-primary flex-shrink-0 justify-center text-center">
-              Open account →
+              Rekening openen →
             </a>
           </div>
         )}

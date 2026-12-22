@@ -400,7 +400,7 @@ export default function BoleroReviewPage() {
               <p className="text-sm text-gray-600">Onboarding mogelijk via itsme — in enkele minuten klaar.</p>
             </div>
             <a href={goLink(broker.id, 'bolero-review-cta')} target="_blank" rel="sponsored nofollow noopener" className="btn-primary flex-shrink-0">
-              Open account →
+              Rekening openen →
             </a>
           </div>
         )}

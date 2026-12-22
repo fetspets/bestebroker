@@ -159,7 +159,7 @@ export default function KeytradeReviewPage() {
               <p className="text-sm text-gray-600">Belgische taksen ingehouden, rekening openen met itsme.</p>
             </div>
             <a href={goLink(broker.id, 'keytrade-review-cta')} target="_blank" rel="sponsored nofollow noopener" className="btn-primary flex-shrink-0">
-              Open account →
+              Rekening openen →
             </a>
           </div>
         )}
