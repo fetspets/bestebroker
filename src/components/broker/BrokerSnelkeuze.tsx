@@ -50,16 +50,6 @@ export function BrokerSnelkeuze({
                 )}{' '}
                 <span className="text-xs font-normal text-gray-500">{b.rating.toFixed(1).replace('.', ',')}/5</span>
               </p>
-              {feiten && (
-                <p className="text-xs text-gray-600">
-                  {feit ? feit(b) : (
-                    <>
-                      ETF-order van €1.000: {eur(transactiekost(b.fees, 1000))}
-                      {b.id === 'degiro' ? ' (kernselectie)' : ''} · {taksen(b)}
-                    </>
-                  )}
-                </p>
-              )}
             </div>
             <a
               href={goLink(b.id, bron)}
@@ -71,6 +61,16 @@ export function BrokerSnelkeuze({
               Naar {knopNaam(b)} →
             </a>
           </div>
+          {feiten && (
+            <p className="mt-1.5 text-xs text-gray-600">
+              {feit ? feit(b) : (
+                <>
+                  ETF-order van €1.000: {eur(transactiekost(b.fees, 1000))}
+                  {b.id === 'degiro' ? ' (kernselectie)' : ''} · {taksen(b)}
+                </>
+              )}
+            </p>
+          )}
           <AffiliateLabel broker={b} />
         </li>
       ))}

@@ -401,7 +401,9 @@ export default function MeDirectReviewPage() {
             makelaarsloon op losse ETF-orders, en dat is bij MeDirect €0. Koop je vooral Amerikaanse aandelen? Bij Saxo is de
             wisselkoerskost 0,25% in plaats van 0,8% (<a href="#dollar" className="text-accent underline">rekenvoorbeeld</a>).
           </p>
-          <BrokerSnelkeuze brokers={metSpaarplan} bron="medirect-review-alternatief" feit={spaarplanFeit} reviewLink className="mb-6" />
+        </div>
+        <BrokerSnelkeuze brokers={metSpaarplan} bron="medirect-review-alternatief" feit={spaarplanFeit} reviewLink className="max-w-3xl mb-10" />
+        <div className="prose-custom max-w-3xl mb-10">
 
           <h2>Taksen: wat houdt MeDirect in?</h2>
           <ul>

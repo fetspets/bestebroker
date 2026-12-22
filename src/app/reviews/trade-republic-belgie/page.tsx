@@ -242,7 +242,9 @@ export default function TradeRepublicReviewPage() {
             kiezen. Daar staat iets tegenover: geen van hen heeft gratis ETF-spaarplannen met fracties, en effecten overzetten
             naar een andere bank kost er meer dan de €25 per lijn van Trade Republic.
           </p>
-          <BrokerSnelkeuze brokers={alternatieven} bron="tr-review-alternatief" reviewLink className="mb-6" />
+        </div>
+        <BrokerSnelkeuze brokers={alternatieven} bron="tr-review-alternatief" reviewLink className="max-w-3xl mb-10" />
+        <div className="prose-custom max-w-3xl mb-10">
 
           <h2>Hoe veilig is je geld?</h2>
           <p>

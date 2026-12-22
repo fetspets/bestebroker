@@ -194,7 +194,7 @@ export default function TobUitlegPage() {
           <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
             <li>Drie tarieven: <strong>0,12%</strong>, <strong>0,35%</strong> en <strong>1,32%</strong>, met een maximum van €1.300, €1.600 en €4.000 per transactie.</li>
             <li>Je betaalt bij aankoop én verkoop, op het bedrag zonder makelaarsloon.</li>
-            <li>Belgische brokers, DEGIRO, Saxo en Trade Republic (Belgische rekening) houden de TOB in. Bij onder meer Interactive Brokers, eToro, Revolut en Trading 212 geef je ze zelf aan.</li>
+            <li>Belgische brokers, DEGIRO, Saxo en Trade Republic (Belgische rekening) houden de TOB in. Bij onder meer Interactive Brokers, eToro, Revolut en Trading 212 geef je ze zelf aan. <a href="#brokers" className="text-accent hover:underline">Zie alle brokers</a>.</li>
             <li>Zelf aangeven: via MyMinfin, uiterlijk de laatste werkdag van de tweede maand na de transactie. Te laat kost €50 per begonnen week.</li>
           </ul>
         </section>
