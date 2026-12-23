@@ -459,7 +459,7 @@ export const brokers: Broker[] = [
     bestFor: ['Wie in kleine bedragen periodiek in ETF\'s belegt', 'Wie een eenvoudige app zoekt'],
     transferOutFee: 25,
     nbbRegistrationRequired: false,
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-23',
   },
   {
     id: 'keytrade',
