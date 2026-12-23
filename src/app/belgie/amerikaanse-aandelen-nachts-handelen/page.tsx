@@ -9,7 +9,7 @@ import { RekeningOpenen } from '@/components/broker/RekeningOpenen'
 const saxo = getBrokerById('saxo')!
 
 const GEPUBLICEERD = '2026-12-09'
-const NAGEKEKEN = '2026-12-16'
+const NAGEKEKEN = '2026-12-23'
 const URL = 'https://www.bestebroker.be/belgie/amerikaanse-aandelen-nachts-handelen'
 const TITLE = "Amerikaanse aandelen 's nachts handelen: wie kan het al?"
 const DESCRIPTION =
@@ -30,6 +30,8 @@ const BRON = {
   deBelegger: 'https://www.debelegger.nl/post/nasdaq-eerste-nachtsessie-23-5-nederlandse-beleggers',
   stockTitan: 'https://www.stocktitan.net/articles/nasdaq-23-hour-trading-night-session-december-2026',
   matchMyBroker: 'https://www.matchmybroker.com/articles/24-5-us-stock-trading',
+  feestdagen: 'https://www.stocktitan.net/articles/stock-market-open-christmas-eve-new-years-eve-2026',
+  keytrade: 'https://www.keytradebank.be/en/transaction-rules-extended-hours-trading',
   euPersonalFinance: 'https://www.eupersonalfinance.eu/articles/us-stocks-23-hour-trading',
 }
 
@@ -46,7 +48,9 @@ const bronnen: Bron[] = [
   { staaft: 'Revolut: voorbeurs 10:00–15:30 en nabeurs 22:00–02:00 (Belgische wintertijd), enkel met limietorders; geen nachtsessie voor aandelen vermeld', label: 'Revolut Help, "Trading hours" (gelezen 9/12/2026)', href: BRON.revolut },
   { staaft: 'DEGIRO: gepubliceerde uren Nasdaq/NYSE 15.30–22.00 uur, Tradegate 07.30–22.00 uur; geen nachtsessie. Trade Republic: niet te bevestigen', label: 'BrokerView, "Amerikaanse beurs 23 uur open" (bijgewerkt 30/11/2026)', href: BRON.brokerView },
   { staaft: 'Trade Republic verhandelt Amerikaanse aandelen op een Duitse beursplaats van 07.30 tot 23.00 uur op weekdagen', label: 'MatchMyBroker, "24/5 US stock trading 2026" (brokerpagina’s nagekeken 2/12/2026)', href: BRON.matchMyBroker },
-  { staaft: 'Geen nachtsessie bij Trade Republic (7.30–23 uur), DEGIRO (Tradegate tot 22 uur), Lightyear en Revolut. De site noemt ook Saxo zonder nachtsessie; dat spreekt de eigen pagina en het persbericht van Saxo tegen', label: 'EU Personal Finance, "23-hour US stock trading" (9/12/2026, brokers nagekeken 7/12/2026)', href: BRON.euPersonalFinance },
+  { staaft: 'Geen nachtsessie bij Trade Republic (7.30–23 uur), DEGIRO (Tradegate tot 22 uur), Lightyear en Revolut. Saxo opende een nachtsessie op 7/12/2026 (21:00–04:00 ET), enkel limietorders', label: 'EU Personal Finance, "23-hour US stock trading" (brokers nagekeken 15/12/2026)', href: BRON.euPersonalFinance },
+  { staaft: 'Feestdagen: 24/12 gewone handel tot 13:00 ET en nabeurs tot 17:00 ET, geen nachtsessie na 24/12 en na 31/12, gesloten op 25/12 en 1/1, nachtsessie hervat op zondag 27/12 en 3/1 om 21:00 ET', label: 'StockTitan, "Is the stock market open on Christmas Eve 2026?" (bijgewerkt 21/12/2026)', href: BRON.feestdagen },
+  { staaft: 'Keytrade: voorbeurs 14.00–15.15 uur en nabeurs 22.15–00.30 uur voor Amerikaanse markten, enkel limiet- en dagorders; geen nachtsessie vermeld, pagina zonder datum of tijdzone', label: 'Keytrade Bank, extended hours trading (gelezen 23/12/2026)', href: BRON.keytrade },
   { staaft: 'Open orders worden om 9.55 uur geannuleerd; Amerikaanse feestdagen kunnen het rooster inkorten; rond de omschakeling naar zomertijd kan het startuur een uur verschuiven', label: 'De Belegger, "Nasdaq opent de nachthandel" (7/12/2026)', href: BRON.deBelegger },
 ]
 
@@ -63,12 +67,12 @@ const brokersNacht: { naam: string; stand: Stand; nacht: string; detail: string;
   { naam: 'Saxo', stand: 'ja', nacht: 'Ja, sinds 7/12/2026', detail: 'Van zondag 21 uur tot vrijdag 17 uur New Yorkse tijd (ma 3 uur tot vr 23 uur bij ons). Enkel een selectie liquide aandelen en ETF’s. Geen aparte nachtkost vermeld: gewoon 0,08% (min. $1) + 0,25% wissel.', bron: 'Saxo België, persbericht 6/12' },
   { naam: 'LYNX', stand: 'ja', nacht: 'Ja (EARLY-sessie)', detail: 'Via Interactive Brokers, limietorders. Tarief niet vermeld in de aankondiging.', bron: 'LYNX 7/12' },
   { naam: 'Revolut', stand: 'deels', nacht: 'Nee', detail: 'Wel voorbeurs (10–15.30 uur) en nabeurs (22–2 uur), met limietorders.', bron: 'Revolut Help' },
-  { naam: 'Trade Republic', stand: 'nee', nacht: 'Nee', detail: 'Handelt Amerikaanse aandelen op een Duitse beursplaats, 7.30 tot 23 uur. Geen nachtsessie.', bron: 'EU Personal Finance 9/12, MatchMyBroker' },
-  { naam: 'DEGIRO', stand: 'nee', nacht: 'Niet aangekondigd', detail: 'Gepubliceerde uren VS: 15.30–22 uur; Tradegate 7.30–22 uur.', bron: 'BrokerView 30/11, EU Personal Finance 9/12' },
-  { naam: 'Bolero', stand: 'onbekend', nacht: 'ONBEKEND / niet aangekondigd', detail: 'Geen aankondiging gevonden op bolero.be of in de pers.', bron: 'gezocht 16/12' },
-  { naam: 'Keytrade Bank', stand: 'onbekend', nacht: 'ONBEKEND / niet aangekondigd', detail: 'Geen aankondiging gevonden.', bron: 'gezocht 16/12' },
-  { naam: 'MeDirect', stand: 'onbekend', nacht: 'ONBEKEND / niet aangekondigd', detail: 'Geen aankondiging gevonden.', bron: 'gezocht 16/12' },
-  { naam: 'Lightyear', stand: 'nee', nacht: 'Nee', detail: 'Ruimere uren enkel voor een selectie Europese effecten op Tradegate.', bron: 'EU Personal Finance 9/12' },
+  { naam: 'Trade Republic', stand: 'nee', nacht: 'Nee', detail: 'Handelt Amerikaanse aandelen op een Duitse beursplaats, 7.30 tot 23 uur. Geen nachtsessie.', bron: 'EU Personal Finance 15/12, MatchMyBroker' },
+  { naam: 'DEGIRO', stand: 'nee', nacht: 'Niet aangekondigd', detail: 'Gepubliceerde uren VS: 15.30–22 uur; Tradegate 7.30–22 uur.', bron: 'BrokerView 30/11, EU Personal Finance 15/12' },
+  { naam: 'Bolero', stand: 'onbekend', nacht: 'ONBEKEND / niet aangekondigd', detail: 'Geen aankondiging gevonden op bolero.be of in de pers.', bron: 'gezocht 23/12' },
+  { naam: 'Keytrade Bank', stand: 'deels', nacht: 'Niet aangekondigd', detail: 'Wel voorbeurs (14–15.15 uur) en nabeurs (22.15–0.30 uur), met limietorders. De pagina vermeldt geen nachtsessie.', bron: 'Keytrade Bank, gelezen 23/12' },
+  { naam: 'MeDirect', stand: 'onbekend', nacht: 'ONBEKEND / niet aangekondigd', detail: 'Geen aankondiging gevonden.', bron: 'gezocht 23/12' },
+  { naam: 'Lightyear', stand: 'nee', nacht: 'Nee', detail: 'Ruimere uren enkel voor een selectie Europese effecten op Tradegate.', bron: 'EU Personal Finance 15/12' },
 ]
 
 const kleur: Record<Stand, string> = {
@@ -94,7 +98,7 @@ const spreadNacht = 0.5
 const faq = [
   {
     q: 'Kan je Amerikaanse aandelen ’s nachts kopen vanuit België?',
-    a: 'Ja, als je broker het aanbiedt. Nasdaq en NYSE Arca handelen sinds maandag 7 december 2026 ook van 3 tot 10 uur ’s ochtends Belgische tijd. Saxo en LYNX bieden die nachtsessie aan; Trade Republic, DEGIRO, Lightyear en Revolut niet. Bij Bolero, Keytrade en MeDirect vonden we op 16/12 geen aankondiging.',
+    a: 'Ja, als je broker het aanbiedt. Nasdaq en NYSE Arca handelen sinds maandag 7 december 2026 ook van 3 tot 10 uur ’s ochtends Belgische tijd. Saxo en LYNX bieden die nachtsessie aan; Trade Republic, DEGIRO, Lightyear en Revolut niet. Bij Bolero, Keytrade en MeDirect vonden we op 23/12 geen aankondiging; Keytrade heeft wel voor- en nabeurs.',
   },
   {
     q: 'Hoe laat is de Amerikaanse nachtsessie in Belgische tijd?',
@@ -157,7 +161,7 @@ export default function AmerikaanseAandelenNachtsPage() {
           <h2 id="kort" className="font-display text-xl font-bold text-primary mb-3">In het kort</h2>
           <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
             <li><strong>Nieuwe nachtsessie:</strong> van 3 tot 10 uur Belgische tijd, maandag tot vrijdag. <a href="#uren" className="text-accent hover:underline">Alle uren</a>.</li>
-            <li><strong>Brokers:</strong> Saxo en LYNX bieden het aan; Revolut enkel voor- en nabeurs; Trade Republic, DEGIRO en Lightyear niet. Bij Bolero, Keytrade en MeDirect vonden we nog geen aankondiging. <a href="#brokers" className="text-accent hover:underline">Overzicht per broker</a>.</li>
+            <li><strong>Brokers:</strong> Saxo en LYNX bieden het aan; Revolut en Keytrade enkel voor- en nabeurs; Trade Republic, DEGIRO en Lightyear niet. Bij Bolero en MeDirect vonden we nog geen aankondiging. <a href="#brokers" className="text-accent hover:underline">Overzicht per broker</a>.</li>
             <li><strong>Kost:</strong> bij Saxo geen aparte nachtkost vermeld. De echte kost is de grotere spread ’s nachts. <a href="#spread" className="text-accent hover:underline">Rekenvoorbeeld</a>.</li>
             <li><strong>Enkel limietorders:</strong> de beurzen aanvaarden ’s nachts geen marktorders.</li>
             <li><strong>Taksen:</strong> beurstaks en meerwaardebelasting gelden ’s nachts net zo goed.</li>
@@ -198,6 +202,13 @@ export default function AmerikaanseAandelenNachtsPage() {
           </p>
         </div>
         <div className="prose-custom max-w-3xl mb-10">
+          <h3>Kerst en nieuwjaar: wanneer is er geen nachthandel?</h3>
+          <ul>
+            <li><strong>Do 24 december:</strong> de gewone beursuren stoppen al om 19 uur Belgische tijd, de nabeurs om 23 uur.</li>
+            <li><strong>Vr 25 december en vr 1 januari:</strong> gesloten, ook de nachtsessie.</li>
+            <li><strong>Do 31 december:</strong> gewone uren tot 22 uur. Bij Saxo stopt de handel om 23 uur.</li>
+            <li><strong>Ma 28 december en ma 4 januari:</strong> de nachtsessie start opnieuw om 3 uur.</li>
+          </ul>
           <p>
             Belangrijk: enkel <strong>Nasdaq en NYSE Arca</strong> handelen ’s nachts. De klassieke New York Stock Exchange houdt
             zijn gewone uren. Een aandeel dat op de NYSE noteert, kan je ’s nachts toch kopen, omdat Nasdaq en NYSE Arca alle
@@ -212,7 +223,7 @@ export default function AmerikaanseAandelenNachtsPage() {
         <section className="card mb-10 max-w-3xl" aria-labelledby="brokers">
           <h2 id="brokers" className="font-display text-xl font-bold text-primary mb-2">Welke broker laat je ’s nachts handelen?</h2>
           <p className="text-sm text-gray-600 mb-4">
-            De beurzen zijn open, maar je kan er enkel bij via een broker die de nachtsessie aanbiedt. We zochten op 16/12/2026
+            De beurzen zijn open, maar je kan er enkel bij via een broker die de nachtsessie aanbiedt. We zochten op 23/12/2026
             per broker naar een officiële pagina of aankondiging. Niets gevonden = &quot;ONBEKEND / niet aangekondigd&quot;.
           </p>
           <div className="space-y-3">

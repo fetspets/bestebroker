@@ -17,26 +17,42 @@ const broker = getBrokerById('trade-republic')!
 const alternatieven = brokers
   .filter(b => b.id !== 'trade-republic' && b.features.itsmeOnboarding && b.taxes.capitalGainsTax)
   .sort((a, b) => b.rating - a.rating)
-const NAGEKEKEN = '2026-11-17'
+const NAGEKEKEN = '2026-12-23'
 const URL = 'https://www.bestebroker.be/reviews/trade-republic-belgie'
 
 const BRON = {
   curvoReview: 'https://curvo.eu/nl/artikel/trade-republic-review',
   curvoSparen: 'https://curvo.eu/nl/artikel/trade-republic-spaarrekening-review',
   curvoAangeven: 'https://curvo.eu/nl/artikel/trade-republic-aangeven-belgie',
+  actie: 'https://www.test-aankoop.be/invest/sparen/sparen/spaarrekeningen/trade-republic-4-procent-rente',
+  activeren: 'https://www.test-aankoop.be/invest/sparen/sparen/spaarrekeningen/2026/11/trade-republic-rente-activeren',
+  actieEinde3: 'https://www.spaarrentesvergelijken.net/trade-republic-actie/',
+  ecb: 'https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.nl.html',
+  verhoging: 'https://www.zinsenvergleich.at/ezb-erhoeht-zinsen-scalable-capital-trade-republic-erhoehen-tagesgeld-zins-12-2026-147122',
+  persbericht: 'https://assets.traderepublic.com/assets/files/Press_Release_local_Launch_be_en.pdf',
+  klantendienst: 'https://www.fininfo.be/beleggen/trade-republic-zet-in-op-menselijke-klantenservice-met-24-7-ondersteuning/',
+  hulp: 'https://traderepublic.com/nl-be/support',
   testAankoop: 'https://www.test-aankoop.be/invest/beleggen/etf/artikels/2026/09/trade-republic-belgie-beoordeling-kosten-fiscaliteit-beleggingen',
 }
 
 const bronnen: Bron[] = [
-  { staaft: 'Orderkosten (€1 Best Price, €2 Direct Price), eigen marktmaker sinds 2/7/2026, klantendienst, overdracht €25 per lijn, bescherming', label: 'Curvo, Trade Republic review (3/11/2026)', href: BRON.curvoReview },
-  { staaft: 'Rente 3% tot €50.000 voor nieuwe klanten, ECB-rente 2,50% voor bestaande klanten, roerende voorheffing van 30% vanaf de eerste euro', label: 'Curvo, spaarrekening Trade Republic (22/10/2026)', href: BRON.curvoSparen },
+  { staaft: 'Orderkosten (€1 Best Price, €2 Direct Price), eigen marktmaker sinds 2/7/2026, overdracht €25 per lijn, bescherming, geen itsme', label: 'Curvo, Trade Republic review (3/11/2026)', href: BRON.curvoReview },
+  { staaft: 'Nieuwe klanten: 4% bruto (2,80% netto) op maximaal €20.000 tot 1 maart 2027, standaardrente daarboven en daarna; zelf te activeren in de app; dagelijks berekend, maandelijks uitbetaald; bestaande klanten standaardrente op het hele saldo; doorverwijzing', label: 'Test-Aankoop, Trade Republic lokt nieuwe klanten met 4% rente (13/11/2026)', href: BRON.actie },
+  { staaft: 'Rente eerst zelf activeren in de app', label: 'Test-Aankoop, vergeet je rente niet te activeren (10/11/2026)', href: BRON.activeren },
+  { staaft: 'De 4% kwam in november 2026 in de plaats van de vaste 3% tot €50.000', label: 'SpaarrentesVergelijken.net (12/11/2026)', href: BRON.actieEinde3 },
+  { staaft: 'ECB-depositorente van 2,50% naar 2,75% met ingang van 23 december 2026', label: 'Europese Centrale Bank, monetairbeleidsbeslissingen (17/12/2026)', href: BRON.ecb },
+  { staaft: 'Trade Republic rekent de verhoging vanaf 23 december door: 2,75% voor bestaande klanten, zonder maximum (bericht voor Oostenrijk)', label: 'Zinsenvergleich.at (18/12/2026)', href: BRON.verhoging },
+  { staaft: 'Bestaande Belgische klanten krijgen de ECB-rente; cash staat bij partnerbanken', label: 'Trade Republic, persbericht Belgisch bijkantoor (15/09/2026)', href: BRON.persbericht },
+  { staaft: '30% roerende voorheffing vanaf de eerste euro. Noemt op 21/12 nog 3% tot €50.000 en 2,50%; dat spreekt Test-Aankoop en de ECB tegen', label: 'Curvo, spaarrekening Trade Republic (21/12/2026)', href: BRON.curvoSparen },
+  { staaft: 'Sinds 15 april 2026 telefoon en chat 24/7 met medewerkers, via de app; in België eerst in het Frans en Engels, Nederlands later', label: 'FinInfo (15/04/2026)', href: BRON.klantendienst },
+  { staaft: 'Belgische hulppagina in het Nederlands met de titel “24/7 hulp: Bellen en chatten” (enkel de titel gezien in de zoekresultaten van 23/12/2026; de pagina zelf konden we niet openen)', label: 'Trade Republic België, hulp', href: BRON.hulp },
   { staaft: 'Oude Duitse rekening: melding bij het centraal aanspreekpunt van de NBB en sluitingsdatum doorgeven', label: 'Curvo, Trade Republic aangeven in België (22/10/2026)', href: BRON.curvoAangeven },
   { staaft: 'Belgisch bijkantoor sinds 15/09/2026, BE-IBAN, inhouding TOB/RV/Reynders, meerwaardebelasting opt-in, spaarplannen, overstap naar keuze, aangifte 2027 voor de Duitse rekening', label: 'Test-Aankoop, Trade Republic wordt echt Belgisch (15/09/2026)', href: BRON.testAankoop },
 ]
 
-const TITLE = 'Trade Republic België review 2026: 3% rente, maar lees dit'
+const TITLE = 'Trade Republic België review 2026: 4% rente, maar lees dit'
 const DESCRIPTION =
-  'Belgische rekening sinds 15/09/2026. Wie krijgt die 3% rente, wat houdt de app aan taksen in, en wanneer moet je je oude Duitse rekening toch nog zelf aangeven?'
+  'Belgische rekening sinds 15/09/2026. Wie krijgt die 4% rente, wat houdt de app aan taksen in, en wanneer geef je je oude Duitse rekening nog zelf aan?'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -51,10 +67,20 @@ export const metadata: Metadata = {
   alternates: { canonical: URL },
 }
 
+// Rente (nagekeken 23/12/2026): actie nieuwe klanten tot 1/3/2027, daarna de ECB-depositorente
+const ACTIE_RENTE = 0.04
+const ACTIE_MAX = 20000
+const ECB_RENTE = 0.0275
+const NA_RV = 0.7
+const ACTIEDAGEN = 59 // 1 januari t.e.m. 28 februari 2027
+const nettoActie = (cash: number) =>
+  (Math.min(cash, ACTIE_MAX) * ACTIE_RENTE + Math.max(0, cash - ACTIE_MAX) * ECB_RENTE) * (ACTIEDAGEN / 365) * NA_RV
+const eur = (n: number) => `€${Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, '.')}`
+
 const faq = [
   {
-    q: 'Krijg ik 3% rente bij Trade Republic?',
-    a: 'Als nieuwe Belgische klant krijg je 3% bruto op cash tot €50.000; daarboven de ECB-rente (2,50%). Bestaande klanten krijgen de ECB-rente op het hele saldo. Na 30% roerende voorheffing blijft van 3% nog 2,10% over (Curvo en Test-Aankoop, september–november 2026). Trade Republic kan de rente wijzigen.',
+    q: 'Hoeveel rente krijg ik bij Trade Republic?',
+    a: 'Als nieuwe klant krijg je tot 1 maart 2027 4% bruto op maximaal €20.000: 2,80% netto na 30% roerende voorheffing. Daarboven, daarna en voor bestaande klanten geldt de ECB-rente: 2,75% bruto sinds 23 december 2026, of 1,93% netto. Je moet de rente zelf activeren in de app. Trade Republic kan ze wijzigen.',
   },
   {
     q: 'Moet ik mijn oude Duitse Trade Republic-rekening zelf overzetten?',
@@ -116,20 +142,12 @@ export default function TradeRepublicReviewPage() {
           <h2 id="kort" className="font-display text-xl font-bold text-primary mb-3">In het kort</h2>
           <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
             <li><strong>Kosten:</strong> €1 per order, spaarplannen gratis. Wil je zelf de beurs kiezen, dan €2.</li>
-            <li><strong>Rente:</strong> 3% bruto tot €50.000 voor nieuwe klanten, 2,10% netto na roerende voorheffing. <a href="#rente" className="text-accent hover:underline">Rekenvoorbeeld</a>.</li>
+            <li><strong>Rente:</strong> 4% bruto (2,80% netto) voor nieuwe klanten, op maximaal €20.000 en enkel tot 1 maart 2027. Anders de ECB-rente: 2,75% bruto sinds 23 december. <a href="#rente" className="text-accent hover:underline">Rekenvoorbeeld</a>.</li>
             <li><strong>Taksen:</strong> op de Belgische rekening houdt Trade Republic beurstaks, roerende voorheffing en Reynderstaks in; meerwaardebelasting enkel als je dat kiest.</li>
-            <li><strong>Oude klant?</strong> Je rekening blijft Duits tot je zelf overstapt. <a href="#overstappen" className="text-accent hover:underline">Wat je dan moet doen</a>.</li>
-            <li><strong>Minpunt:</strong> geen telefoon of chat; Trade Republic is sinds juli 2026 zelf de tegenpartij van je orders.</li>
+            <li><strong>Oude klant?</strong> Een rekening van vóór 15 september 2026 blijft Duits tot je zelf overstapt. Zolang geef je alle taksen zelf aan. <a href="#overstappen" className="text-accent hover:underline">Wat je dan moet doen</a>.</li>
+            <li><strong>Minpunt:</strong> Trade Republic is sinds juli 2026 zelf de tegenpartij van je orders.</li>
           </ul>
         </section>
-
-        <div className="mb-4 p-4 bg-orange-50 border border-orange-200 rounded-xl">
-          <p className="text-sm text-orange-800">
-            <strong>Let op het verschil tussen oude en nieuwe rekeningen.</strong> Opende je je rekening vóór 15 september 2026,
-            dan blijft ze Duits tot je ze overzet. Op een Duitse rekening geef je de beurstaks, roerende voorheffing,
-            Reynderstaks en meerwaardebelasting zelf aan, en meld je de rekening bij de Nationale Bank (NBB).
-          </p>
-        </div>
 
         <ScoreBreakdown broker={broker} />
 
@@ -143,11 +161,11 @@ export default function TradeRepublicReviewPage() {
             Een aankoop of verkoop van een ETF, aandeel of obligatie kost <strong>€1 per order</strong> met &quot;Best Price&quot;,
             de standaardinstelling. Kies je zelf de beurs (&quot;Direct Price&quot;), dan betaal je €2. Een spaarplan in
             ETF&apos;s kost geen transactiekost, ook niet als je fracties koopt; je kiest wekelijks, tweewekelijks, maandelijks
-            of per kwartaal.
+            of per kwartaal. Ter vergelijking: bij Saxo kost AutoInvest €2 per maand.
           </p>
           <p>
             Daarbovenop komt de beurstaks, die Trade Republic op een Belgische rekening inhoudt. Die hangt af van de ETF:
-            0,12% voor de meeste wereld-ETF&apos;s, 1,32% voor een ETF die in België geregistreerd is. Op de pagina{' '}
+            0,12% voor de meeste wereld-ETF&apos;s, 1,32% voor een kapitaliserende ETF die in België geregistreerd is. Op de pagina{' '}
             <Link href="/beste-etf-broker-belgie">beste ETF-broker</Link> reken je uit wat broker en taks samen kosten, en in de{' '}
             <Link href="/belgie/tob-uitleg">uitleg over de beurstaks</Link> zie je welke ETF in welke schijf valt.
           </p>
@@ -158,34 +176,44 @@ export default function TradeRepublicReviewPage() {
 
           <h2 id="rente">Hoeveel rente krijg je op je cash?</h2>
           <p>
-            Nieuwe Belgische klanten krijgen <strong>3% bruto</strong> op cash tot €50.000. Op het deel daarboven, en voor
-            bestaande klanten op het hele saldo, geldt de ECB-rente: 2,50% volgens Curvo (22/10/2026). Voor de 3% is geen
-            einddatum aangekondigd, maar Trade Republic kan de rente op elk moment wijzigen.
+            Nieuwe klanten krijgen <strong>4% bruto tot 1 maart 2027</strong>, op maximaal €20.000. Hoe later je klant wordt,
+            hoe korter je ervan geniet. Op het deel daarboven, na de actie, en voor bestaande klanten op het hele saldo, geldt
+            de ECB-rente: <strong>2,75% bruto</strong> sinds 23 december 2026 (daarvoor 2,50%). De vroegere 3% tot €50.000 voor
+            nieuwe klanten is in november 2026 door deze actie vervangen. Of wie toen instapte zijn 3% behoudt, vonden we niet:
+            kijk het na in je app.
           </p>
           <p>
-            Op de Belgische rekening houdt Trade Republic <strong>30% roerende voorheffing</strong> in, vanaf de eerste euro.
-            De vrijstelling van een gereglementeerde spaarrekening geldt hier niet.
+            <strong>Vergeet de rente niet te activeren.</strong> Dat doe je zelf in de app; zonder die stap brengt je cash niets
+            op, schrijft Test-Aankoop. Op de Belgische rekening houdt Trade Republic <strong>30% roerende voorheffing</strong> in,
+            vanaf de eerste euro. De vrijstelling van een gereglementeerde spaarrekening geldt hier niet.
           </p>
-          <div className="not-prose overflow-x-auto mb-4">
-            <table className="w-full text-sm border border-gray-200 rounded-lg">
-              <caption className="text-left text-xs text-gray-500 mb-1">Rekenvoorbeeld voor een nieuwe klant, één jaar, rente ongewijzigd</caption>
+          <div className="not-prose mb-4">
+            <table className="w-full table-fixed text-sm border border-gray-200 rounded-lg">
+              <caption className="text-left text-xs text-gray-500 mb-1">
+                Netto rente voor een nieuwe klant die start op 1 januari 2027, als de rente niet wijzigt (afgerond)
+              </caption>
               <thead className="bg-gray-50">
                 <tr>
                   <th scope="col" className="text-left p-2">Cash</th>
-                  <th scope="col" className="text-right p-2">Bruto</th>
-                  <th scope="col" className="text-right p-2">Netto</th>
+                  <th scope="col" className="text-right p-2">Tijdens de actie ({ACTIEDAGEN} dagen)</th>
+                  <th scope="col" className="text-right p-2">Daarna, per jaar</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-gray-200"><td className="p-2">€10.000</td><td className="text-right p-2">€300</td><td className="text-right p-2">€210</td></tr>
-                <tr className="border-t border-gray-200"><td className="p-2">€50.000</td><td className="text-right p-2">€1.500</td><td className="text-right p-2">€1.050</td></tr>
-                <tr className="border-t border-gray-200"><td className="p-2">€60.000</td><td className="text-right p-2">€1.750</td><td className="text-right p-2">€1.225</td></tr>
+                {[10000, 20000, 50000].map(cash => (
+                  <tr key={cash} className="border-t border-gray-200">
+                    <td className="p-2">{eur(cash)}</td>
+                    <td className="text-right p-2">{eur(nettoActie(cash))}</td>
+                    <td className="text-right p-2">{eur(cash * ECB_RENTE * NA_RV)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
           <p className="text-sm text-gray-500">
-            Bij €60.000: 3% op €50.000 plus 2,50% op €10.000. Een deel van je cash kan in een geldmarktfonds staan; dat valt
-            niet onder de depositogarantie van €100.000.
+            Bij €50.000 tijdens de actie: 4% op €20.000 en 2,75% op €30.000. Een deel van je cash kan in een geldmarktfonds staan;
+            dat valt niet onder de depositogarantie van €100.000. De 2,75% steunt op het ECB-besluit van 17 december en op
+            berichten over Duitsland en Oostenrijk; de Belgische rentepagina van Trade Republic konden we niet openen.
           </p>
 
           <h2>Welke taksen houdt Trade Republic in?</h2>
@@ -225,10 +253,6 @@ export default function TradeRepublicReviewPage() {
           <h2>De minpunten</h2>
           <ul>
             <li>
-              <strong>Klantendienst:</strong> geen telefoon en geen chat, enkel e-mail en een webformulier. Curvo noemt de
-              klantendienst &quot;vrij slecht&quot;.
-            </li>
-            <li>
               <strong>Eigen marktmaker:</strong> sinds 2 juli 2026 treedt Trade Republic zelf op als tegenpartij van je orders
               (Curvo). Bij €1 per order is dat goedkoop, maar je ziet niet hoeveel de koers afwijkt van een gewone beurs.
             </li>
@@ -253,10 +277,12 @@ export default function TradeRepublicReviewPage() {
             Je effecten worden apart van het vermogen van de bank bewaard. Beleggersbescherming dekt geen koersverliezen.
           </p>
 
-          <h2>Spaarplannen</h2>
+          <h2>Kan je Trade Republic bellen?</h2>
           <p>
-            Je kan automatisch een vast bedrag beleggen in ETF&apos;s, ook in fracties, zonder transactiekost. DEGIRO heeft geen
-            automatisch spaarplan; bij Saxo kost AutoInvest €2 per maand.
+            Ja. Sinds april 2026 kan je dag en nacht bellen of chatten met een medewerker, via de app. Vroeger kon het enkel per
+            e-mail of formulier, en sommige reviews schrijven dat nog. In België startte de dienst in het Frans en het Engels, met
+            Nederlands later. De Nederlandstalige hulppagina voor België vermeldt intussen bellen en chatten, maar of je altijd
+            iemand in het Nederlands krijgt, konden we niet nagaan.
           </p>
         </div>
 
