@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { transactiekost, type Broker } from '@/data/brokers'
 import { goLink, knopNaam } from '@/lib/affiliateLinks'
@@ -31,7 +32,7 @@ export function BrokerSnelkeuze({
   /** false = zonder kost en taksen, voor plaatsen waar die al vlak erboven staan */
   feiten?: boolean
   /** eigen feitenregel per broker (uit brokers.ts), in plaats van orderkost en taksen */
-  feit?: (b: Broker) => string
+  feit?: (b: Broker) => ReactNode
   /** true = de brokernaam linkt naar onze review */
   reviewLink?: boolean
   className?: string
