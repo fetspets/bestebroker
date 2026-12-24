@@ -1,370 +1,226 @@
 'use client'
 
-import { useState, useMemo, useCallback } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
-  Title,
   Tooltip,
   Legend,
-  Filler,
 } from 'chart.js'
 import { Line } from 'react-chartjs-2'
 import { transactiekost, type Broker } from '@/data/brokers'
+import { maandelijkseEtfKost } from '@/components/broker/EtfKostenTabel'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
+import { TOB_ETF, tobPerAankoop } from '@/components/tools/EtfJaarkostRekenhulp'
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler)
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend)
 
-interface Props {
-  brokers: Broker[]
+const eur = (n: number) =>
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
+const eurCent = (n: number) =>
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(n)
+
+/** Leeg of ongeldig veld telt als 0; altijd binnen min en max. */
+const getal = (s: string, min: number, max: number) => {
+  const n = Number(s.replace(',', '.'))
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min
 }
 
-interface CalculatorState {
-  initialInvestment: number
-  monthlyContribution: number
-  years: number
-  tradeSize: number
-  tradesPerMonth: number
-  returnRate: number
-  selectedBrokerIds: string[]
+interface Invoer {
+  start: number
+  maand: number
+  jaren: number
+  rendement: number
 }
 
-function calculatePortfolio(broker: Broker, state: CalculatorState): number[] {
-  const {
-    initialInvestment,
-    monthlyContribution,
-    years,
-    tradeSize,
-    tradesPerMonth,
-    returnRate,
-  } = state
-
-  const annualReturn = returnRate / 100
-  const cappedFeePerTrade = transactiekost(broker.fees, tradeSize)
-  const annualTransactionCost = tradesPerMonth * 12 * cappedFeePerTrade
-  const annualContrib = monthlyContribution * 12
-
-  const values: number[] = [initialInvestment]
-  let portfolio = initialInvestment
-
-  for (let t = 1; t <= years; t++) {
-    portfolio = portfolio * (1 + annualReturn) + annualContrib - annualTransactionCost
-
-    // Custody fee based on post-growth value
-    const custodyFee = Math.min(
-      portfolio * broker.fees.custodyFeePercent + broker.fees.custodyFeeFixed,
-      broker.fees.custodyFeeMax ?? Infinity
-    )
-    portfolio -= custodyFee
-    portfolio = Math.max(0, portfolio)
-    values.push(portfolio)
+/** Waarde per jaar: startorder in maand 0, daarna één aankoop aan het begin van elke maand. */
+function waardePerJaar(i: Invoer, kostStart: number, kostMaand: number): number[] {
+  const r = Math.pow(1 + i.rendement / 100, 1 / 12) - 1
+  let waarde = Math.max(0, i.start - kostStart)
+  const punten = [waarde]
+  for (let m = 1; m <= i.jaren * 12; m++) {
+    waarde = (waarde + Math.max(0, i.maand - kostMaand)) * (1 + r)
+    if (m % 12 === 0) punten.push(waarde)
   }
-
-  return values
+  return punten
 }
 
-function calculateBaseline(state: CalculatorState): number[] {
-  const { initialInvestment, monthlyContribution, years, returnRate } = state
-  const annualReturn = returnRate / 100
-  const annualContrib = monthlyContribution * 12
-  const values: number[] = [initialInvestment]
-  let portfolio = initialInvestment
-
-  for (let t = 1; t <= years; t++) {
-    portfolio = portfolio * (1 + annualReturn) + annualContrib
-    values.push(portfolio)
-  }
-  return values
-}
-
-function formatEur(value: number): string {
-  if (value >= 1_000_000) return `€${(value / 1_000_000).toFixed(2)}M`
-  if (value >= 1_000) return `€${(value / 1_000).toFixed(1)}K`
-  return `€${value.toFixed(0)}`
-}
-
-const BROKER_COLORS: Record<string, string> = {
+const KLEUREN: Record<string, string> = {
   saxo: '#003057',
   bolero: '#e30613',
   medirect: '#00a651',
   degiro: '#ff6600',
-  'trade-republic': '#c83e4d',
-  keytrade: '#0058a3',
+  'trade-republic': '#7c3aed',
+  keytrade: '#0ea5e9',
 }
 
-export function BrokerCostCalculator({ brokers }: Props) {
-  const [state, setState] = useState<CalculatorState>({
-    initialInvestment: 5000,
-    monthlyContribution: 300,
-    years: 20,
-    tradeSize: 300,
-    tradesPerMonth: 1,
-    returnRate: 7,
-    selectedBrokerIds: ['saxo', 'bolero', 'degiro'],
+const VELDEN = [
+  { key: 'start', label: 'Startbedrag (€)', min: 0, max: 1000000, standaard: '5000' },
+  { key: 'maand', label: 'Per maand (€)', min: 0, max: 50000, standaard: '300' },
+  { key: 'jaren', label: 'Aantal jaar', min: 1, max: 40, standaard: '20' },
+  { key: 'rendement', label: 'Rendement per jaar (%)', min: 0, max: 12, standaard: '7' },
+] as const
+
+type Sleutel = (typeof VELDEN)[number]['key']
+
+/**
+ * Wat kosten de orders bij elke broker over de hele looptijd, en hoeveel lager is je eindbedrag daardoor?
+ * Tarieven uit src/data/brokers.ts, goedkoopste manier per maand (losse order, spaarplan of AutoInvest).
+ * `brokers` = in scorevolgorde doorgeven; de volgorde verandert nooit door de uitkomst of door een commissie.
+ */
+export function BrokerCostCalculator({ brokers }: { brokers: Broker[] }) {
+  const [tekst, setTekst] = useState<Record<Sleutel, string>>({
+    start: VELDEN[0].standaard,
+    maand: VELDEN[1].standaard,
+    jaren: VELDEN[2].standaard,
+    rendement: VELDEN[3].standaard,
   })
 
-  const update = useCallback((key: keyof CalculatorState, value: number | string[]) => {
-    setState(prev => ({ ...prev, [key]: value }))
-  }, [])
-
-  function toggleBroker(id: string) {
-    setState(prev => {
-      const sel = prev.selectedBrokerIds
-      if (sel.includes(id)) {
-        return { ...prev, selectedBrokerIds: sel.filter(x => x !== id) }
-      }
-      if (sel.length >= 4) return prev
-      return { ...prev, selectedBrokerIds: [...sel, id] }
-    })
-  }
-
-  const chartData = useMemo(() => {
-    const labels = Array.from({ length: state.years + 1 }, (_, i) => `Jaar ${i}`)
-    const baseline = calculateBaseline(state)
-
-    const datasets = [
-      {
-        label: 'Geen kosten (referentie)',
-        data: baseline,
-        borderColor: '#9ca3af',
-        backgroundColor: 'transparent',
-        borderDash: [6, 3],
-        borderWidth: 2,
-        pointRadius: 0,
-        pointHoverRadius: 4,
-      },
-      ...state.selectedBrokerIds.map(id => {
-        const broker = brokers.find(b => b.id === id)
-        if (!broker) return null
-        const values = calculatePortfolio(broker, state)
-        const color = BROKER_COLORS[id] ?? broker.color ?? '#6b7280'
-        return {
-          label: broker.name,
-          data: values,
-          borderColor: color,
-          backgroundColor: color + '18',
-          fill: false,
-          borderWidth: 2.5,
-          pointRadius: 0,
-          pointHoverRadius: 5,
-        }
-      }).filter((d): d is NonNullable<typeof d> => d !== null),
-    ]
-
-    return { labels, datasets }
-  }, [state, brokers])
-
-  const chartOptions = useMemo(() => ({
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: { mode: 'index' as const, intersect: false },
-    plugins: {
-      legend: {
-        position: 'top' as const,
-        labels: { usePointStyle: true, pointStyleWidth: 12, font: { size: 12 } },
-      },
-      tooltip: {
-        callbacks: {
-          label: (ctx: { dataset: { label?: string }; raw: unknown }) =>
-            ` ${ctx.dataset.label}: ${formatEur(ctx.raw as number)}`,
-        },
-      },
-    },
-    scales: {
-      x: { grid: { display: false } },
-      y: {
-        ticks: {
-          callback: (val: number | string) => formatEur(val as number),
-        },
-        grid: { color: '#f3f4f6' },
-      },
-    },
-  }), [])
-
-  // Final values for summary table
-  const finalValues = useMemo(() => {
-    return state.selectedBrokerIds.map(id => {
-      const broker = brokers.find(b => b.id === id)
-      if (!broker) return null
-      const values = calculatePortfolio(broker, state)
-      const finalValue = values[values.length - 1]
-      const baseline = calculateBaseline(state)
-      const baselineFinal = baseline[baseline.length - 1]
-      const totalCostImpact = baselineFinal - finalValue
-      const totalInvested = state.initialInvestment + state.monthlyContribution * 12 * state.years
-      const totalGain = finalValue - totalInvested
-      const taxableGain = Math.max(0, totalGain - 10000)
-      const mwbTax = broker.taxes.capitalGainsTax ? taxableGain * 0.10 : taxableGain * 0.10
-      return {
-        broker,
-        finalValue,
-        finalAfterTax: finalValue - mwbTax,
-        totalCostImpact,
-        mwbTax,
-      }
-    }).filter((r): r is NonNullable<typeof r> => r !== null)
-  }, [state, brokers])
-
-  const SliderField = ({
-    label,
-    stateKey,
-    min,
-    max,
-    step,
-    format,
-  }: {
-    label: string
-    stateKey: keyof CalculatorState
-    min: number
-    max: number
-    step: number
-    format: (v: number) => string
-  }) => {
-    const value = state[stateKey] as number
-    return (
-      <div>
-        <div className="flex justify-between items-center mb-1">
-          <label className="text-sm font-medium text-gray-700">{label}</label>
-          <span className="text-sm font-bold text-accent">{format(value)}</span>
-        </div>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          onChange={e => update(stateKey, Number(e.target.value))}
-          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-accent"
-        />
-        <div className="flex justify-between text-xs text-gray-400 mt-0.5">
-          <span>{format(min)}</span>
-          <span>{format(max)}</span>
-        </div>
-      </div>
+  const { invoer, zonderKosten, uitkomst } = useMemo(() => {
+    const w = Object.fromEntries(VELDEN.map(v => [v.key, getal(tekst[v.key], v.min, v.max)])) as Record<Sleutel, number>
+    const invoer: Invoer = { ...w, jaren: Math.round(w.jaren) }
+    const zonderKosten = waardePerJaar(invoer, 0, 0)
+    const uitkomst = new Map(
+      brokers.map(b => {
+        const kostStart = invoer.start > 0 ? transactiekost(b.fees, invoer.start) : 0
+        const m = invoer.maand > 0 ? maandelijkseEtfKost(b, invoer.maand) : { perMaand: 0, hoe: 'geen maandelijkse aankoop' }
+        const punten = waardePerJaar(invoer, kostStart, m.perMaand)
+        return [
+          b.id,
+          {
+            betaald: kostStart + m.perMaand * 12 * invoer.jaren,
+            perMaand: m.perMaand,
+            hoe: m.hoe,
+            verschil: punten.map((p, i) => Math.max(0, zonderKosten[i] - p)),
+          },
+        ] as const
+      })
     )
-  }
+    return { invoer, zonderKosten, uitkomst }
+  }, [tekst, brokers])
+
+  const eind = zonderKosten[zonderKosten.length - 1]
+  const ingelegd = invoer.start + invoer.maand * 12 * invoer.jaren
+  const winst = Math.max(0, eind - ingelegd)
+  const mwb = Math.max(0, winst - 10000) * 0.1
+  const tob = (soort: keyof typeof TOB_ETF) =>
+    tobPerAankoop(invoer.start, soort) + tobPerAankoop(invoer.maand, soort) * 12 * invoer.jaren
+
+  const veld =
+    'mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-base text-gray-800 focus:border-accent focus:outline-none bg-white'
 
   return (
-    <div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Controls */}
-        <div className="lg:col-span-1 space-y-5">
-          <div className="card">
-            <h3 className="font-display font-semibold text-primary mb-4">Instellingen</h3>
-            <div className="space-y-5">
-              <SliderField
-                label="Startbedrag"
-                stateKey="initialInvestment"
-                min={0}
-                max={50000}
-                step={500}
-                format={v => `€${v.toLocaleString('nl-BE')}`}
+    <div className="space-y-6">
+      <section className="card" aria-labelledby="uitkomst">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 mb-5">
+          {VELDEN.map(v => (
+            <label key={v.key} className="flex flex-col justify-end text-sm font-medium text-gray-700">
+              {v.label}
+              <input
+                className={veld}
+                type="number"
+                inputMode="decimal"
+                min={v.min}
+                max={v.max}
+                value={tekst[v.key]}
+                onChange={e => setTekst(t => ({ ...t, [v.key]: e.target.value }))}
               />
-              <SliderField
-                label="Maandelijkse storting"
-                stateKey="monthlyContribution"
-                min={50}
-                max={2000}
-                step={50}
-                format={v => `€${v}`}
-              />
-              <SliderField
-                label="Beleggingshorizon"
-                stateKey="years"
-                min={5}
-                max={40}
-                step={1}
-                format={v => `${v} jaar`}
-              />
-              <SliderField
-                label="Bedrag per transactie"
-                stateKey="tradeSize"
-                min={50}
-                max={2000}
-                step={50}
-                format={v => `€${v}`}
-              />
-              <SliderField
-                label="Rendement per jaar"
-                stateKey="returnRate"
-                min={3}
-                max={12}
-                step={0.5}
-                format={v => `${v}%`}
-              />
-            </div>
-          </div>
-
-          <div className="card">
-            <h3 className="font-display font-semibold text-primary mb-3">Brokers vergelijken (max 4)</h3>
-            <div className="space-y-2">
-              {brokers.map(broker => (
-                <label key={broker.id} className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={state.selectedBrokerIds.includes(broker.id)}
-                    onChange={() => toggleBroker(broker.id)}
-                    disabled={!state.selectedBrokerIds.includes(broker.id) && state.selectedBrokerIds.length >= 4}
-                    className="w-4 h-4 text-accent rounded border-gray-300 focus:ring-accent"
-                  />
-                  <span
-                    className="w-3 h-3 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: BROKER_COLORS[broker.id] ?? broker.color }}
-                  />
-                  <span className="text-sm font-medium">{broker.name}</span>
-                </label>
-              ))}
-            </div>
-          </div>
+            </label>
+          ))}
         </div>
 
-        {/* Chart */}
-        <div className="lg:col-span-2">
-          <div className="card">
-            <h3 className="font-display font-semibold text-primary mb-1">Portefeuillewaarde na {state.years} jaar</h3>
-            <p className="text-sm text-gray-500 mb-4">Inclusief transactiekosten en bewaarloon, vóór meerwaardebelasting</p>
-            <div style={{ height: 340 }}>
-              <Line data={chartData} options={chartOptions} />
-            </div>
-          </div>
-
-          {/* Summary table */}
-          {finalValues.length > 0 && (
-            <div className="card mt-4">
-              <h3 className="font-display font-semibold text-primary mb-3">Samenvatting na {state.years} jaar</h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-gray-100 text-gray-500 text-xs uppercase tracking-wide">
-                      <th className="text-left py-2">Broker</th>
-                      <th className="text-right py-2">Eindwaarde</th>
-                      <th className="text-right py-2">Na MWB (10%)*</th>
-                      <th className="text-right py-2">Impact kosten</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-50">
-                    {finalValues.map(({ broker, finalValue, finalAfterTax, totalCostImpact }) => (
-                      <tr key={broker.id}>
-                        <td className="py-2 font-medium">{broker.name}</td>
-                        <td className="py-2 text-right font-semibold text-accent">{formatEur(finalValue)}</td>
-                        <td className="py-2 text-right text-gray-700">{formatEur(finalAfterTax)}</td>
-                        <td className="py-2 text-right text-danger">-{formatEur(totalCostImpact)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs text-gray-400 mt-3">
-                * Meerwaardebelasting (10% op winst boven €10.000 vrijstelling) is een vereenvoudigde projectie.
-                De wetgeving is in finalisatiefase — raadpleeg een fiscalist voor persoonlijk advies.
-                Rendement: {state.returnRate}% per jaar (historisch gemiddelde — geen garantie).
-              </p>
-            </div>
-          )}
+        <h2 id="uitkomst" className="font-display text-xl font-bold text-primary mb-1">
+          Orderkosten over {invoer.jaren} jaar
+        </h2>
+        <p className="text-sm text-gray-600 mb-3">
+          Eén ETF, één aankoop per maand. Volgorde volgens onze score, niet volgens kost of commissie.
+        </p>
+        <div aria-live="polite">
+          <BrokerSnelkeuze
+            brokers={brokers}
+            bron="kostencalculator"
+            reviewLink
+            feit={b => {
+              const u = uitkomst.get(b.id)!
+              return (
+                <>
+                  <strong className="text-sm text-primary">{eur(u.betaald)} orderkosten</strong> · eindbedrag{' '}
+                  {eur(u.verschil[u.verschil.length - 1])} lager
+                  <span className="block">
+                    {u.hoe}
+                    {invoer.maand > 0 && `: ${eurCent(u.perMaand)} per maand`}
+                    {b.id === 'degiro' && ' (kernselectie, anders €3)'}
+                    {!b.taxes.capitalGainsTax && ' · meerwaardebelasting zelf aangeven'}
+                  </span>
+                </>
+              )
+            }}
+          />
         </div>
-      </div>
+      </section>
+
+      <section className="card" aria-labelledby="taksen">
+        <h2 id="taksen" className="font-display text-xl font-bold text-primary mb-2">Taksen: bij elke broker even hoog</h2>
+        <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
+          <li>
+            <strong>Beurstaks op je aankopen:</strong> {eur(tob('eer'))} (ETF aan 0,12%) tot {eur(tob('beKap'))} (ETF aan 1,32%)
+            over {invoer.jaren} jaar. Bij verkoop betaal je hem opnieuw.
+          </li>
+          <li>
+            <strong>Meerwaardebelasting:</strong> verkoop je na {invoer.jaren} jaar alles in één keer, dan is dat ongeveer{' '}
+            {eur(mwb)}: 10% op de winst van {eur(winst)}, na de vrijstelling van €10.000. Vereenvoudigd: zonder overgedragen
+            vrijstelling en zonder verkoop gespreid over meerdere jaren.
+          </li>
+          <li>
+            <strong>Eindbedrag zonder kosten en taksen:</strong> {eur(eind)} bij {invoer.rendement.toLocaleString('nl-BE')}% per
+            jaar, waarvan {eur(ingelegd)} eigen inleg. Dat rendement is een aanname, geen verwachting.
+          </li>
+        </ul>
+      </section>
+
+      <section className="card" aria-labelledby="grafiek">
+        <h2 id="grafiek" className="font-display text-xl font-bold text-primary mb-1">Hoeveel lager wordt je eindbedrag?</h2>
+        <p className="text-sm text-gray-600 mb-4">Orderkosten plus het rendement dat je erop misloopt. Lijnen kunnen samenvallen.</p>
+        <div style={{ height: 320 }}>
+          <Line
+            role="img"
+            aria-label="Verschil in eindbedrag door orderkosten, per broker en per jaar; de eindcijfers staan in de lijst hierboven"
+            data={{
+              labels: zonderKosten.map((_, i) => `${i}`),
+              datasets: brokers.map(b => ({
+                label: b.name,
+                data: uitkomst.get(b.id)!.verschil,
+                borderColor: KLEUREN[b.id] ?? b.color,
+                backgroundColor: KLEUREN[b.id] ?? b.color,
+                borderWidth: 2.5,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+              })),
+            }}
+            options={{
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: { position: 'top', labels: { usePointStyle: true, font: { size: 12 } } },
+                tooltip: {
+                  callbacks: {
+                    title: items => `Na ${items[0]?.label} jaar`,
+                    label: ctx => ` ${ctx.dataset.label}: ${eur(ctx.raw as number)}`,
+                  },
+                },
+              },
+              scales: {
+                x: { grid: { display: false }, title: { display: true, text: 'Jaar' } },
+                y: { beginAtZero: true, ticks: { callback: v => eur(Number(v)) }, grid: { color: '#f3f4f6' } },
+              },
+            }}
+          />
+        </div>
+      </section>
     </div>
   )
 }
