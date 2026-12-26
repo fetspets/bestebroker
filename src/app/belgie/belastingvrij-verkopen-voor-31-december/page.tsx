@@ -17,6 +17,8 @@ const BRON = {
   belfius: 'https://www.belfius.be/retail/nl/producten/sparen-beleggen/info-publicaties/meerwaardebelasting/index.aspx',
   argenta: 'https://www.argenta.be/nl/beleggen/nieuws-over-beleggen/2026/meerwaardebelasting.html',
   kpmg: 'https://kpmg.com/be/nl/insights/my-tax-compass-de-trends-die-op-uw-fiscale-radar-moeten-staan/people-services-updates/meerwaardebelasting-goedgekeurd-door-het-parlement.html',
+  saxoOptOut: 'https://www.help.saxo/hc/nl-be/articles/36192904266525-Meerwaardebelasting-en-opt-out-hoe-maak-ik-een-keuze',
+  boleroOptOut: 'https://www.bolero.be/nl/lp/meerwaardebelasting/bronheffing-en-opt-out',
   curvoSaxo: 'https://curvo.eu/nl/artikel/saxo-bank-review',
   fod: 'https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting',
 }
@@ -26,6 +28,8 @@ const bronnen: Bron[] = [
   { staaft: '€10.000 in 2026, jaarlijks geïndexeerd; eerst de overgedragen vrijstelling, dan die van het jaar; wie een deel van de eerste €1.000 gebruikt, schuift niets meer door; elke echtgenoot een eigen vrijstelling, voor de helft van de meerwaarden; bank rekent op het totaal van een gezamenlijke rekening; bank houdt in zonder vrijstelling, minderwaarden of hogere historische waarde; opt-out per jaar', label: 'Belfius, meerwaardebelasting (laatste update 15/06/2026)', href: BRON.belfius },
   { staaft: 'Vrijstelling per persoon via de aangifte, ook bij opt-in; gehuwd onder een gemeenschapsstelsel: elk een vrijstelling, ook als de rekening op één naam staat; minderwaarden enkel in hetzelfde jaar; terugkrijgen van te veel ingehouden taks kan tot 2 jaar duren', label: 'Argenta, meerwaardebelasting (laatste update 23/04/2026)', href: BRON.argenta },
   { staaft: 'Jaarlijkse vrijstelling €10.000 met overdraagbaarheid van maximaal €5.000 over vijf jaar; wet gestemd op 3 april 2026', label: 'KPMG, meerwaardebelasting goedgekeurd door het parlement', href: BRON.kpmg },
+  { staaft: 'Saxo: keuze opt-out voor 2027 wijzigen tot en met 31 december 2026', label: 'Saxo België, opt-in en opt-out (bijgewerkt 11/12/2026, gelezen 26/12/2026)', href: BRON.saxoOptOut },
+  { staaft: 'Bolero: opt-out in 2027 mogelijk zolang je dat jaar geen transactie deed', label: 'Bolero, bronheffing en opt-out (gelezen 17/12/2026)', href: BRON.boleroOptOut },
   { staaft: 'Terugbetaling van de ingehouden meerwaardebelasting kan tot 2,5 jaar duren (Saxo)', label: 'Curvo, Saxo review (24/11/2026)', href: BRON.curvoSaxo },
 ]
 
@@ -253,7 +257,10 @@ export default function BelastingvrijVerkopenPage() {
           <p>
             <strong>Een Belgische bank of broker</strong> (zoals Bolero, Saxo of Belfius) houdt standaard 10% in op elke meerwaarde.
             Hij houdt daarbij <strong>geen rekening</strong> met je vrijstelling, met verliezen of met een hogere historische
-            aankoopprijs. Je kan de inhouding ook uitzetten (opt-out); dan geef je alles zelf aan. Hoe dat per broker werkt, lees je
+            aankoopprijs. Je kan de inhouding ook uitzetten (opt-out); dan geef je alles zelf aan.
+            <strong> Ook daar loopt een termijn:</strong> bij Saxo wijzig je je keuze voor 2027 enkel tot en met 31 december 2026
+            (<Link href="/reviews/saxo-bank-belgie#opt-out" className="text-accent underline">zo doe je dat</Link>); bij Bolero kan het later nog,
+            zolang je in 2027 geen order plaatste (<Link href="/reviews/bolero#opt-out" className="text-accent underline">uitleg</Link>). Hoe dat per broker werkt, lees je
             in <Link href="/broker-meerwaardebelasting-2026" className="text-accent underline">welke broker de meerwaardebelasting inhoudt</Link>.
           </p>
           <p>
