@@ -40,6 +40,7 @@ const BRON = {
   boleroMwb: 'https://www.bolero.be/nl/meerwaardebelasting',
   boleroOptOut: 'https://www.bolero.be/nl/lp/meerwaardebelasting/bronheffing-en-opt-out',
   boleroVrijstelling: 'https://www.bolero.be/nl/lp/meerwaardebelasting/vrijstelling-en-minderwaarde',
+  saxoOptOut: 'https://www.help.saxo/hc/nl-be/articles/36192904266525-Meerwaardebelasting-en-opt-out-hoe-maak-ik-een-keuze',
   saxoMwb: 'https://www.home.saxo/nl-be/campaigns/meerwaardebelasting-arizona-regering',
   saxoTarieven: 'https://www.home.saxo/nl-be/rates-and-conditions/commissions-charges-and-margin-schedule',
   saxoOverstap: 'https://www.home.saxo/nl-be/accounts/switch-to-saxo',
@@ -52,7 +53,7 @@ const rows: { label: string; bolero: string; saxo: string }[] = [
   { label: 'Automatisch spaarplan', bolero: 'Periodiek beleggen, enkel hele stuks; je stort zelf het geld vooraf', saxo: 'AutoInvest: €2 per maand voor alle aankopen samen, uit een selectie ETF’s, enkel hele stuks; je stort zelf het geld vooraf' },
   { label: 'Bewaarloon', bolero: 'Geen', saxo: 'Geen' },
   { label: 'Belgische taksen (TOB, roerende voorheffing, Reynders, meerwaardebelasting)', bolero: 'Ingehouden door Bolero', saxo: 'Ingehouden door Saxo' },
-  { label: 'Inhouding meerwaardebelasting uitzetten (opt-out) en zelf aangeven', bolero: 'Kan, per rekening, in de app of op het platform', saxo: 'Kan (opt-out); Saxo meldt de werkwijze aan zijn klanten' },
+  { label: 'Inhouding meerwaardebelasting uitzetten (opt-out) en zelf aangeven', bolero: 'Kan, per rekening, in de app of op het platform', saxo: 'Kan, per rekening, online; voor 2027 kiezen tot en met 31/12/2026' },
   { label: 'Securities lending (effecten uitlenen)', bolero: 'Nee', saxo: 'Enkel als je er zelf voor kiest (opt-in)' },
   { label: 'Bescherming effecten / cash', bolero: '€20.000 / €100.000', saxo: '€20.000 / €100.000 (Deens garantiefonds)' },
   { label: 'Effecten overzetten naar een andere bank', bolero: '€50 per lijn (gratis naar KBC/CBC)', saxo: '€75 per lijn' },
@@ -140,7 +141,7 @@ const faq = [
   },
   {
     q: 'Kan ik de inhouding van de meerwaardebelasting bij Bolero of Saxo uitzetten?',
-    a: 'Ja, bij beide kan een opt-out. Bij Bolero vraag je die per rekening aan in de app of op het platform (Instellingen, Opt-out meerwaardebelasting). Ze gaat meteen in, maar als je dit jaar al transacties deed pas op 1 januari van het volgende jaar. Met opt-out houdt de broker niets in en geef je je meerwaarden zelf aan in je personenbelasting.',
+    a: 'Ja, bij beide kan een opt-out. Bij Bolero vraag je die per rekening aan in de app of op het platform (Instellingen, Opt-out meerwaardebelasting). Ze gaat meteen in, maar als je dit jaar al transacties deed pas op 1 januari van het volgende jaar. Bij Saxo wijzig je je keuze voor 2027 tot en met 31 december 2026. Met opt-out houdt de broker niets in en geef je je meerwaarden zelf aan in je personenbelasting.',
   },
   {
     q: 'Leent Saxo mijn aandelen uit?',
@@ -172,6 +173,7 @@ const bronnen: Bron[] = [
   { staaft: 'Inhouding 10% standaard, opt-out per rekening via app of platform, ingang (meteen of 1 januari volgend jaar), keuze loopt door, zelf aangeven bij opt-out', label: 'Bolero, bronheffing en opt-out (gelezen 24/11/2026)', href: BRON.boleroOptOut },
   { staaft: 'Inhouding vanaf 1/6/2026, vrijstelling zelf aanvragen in de aangifte, terugvragen in de aangifte van midden 2027', label: 'Bolero, meerwaardebelasting (laatste update 20/11/2026, gelezen 24/11/2026)', href: BRON.boleroMwb },
   { staaft: 'Vrijstelling €10.000 per persoon (niet per rekening), €20.000 voor gehuwden, overdracht max. €1.000 per jaar tot €15.000, minderwaarden enkel in de aangifte, hogere aankoopwaarde vóór 2026 zelf opgeven tot 31/12/2030', label: 'Bolero, vrijstelling en minderwaarde (gelezen 24/11/2026)', href: BRON.boleroVrijstelling },
+  { staaft: 'Saxo: opt-out per rekening, waar je ze aanvraagt, deadline 31 december 2026 voor 2027', label: 'Saxo België, opt-in en opt-out (bijgewerkt 11/12/2026, gelezen 26/12/2026)', href: BRON.saxoOptOut },
   { staaft: 'Saxo houdt standaard in; opt-out-keuze geldt in principe voor het volledige jaar; vrijstelling terugvorderen via de aangifte', label: 'Saxo België, meerwaardebelasting (FAQ op basis van info van 31/03/2026, gelezen 24/11/2026)', href: BRON.saxoMwb },
   { staaft: 'Storting bij AutoInvest en Bolero-spaarplan', label: 'Curvo, ETF-spaarplannen in België, 27/07/2026 (gelezen 22/10/2026)', href: BRON.spaarplannen },
   { staaft: 'Overstappen naar Saxo: kosten van de vorige bank vergoed tot €1.000 als transactietegoed, 1 tot 2 maanden (buitenland 3 tot 6), effecten onderweg niet verkopen', label: 'Saxo België, overstappen naar Saxo (gelezen 03/12/2026)', href: BRON.saxoOverstap },
@@ -433,8 +435,9 @@ export default function BoleroVsSaxoPage() {
           <p>
             <strong>Wil je de inhouding uitzetten?</strong> Dat heet opt-out en kan bij beide. Bij Bolero vraag je het per rekening aan in de
             app of op het platform (Instellingen, Opt-out meerwaardebelasting). De opt-out gaat meteen in; deed je dit jaar al
-            transacties, dan pas op 1 januari 2027. De keuze loopt door tot je ze zelf wijzigt. Bij Saxo geldt de keuze volgens Saxo in
-            principe voor het volledige jaar; hoe je ze aanvraagt, meldt Saxo aan zijn klanten.
+            transacties, dan pas op 1 januari 2027. De keuze loopt door tot je ze zelf wijzigt. Bij Saxo kies je
+            voor 2027 tot en met 31 december 2026, ook per rekening (mannetje, Producten en diensten, Meerwaardebelasting); daarna ligt
+            je keuze vast voor heel 2027.
           </p>
           <p>
             Met opt-out houdt de broker niets in en geef je je meerwaarden zelf aan. Beide geven je een overzicht van je gerealiseerde

@@ -154,7 +154,7 @@ export const brokers: Broker[] = [
     bestFor: ['Wie automatisch maandelijks wil beleggen', 'Wie alle Belgische taksen laat inhouden', 'Wie naast ETF\'s ook obligaties of opties zoekt'],
     transferOutFee: 75,
     nbbRegistrationRequired: false,
-    lastVerified: '2026-11-25',
+    lastVerified: '2026-12-26',
   },
   {
     id: 'bolero',
