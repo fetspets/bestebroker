@@ -9,6 +9,10 @@ import { GoogleAnalytics } from '@next/third-parties/google'
  * Cookietoestemming (AVG / ePrivacy).
  * - Google Analytics en het Impact-script laden PAS na "Accepteren".
  * - Keuze wordt 6 maanden bewaard in localStorage (geen cookie).
+ * - Bewust laag gehouden op gsm: de melding mag de eerste brokerknop zo weinig mogelijk bedekken.
+ *   Beide knoppen staan naast elkaar, even groot en in dezelfde stijl (GBA: weigeren op dezelfde laag, geen
+ *   misleidend ontwerp; eerste laag = doel, wie, gevolgen van weigeren en hoe intrekken; nagekeken 28/12/2026,
+ *   https://www.gegevensbeschermingsautoriteit.be/professioneel/thema-s/internet/cookies).
  * - Via de knop "Cookie-instellingen" in de voet kan de bezoeker zijn keuze altijd wijzigen.
  */
 
@@ -76,28 +80,29 @@ export function ConsentManager({ gaId, impactSrc }: { gaId: string; impactSrc: s
           role="dialog"
           aria-modal="false"
           aria-labelledby="cookie-titel"
-          className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-4"
+          className="fixed inset-x-0 bottom-0 z-[90] p-2 sm:p-4"
         >
-          <div className="mx-auto max-w-3xl rounded-xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xl text-gray-800">
-            <h2 id="cookie-titel" className="font-semibold text-base">Cookies op BesteBroker.be</h2>
-            <p className="mt-1 text-sm leading-relaxed">
-              Mogen we analytische cookies (Google Analytics) en de meetcookies van ons affiliatenetwerk (Impact)
-              gebruiken? Zo zien we welke pagina&apos;s nuttig zijn. Weigeren heeft geen gevolgen: de site werkt
-              volledig. Meer uitleg in ons{' '}
-              <Link href="/cookiebeleid" className="text-accent underline">cookiebeleid</Link>.
-            </p>
-            <div className="mt-3 flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
+          <div className="mx-auto max-w-4xl rounded-xl border border-gray-200 bg-white p-3 sm:p-4 shadow-2xl text-gray-800 sm:flex sm:items-center sm:gap-5">
+            <div className="sm:flex-1 text-[13px] leading-[1.4]">
+              <h2 id="cookie-titel" className="inline font-sans font-semibold text-[13px]">Mogen we meten met cookies?</h2>{' '}
+              <p className="inline">
+                <strong>Google Analytics</strong> toont ons welke pagina&apos;s nuttig zijn, <strong>Impact</strong>{' '}
+                (affiliatenetwerk) of je via ons bij een partner kwam. Weigeren heeft geen gevolgen. Wijzigen kan altijd
+                onderaan de pagina. <Link href="/cookiebeleid" className="text-accent underline">Cookiebeleid</Link>
+              </p>
+            </div>
+            <div className="mt-2 sm:mt-0 grid grid-cols-2 gap-2 sm:w-[260px] shrink-0">
               <button
                 type="button"
                 onClick={() => decide('rejected')}
-                className="min-h-[44px] rounded-lg border border-gray-300 px-5 py-2 text-sm font-semibold hover:bg-gray-50"
+                className="min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold hover:bg-gray-50"
               >
                 Weigeren
               </button>
               <button
                 type="button"
                 onClick={() => decide('accepted')}
-                className="min-h-[44px] rounded-lg border border-gray-300 px-5 py-2 text-sm font-semibold hover:bg-gray-50"
+                className="min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold hover:bg-gray-50"
               >
                 Accepteren
               </button>

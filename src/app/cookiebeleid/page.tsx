@@ -14,7 +14,7 @@ export default function CookiebeleidPage() {
       <h1 className="font-display text-3xl md:text-4xl font-bold text-primary mb-3">
         Cookiebeleid
       </h1>
-      <p className="text-gray-500 text-sm mb-8">Laatst bijgewerkt: 22 oktober 2026</p>
+      <p className="text-gray-500 text-sm mb-8">Laatst bijgewerkt: 28 december 2026</p>
 
       <div className="prose-custom">
         <h2>Wat zijn cookies?</h2>
@@ -58,10 +58,11 @@ export default function CookiebeleidPage() {
 
         <h3>Cookies van partners (enkel na een klik op een affiliate-link)</h3>
         <p>
-          Klikt u op een knop met de vermelding &ldquo;Affiliate-link · betaalde samenwerking&rdquo;, dan gaat u via het
-          affiliatenetwerk Awin naar de broker. Awin plaatst dan op zijn eigen domein een cookie om te kunnen vaststellen
-          dat u via BesteBroker.be kwam (bewaartijd volgens het programma, bij MeDirect 30 dagen). BesteBroker.be plaatst
-          zelf geen cookie bij die klik. Meer informatie: het privacybeleid van Awin.
+          Klik je op een knop met de vermelding &ldquo;Affiliate-link · betaalde samenwerking&rdquo;, dan ga je via een
+          affiliatenetwerk naar de broker: Impact voor Saxo, Awin voor MeDirect. Dat netwerk kan op zijn eigen domein een
+          cookie plaatsen om vast te stellen dat je via BesteBroker.be kwam (bewaartijd volgens het programma, bij Saxo en
+          MeDirect 30 dagen). BesteBroker.be plaatst zelf geen cookie bij die klik. Meer informatie vind je in het
+          privacybeleid van Impact en van Awin.
         </p>
 
         <h3>Bezoekersteller zonder cookies</h3>
