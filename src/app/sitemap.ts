@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/disclaimer`, lastModified: new Date('2026-04-01'), changeFrequency: 'yearly', priority: 0.4 },
     { url: `${BASE_URL}/methodologie`, lastModified: new Date('2026-04-01'), changeFrequency: 'yearly', priority: 0.5 },
     { url: `${BASE_URL}/privacy`, lastModified: new Date('2026-05-10'), changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${BASE_URL}/cookiebeleid`, lastModified: new Date('2026-05-10'), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/cookiebeleid`, lastModified: new Date('2026-12-28'), changeFrequency: 'yearly', priority: 0.3 },
   ]
 
   const brokerRoutes: MetadataRoute.Sitemap = brokers.map(b => ({
