@@ -3,12 +3,33 @@ import Link from 'next/link'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { Bronnen, articleJsonLd, type Bron } from '@/components/ui/Bronnen'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
+import { brokers, transactiekost, type Broker } from '@/data/brokers'
 
 const URL = 'https://www.bestebroker.be/belgie/vwce-vs-iwda'
 const TITLE = 'VWCE vs IWDA (2026): 1,32% of 0,12% beurstaks?'
 const DESCRIPTION =
   'VWCE is goedkoper per jaar, maar de beurstaks verschilt fors voor Belgen. Kosten, spreiding en taksen van VWCE en IWDA naast elkaar, met bronnen.'
-const NAGEKEKEN = '2026-10-23'
+const NAGEKEKEN = '2026-12-29'
+
+/** Scorevolgorde (methodologie), nooit op commissie. */
+const opScore = [...brokers].sort((a, b) => b.rating - a.rating)
+
+const VOORBEELD = 1000
+const eur = (n: number) =>
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)
+
+/** Eén aankoop van €1.000: orderkost + TOB (1,32% op VWCE, 0,12% op IWDA). */
+function aankoopFeit(b: Broker) {
+  const order = transactiekost(b.fees, VOORBEELD)
+  return (
+    <>
+      VWCE {eur(order + VOORBEELD * 0.0132)} · IWDA {eur(order + VOORBEELD * 0.0012)} (waarvan {eur(order)} orderkost)
+      {b.id === 'degiro' && '. Enkel voor een ETF uit de kernselectie via Tradegate; anders €2 meer'}
+      {b.id === 'trade-republic' && '. Via een spaarplan €1 minder'}
+    </>
+  )
+}
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,9 +51,9 @@ const BRON = {
 }
 
 const bronnen: Bron[] = [
-  { staaft: 'VWCE: ISIN IE00BK5BQT80, lopende kosten 0,14%, 3.821 aandelen (30/09/2026), noteringen Amsterdam, Milaan, Xetra', label: 'Vanguard, FTSE All-World UCITS ETF (USD) Accumulating', href: BRON.vanguard },
-  { staaft: 'TOB VWCE 1,32% en IWDA 0,12%; TER IWDA 0,20%; IWDA ±1.500 aandelen', label: 'Curvo, VWCE vs IWDA (22/10/2026)', href: BRON.curvoVwceIwda },
-  { staaft: 'TOB-tarieven ETF’s, maxima, VWCE geregistreerd in België', label: 'Curvo, beurstaks ETF (08/10/2026)', href: BRON.curvoTob },
+  { staaft: 'VWCE: ISIN IE00BK5BQT80, lopende kosten 0,14%, 3.821 aandelen (30/09/2026), noteringen Amsterdam, Milaan, Xetra', label: 'Vanguard, FTSE All-World UCITS ETF (USD) Accumulating (gelezen 23/10/2026)', href: BRON.vanguard },
+  { staaft: 'TOB VWCE 1,32% en IWDA 0,12%; TER IWDA 0,20%; IWDA ±1.500 aandelen', label: 'Curvo, VWCE vs IWDA (22/10/2026, gelezen 23/10/2026)', href: BRON.curvoVwceIwda },
+  { staaft: 'TOB-tarieven ETF’s, maxima, VWCE geregistreerd in België', label: 'Curvo, beurstaks ETF (08/10/2026, gelezen 23/10/2026)', href: BRON.curvoTob },
 ]
 
 const faq = [
@@ -59,7 +80,7 @@ const rows = [
   { label: 'ISIN', vwce: 'IE00BK5BQT80', iwda: 'IE00B4L5Y983' },
   { label: 'Lopende kosten (TER)', vwce: '0,14% per jaar', iwda: '0,20% per jaar' },
   { label: 'Index', vwce: 'FTSE All-World (ontwikkelde + opkomende landen)', iwda: 'MSCI World (enkel ontwikkelde landen)' },
-  { label: 'Aantal aandelen', vwce: '3.821 (30/09/2026)', iwda: '±1.500' },
+  { label: 'Aantal aandelen', vwce: '3.821 op 30/09/2026', iwda: '±1.500' },
   { label: 'Dividend', vwce: 'Kapitaliserend (herbelegd)', iwda: 'Kapitaliserend (herbelegd)' },
   { label: 'Beurstaks (TOB) voor Belgen', vwce: '1,32% (max. €4.000), in België geregistreerd', iwda: '0,12% (max. €1.300)' },
   { label: 'Beurzen in euro', vwce: 'Amsterdam, Milaan, Xetra', iwda: 'o.a. Amsterdam' },
@@ -96,8 +117,8 @@ export default function VwceVsIwdaPage() {
 
         <section className="card mb-10" aria-labelledby="tabel">
           <h2 id="tabel" className="font-display text-xl font-bold text-primary mb-4">VWCE en IWDA naast elkaar</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[480px]">
+          <div>
+            <table className="w-full table-fixed break-words hyphens-auto text-sm">
               <thead className="border-b border-gray-100">
                 <tr>
                   <th scope="col" className="text-left py-3 text-gray-600 font-semibold">Kenmerk</th>
@@ -116,6 +137,15 @@ export default function VwceVsIwdaPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section className="card mb-10 max-w-3xl" aria-labelledby="aankoop">
+          <h2 id="aankoop" className="font-display text-xl font-bold text-primary mb-2">Wat kost €1.000 VWCE of IWDA bij jouw broker?</h2>
+          <p className="text-sm text-gray-600 mb-3">
+            Orderkost plus beurstaks voor één aankoop. Bij verkoop betaal je opnieuw. Kijk eerst na of je broker de ETF aanbiedt.
+          </p>
+          <BrokerSnelkeuze brokers={opScore} bron="vwce-vs-iwda" feit={aankoopFeit} reviewLink />
+          <p className="text-xs text-gray-500 mt-3">Volgorde: onze score, niet of een broker ons betaalt. Bronnen per tarief staan in onze reviews.</p>
         </section>
 
         <div className="prose-custom max-w-3xl mb-10">
@@ -163,8 +193,8 @@ export default function VwceVsIwdaPage() {
 
           <h2>Waar koop je VWCE of IWDA?</h2>
           <p>
-            Beide ETF’s zijn bij de Belgische brokers op deze site te koop. Wat een aankoop per maand kost en welke broker
-            een spaarplan heeft, zie je op <Link href="/beste-etf-broker-belgie">ETF-brokers in België vergeleken</Link>.
+            Wat één aankoop kost, staat <a href="#aankoop">bovenaan per broker</a>. Beleg je elke maand, dan vind je de kost per
+            maandbedrag en de spaarplannen op <Link href="/beste-etf-broker-belgie">ETF-brokers in België vergeleken</Link>.
           </p>
 
           <h2>Veelgestelde vragen</h2>
@@ -176,7 +206,7 @@ export default function VwceVsIwdaPage() {
           ))}
         </div>
 
-        <Bronnen bronnen={bronnen} nagekeken={NAGEKEKEN} />
+        <Bronnen bronnen={bronnen} nagekeken={NAGEKEKEN} datumPerBron />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
