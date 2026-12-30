@@ -343,15 +343,15 @@ export const brokers: Broker[] = [
       itsmeOnboarding: false,
     },
     security: {
-      // Basis-account: uitlenen toegelaten volgens de voorwaarden (DEGIRO zegt nu niet uit te lenen)
-      securitiesLending: 'default',
+      // Enkel na uitdrukkelijke aanmelding (degiro.nl, helpdesk securities lending, gelezen 30/12/2026)
+      securitiesLending: 'opt-in',
       depositProtection: 20000,
       depositScheme: 'Duitse stelsels: €20.000 voor effecten, €100.000 voor cash',
       regulator: ['BaFin'],
     },
     veiligheid: {
       toezicht: 'buitenland',
-      entiteit: 'flatexDEGIRO Bank AG (Duitsland, toezicht BaFin); in België zonder vestiging (vrij dienstverkeer)',
+      entiteit: 'flatexDEGIRO Bank SE (Duitsland, toezicht BaFin); in België zonder vestiging (vrij dienstverkeer)',
       entiteitBron: { label: 'Curvo, DEGIRO review (03/09/2026)', href: 'https://curvo.eu/nl/artikel/degiro-review' },
       sancties: [
         {
@@ -380,15 +380,15 @@ export const brokers: Broker[] = [
     ],
     cons: [
       'Meerwaardebelasting, Reynderstaks en roerende voorheffing op buitenlandse dividenden geef je zelf aan',
-      'Buitenlandse rekening: jaarlijkse melding bij de Nationale Bank (NBB)',
-      'Basis-account laat het uitlenen van effecten toe volgens de voorwaarden',
+      'Buitenlandse rekening: één keer melden bij de Nationale Bank (NBB) en elk jaar vermelden in je aangifte',
+      'ETF’s gekocht via Tradegate kan je volgens Curvo (3/11/2026) bij de meeste brokers niet binnenbrengen: overstappen betekent dan verkopen',
       'Geen automatisch spaarplan en geen fracties',
       'Geen Belgische website: je opent een rekening via degiro.nl',
     ],
     bestFor: ['Beleggers die de meerwaardebelasting zelf willen aangeven', 'Wie vooral ETF\'s uit de kernselectie koopt'],
     transferOutFee: 20,
     nbbRegistrationRequired: true,
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-30',
   },
   {
     id: 'trade-republic',

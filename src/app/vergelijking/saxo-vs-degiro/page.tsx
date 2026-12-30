@@ -108,9 +108,9 @@ const rows: { label: string; saxo: string; degiro: string }[] = [
   { label: 'Bewaarloon', saxo: 'Geen', degiro: 'Geen' },
   { label: 'Rekening openen met itsme', saxo: 'Ja', degiro: 'Nee' },
   { label: 'Soorten rekeningen', saxo: 'Individueel, gezamenlijk en voor bedrijven; geen kinderrekening', degiro: 'Enkel een individueel Basis-account (geen gezamenlijke, kinder- of bedrijfsrekening)' },
-  { label: 'Securities lending (effecten uitlenen)', saxo: 'Enkel als je er zelf voor kiest (opt-in)', degiro: 'Toegelaten volgens de voorwaarden van het Basis-account' },
+  { label: 'Securities lending (effecten uitlenen)', saxo: 'Enkel als je er zelf voor kiest (opt-in)', degiro: 'Enkel als je je er zelf voor aanmeldt (opt-in)' },
   { label: 'Bescherming effecten / cash', saxo: '€20.000 / €100.000 (Deens garantiefonds)', degiro: '€20.000 / €100.000 (Duitse stelsels)' },
-  { label: 'Effecten overzetten naar een andere bank', saxo: '€75 per lijn', degiro: '€20 per lijn (plus eventuele externe kosten)' },
+  { label: 'Effecten overzetten naar een andere bank', saxo: '€75 per lijn', degiro: '€20 per lijn (plus externe kosten). ETF’s gekocht via Tradegate: volgens Curvo bij de meeste brokers niet over te zetten' },
 ]
 
 
@@ -137,7 +137,7 @@ const faq = [
   },
   {
     q: 'Zijn Saxo en DEGIRO veilig?',
-    a: 'Beide bewaren je effecten apart van hun eigen vermogen. Gaat de bank failliet, dan is cash beschermd tot €100.000 en zijn effecten gedekt tot €20.000, bij beide. Die bescherming dekt geen koersverliezen. Saxo leent enkel effecten uit als je daarvoor kiest; bij DEGIRO staat het uitlenen in de voorwaarden van het Basis-account.',
+    a: 'Beide bewaren je effecten apart van hun eigen vermogen. Gaat de bank failliet, dan is cash beschermd tot €100.000 en zijn effecten gedekt tot €20.000, bij beide. Die bescherming dekt geen koersverliezen. Saxo en DEGIRO lenen je effecten enkel uit als je daar zelf voor kiest.',
   },
 ]
 
@@ -154,7 +154,8 @@ const faqOverstap = [
 const alleFaq = [...faq, ...faqOverstap]
 
 const bronnen: Bron[] = [
-  { staaft: 'Kosten, taksen, NBB-melding, securities lending, bescherming en overdracht DEGIRO', label: 'Curvo, DEGIRO review (03/09/2026)', href: BRON.degiroReview },
+  { staaft: 'DEGIRO leent effecten enkel uit na je uitdrukkelijke aanmelding (opt-in)', label: 'DEGIRO, "Leent DEGIRO mijn effecten standaard uit?" (gelezen 30/12/2026)', href: 'https://www.degiro.nl/helpdesk/securities-lending/leent-degiro-mijn-effecten-standaard-uit' },
+  { staaft: 'Kosten, taksen, NBB-melding, securities lending, bescherming en overdracht DEGIRO', label: 'Curvo, DEGIRO review (03/11/2026)', href: BRON.degiroReview },
   { staaft: 'DEGIRO houdt de beurstaks in', label: 'Test-Aankoop, taks op beursverrichtingen (gelezen 23/10/2026)', href: BRON.tobDegiro },
   { staaft: 'Transactiekosten, bewaarloon en toezicht Saxo', label: 'Saxo België, individuele rekening (gelezen 06/11/2026)', href: BRON.saxoRekening },
   { staaft: 'AutoInvest: €2 per maand voor aankopen, verkopen min. €2 per ETF', label: 'Saxo België, AutoInvest (gelezen 23/11/2026)', href: BRON.saxoAutoInvest },
@@ -320,7 +321,8 @@ export default function SaxoVsDegiroPage() {
           </div>
           <p className="text-sm text-gray-600 mt-4">
             <strong>Van DEGIRO naar Saxo:</strong> wie {OVERSTAP_LIJNEN} ETF’s overzet, betaalt {eur(OVERSTAP_LIJNEN * (degiro.transferOutFee ?? 0))} bij DEGIRO,
-            plus eventuele externe kosten. Saxo vergoedt de kosten van je vorige bank tot €{SAXO_OVERSTAP_MAX.toLocaleString('nl-BE')}, maar{' '}
+            plus eventuele externe kosten. Let op: ETF’s die je bij DEGIRO via Tradegate kocht (de kernselectie aan €1), kan je volgens Curvo
+            (3/11/2026) bij de meeste brokers niet binnenbrengen; vraag het vooraf aan Saxo. Saxo vergoedt de kosten van je vorige bank tot €{SAXO_OVERSTAP_MAX.toLocaleString('nl-BE')}, maar{' '}
             <strong>als tegoed voor transactiekosten, niet in cash</strong>: je hebt er dus enkel iets aan als je daarna bij Saxo orders plaatst.
             DEGIRO is een buitenlandse broker; voor een overdracht vanuit het buitenland rekent Saxo op 3 tot 6 maanden, en in die tijd kan je
             de effecten niet verkopen. Hoe dat praktisch gaat:{' '}

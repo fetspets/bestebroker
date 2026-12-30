@@ -53,7 +53,7 @@ const faq = [
   },
   {
     q: 'Welk land vul ik in voor DEGIRO?',
-    a: 'Volgens Curvo (16/11/2026) meld je bij DEGIRO twee rekeningen: de beleggingsrekening bij flatexDEGIRO Bank Dutch Branch (Nederland) en de geldrekening bij flatexDEGIRO Bank AG (Duitsland). In je aangifte komen dan twee landen: Nederland en Duitsland.',
+    a: 'Volgens Curvo (16/11/2026) meld je bij DEGIRO twee rekeningen: de beleggingsrekening bij flatexDEGIRO Bank Dutch Branch (Nederland) en de geldrekening bij de flatex-bank in Duitsland (sinds 30/12/2025 flatexDEGIRO Bank SE, vroeger AG). In je aangifte komen dan twee landen: Nederland en Duitsland.',
   },
   {
     q: 'Moet ik Trade Republic melden?',
@@ -165,7 +165,7 @@ export default function NbbAangiftePage() {
           <p>
             <strong>Bij DEGIRO</strong> meld je volgens Curvo (16/11/2026) twee rekeningen: de beleggingsrekening bij
             flatexDEGIRO Bank Dutch Branch in <strong>Nederland</strong> (met je gebruikersnaam als rekeningnummer) en
-            de geldrekening bij flatexDEGIRO Bank AG in <strong>Duitsland</strong> (met het IBAN van die rekening).
+            de geldrekening bij flatexDEGIRO Bank SE (tot eind 2025: AG) in <strong>Duitsland</strong> (met het IBAN van die rekening).
           </p>
           <p>
             <strong>Bij een Duitse Trade Republic-rekening</strong> meld je het land Duitsland en het IBAN van je

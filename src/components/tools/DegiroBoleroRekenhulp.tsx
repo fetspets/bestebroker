@@ -105,6 +105,12 @@ export function DegiroBoleroRekenhulp({ degiro, bolero }: Props) {
           : `Met deze cijfers is ${goedkoopste} ${eur(verschil)} per jaar goedkoper aan makelaarsloon.`}{' '}
         Zonder beurstaks: die is bij beide gelijk. Bij DEGIRO komt daar je eigen aangifte bij (zie hieronder).
       </p>
+      {soort === 'kern' && aantalLijnen > 0 && (
+        <p className="mt-2 text-xs text-gray-600">
+          Let op: ETF’s uit de kernselectie koop je via Tradegate. Die kan je volgens Curvo bij de meeste brokers niet binnenbrengen. Overstappen
+          betekent dan meestal verkopen, met beurstaks en eventueel meerwaardebelasting.
+        </p>
+      )}
     </div>
   )
 }
