@@ -33,6 +33,7 @@ const BRON = {
 }
 
 const bronnen: Bron[] = [
+  { staaft: 'DEGIRO leent effecten enkel uit na je uitdrukkelijke aanmelding (opt-in)', label: 'DEGIRO, "Leent DEGIRO mijn effecten standaard uit?" (gelezen 30/12/2026)', href: 'https://www.degiro.nl/helpdesk/securities-lending/leent-degiro-mijn-effecten-standaard-uit' },
   { staaft: 'Officieel: kernselectie op Tradegate €0 commissie + €1 handlingskosten; andere ETF’s €2 + €1; aansluitingskosten €2,50 per beurs per kalenderjaar (max. 0,25% van de accountwaarde), niet voor Euronext Amsterdam, Euronext Brussel en de kernselectie; Auto FX 0,25%; overboeken van DEGIRO €20 per regel + externe kosten, naar DEGIRO gratis; geen bewaarloon', label: 'DEGIRO, tarievenoverzicht Basic/Active/Trader (versie 01/01/2026, degiro.nl)', href: BRON.tarieven },
   { staaft: 'Nieuwe voorwaarden voor Auto-Invest (periodiek beleggen) met fracties enkel binnen Auto-Invest, fracties niet over te boeken, geldrekening met Nederlandse IBAN vereist; flatex: eerste klanten rond eind 2026', label: 'Investeerders.nl (27/11/2026)', href: BRON.autoInvest },
   { staaft: 'DEGIRO houdt de Belgische meerwaardebelasting niet in; opt-out is de standaard, je geeft de verkopen van 2026 zelf aan', label: 'Plutu, inhouding meerwaardebelasting per bank (07/12/2026)', href: BRON.mwbInhouding },
@@ -66,7 +67,7 @@ const faq = [
   },
   {
     q: 'Moet ik mijn DEGIRO-rekening melden bij de Nationale Bank?',
-    a: 'Ja. DEGIRO is een buitenlandse rekening (flatexDEGIRO Bank AG, Duitsland). Je meldt ze eenmalig bij het centraal aanspreekpunt van de NBB en vermeldt ze elk jaar in je belastingaangifte.',
+    a: 'Ja. DEGIRO is een buitenlandse rekening (flatexDEGIRO Bank SE, Duitsland). Je meldt ze eenmalig bij het centraal aanspreekpunt van de NBB en vermeldt ze elk jaar in je belastingaangifte.',
   },
   {
     q: 'Wat kost €300 per maand in een ETF bij DEGIRO?',
@@ -78,7 +79,7 @@ const faq = [
   },
   {
     q: 'Is DEGIRO veilig voor Belgische beleggers?',
-    a: 'DEGIRO is een onderdeel van flatexDEGIRO Bank AG, onder toezicht van de Duitse BaFin. Je effecten worden apart bewaard. Bij een faillissement is cash beschermd tot €100.000 en zijn effecten gedekt tot €20.000. Volgens de voorwaarden mag DEGIRO je effecten uitlenen; DEGIRO zegt dat het dat nu niet doet. Bescherming dekt geen koersverlies.',
+    a: 'DEGIRO is een onderdeel van flatexDEGIRO Bank SE, onder toezicht van de Duitse BaFin. Je effecten worden apart bewaard. Bij een faillissement is cash beschermd tot €100.000 en zijn effecten gedekt tot €20.000. DEGIRO leent je effecten enkel uit als je je daar zelf voor aanmeldt. Bescherming dekt geen koersverlies.',
   },
 ]
 
@@ -141,7 +142,7 @@ export default function DegiroReviewPage() {
             <li><strong>Kosten:</strong> €1 per order, maar <a href="#een-euro" className="text-accent hover:underline">enkel onder twee voorwaarden</a>. Anders €3. Geen bewaarloon.</li>
             <li><strong>Taksen:</strong> DEGIRO houdt enkel de beurstaks in. <a href="#zelf-doen" className="text-accent hover:underline">Vier dingen regel je zelf</a>, waaronder de meerwaardebelasting.</li>
             <li><strong>Rekening:</strong> buitenlandse rekening, dus melden bij de NBB. Openen via degiro.nl; geen itsme.</li>
-            <li><strong>Minpunten:</strong> geen spaarplan, geen fracties (<a href="#spaarplan" className="text-accent hover:underline">Auto-Invest komt eraan, maar niet zeker voor Belgen</a>), enkel een rekening op eigen naam, uitlenen van effecten toegelaten volgens de voorwaarden.</li>
+            <li><strong>Minpunten:</strong> geen spaarplan, geen fracties (<a href="#spaarplan" className="text-accent hover:underline">Auto-Invest komt eraan, maar niet zeker voor Belgen</a>), enkel een rekening op eigen naam.</li>
           </ul>
         </section>
 
@@ -260,8 +261,9 @@ export default function DegiroReviewPage() {
 
           <h2>Uitlenen van effecten</h2>
           <p>
-            De aparte Custody-rekening bestaat sinds 2021 niet meer. Volgens de voorwaarden van het Basis-account mag DEGIRO
-            je effecten uitlenen; DEGIRO meldt dat het dat momenteel niet doet.
+            DEGIRO leent je effecten enkel uit als je je daar zelf voor aanmeldt (Securities Lending, bij je productinstellingen).
+            Doe je niets, dan gebeurt het niet. Meld je je aan, dan krijg je de helft van de vergoeding na kosten; uitschrijven
+            kan op elk moment.
           </p>
 
           <h2>De minpunten</h2>

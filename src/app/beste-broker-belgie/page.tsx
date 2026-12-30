@@ -104,6 +104,7 @@ const bronnen: Bron[] = [
   { staaft: 'Kost per jaar van een maandelijks plan van €100 en €500: Trade Republic €0, Saxo €24, Bolero €30 en €60; ING €1,20 en €6, Belfius €12', label: 'Test-Aankoop, Belfius en ING verlagen hun ETF-kosten (11/12/2026)', href: BRON.taVergelijking },
   { staaft: 'Geen bewaarloon vermeld bij de zes brokers in deze vergelijking (wel bij o.a. BNP Paribas Fortis en Deutsche Bank)', label: 'Test-Aankoop, vergelijking van 19 brokers (4/9/2026)', href: BRON.taMakelaars },
   { staaft: 'DEGIRO: kernselectie €0 + €1 via Tradegate, andere ETF’s €2 + €1; aansluitingskosten 0,25% met een maximum van €2,50 per beurs per jaar (niet voor Euronext Amsterdam en Brussel); geen bewaarloon', label: 'DEGIRO, tarieven (gelezen 16/12/2026)', href: BRON.degiroTarieven },
+  { staaft: 'DEGIRO leent effecten enkel uit na je uitdrukkelijke aanmelding', label: 'DEGIRO, helpdesk Securities Lending (gelezen 30/12/2026)', href: 'https://www.degiro.nl/helpdesk/securities-lending/leent-degiro-mijn-effecten-standaard-uit' },
   { staaft: 'DEGIRO: geen aansluitingskosten op Tradegate voor de kernselectie; €2 + €1 behandelingskosten buiten de kernselectie', label: 'Curvo, DEGIRO-kosten voor ETF’s (22/10/2026)', href: BRON.degiroKostenEtf },
   { staaft: 'Transactiekosten Saxo (0,08%, minimum €2) en securities lending', label: 'Curvo, Saxo review', href: BRON.saxoReview },
   { staaft: 'AutoInvest Saxo (€2 per maand)', label: 'Saxo, AutoInvest', href: BRON.saxoAutoInvest },
@@ -328,8 +329,7 @@ export default function BesteBrokerPage() {
           </p>
           <p>
             Verschillen zitten in het toezicht en het uitlenen van effecten (securities lending). Bolero, MeDirect en Keytrade
-            lenen je effecten niet uit. Bij Saxo kan het enkel als je ervoor kiest. DEGIRO mag het volgens zijn voorwaarden, maar
-            zegt het nu niet te doen. Trade Republic doet het niet, volgens Curvo (3/11/2026). Hoe we toezicht en publieke sancties in de veiligheidsscore verwerken, lees je op{' '}
+            lenen je effecten niet uit. Bij Saxo en DEGIRO gebeurt het enkel als je er zelf voor kiest. Trade Republic doet het niet, volgens Curvo (3/11/2026). Hoe we toezicht en publieke sancties in de veiligheidsscore verwerken, lees je op{' '}
             <Link href="/methodologie" className="text-accent hover:underline">onze methodologie</Link>.
           </p>
         </section>
