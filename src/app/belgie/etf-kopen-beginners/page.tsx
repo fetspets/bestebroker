@@ -3,13 +3,20 @@ import Link from 'next/link'
 import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbNav'
 import { LastUpdated } from '@/components/ui/LastUpdated'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
+import { brokers } from '@/data/brokers'
+
+const NAGEKEKEN = '2026-12-29'
+
+/** Scorevolgorde (methodologie), nooit op commissie. */
+const opScore = [...brokers].sort((a, b) => b.rating - a.rating)
 
 const bronnen: Bron[] = [
-  { staaft: 'VWCE: ISIN, lopende kosten 0,14%, aantal aandelen, noteringen', label: 'Vanguard, FTSE All-World UCITS ETF (USD) Accumulating', href: 'https://nl.vanguard/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating' },
-  { staaft: 'TOB VWCE 1,32% en IWDA 0,12%; TER IWDA 0,20%', label: 'Curvo, VWCE vs IWDA (22/10/2026)', href: 'https://curvo.eu/nl/artikel/vwce-vs-iwda' },
-  { staaft: 'TOB-tarieven en maxima voor ETF’s', label: 'Curvo, beurstaks ETF (08/10/2026)', href: 'https://curvo.eu/nl/artikel/hoe-je-de-beurstaks-van-een-etf-berekent' },
-  { staaft: 'Spaarplannen Saxo, Trade Republic en Bolero', label: 'Curvo, beste ETF-spaarplan België (22/10/2026)', href: 'https://curvo.eu/article/best-etf-savings-plan-belgium' },
-  { staaft: 'Staffel Bolero', label: 'Bolero, tarievenlijst S101', href: 'https://www.bolero.be/uploads/media/667ecf0aabd9a/101-tarieven-nl.pdf' },
+  { staaft: 'VWCE: ISIN, lopende kosten 0,14%, aantal aandelen, noteringen', label: 'Vanguard, FTSE All-World UCITS ETF (USD) Accumulating (gelezen 23/10/2026)', href: 'https://nl.vanguard/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating' },
+  { staaft: 'TOB VWCE 1,32% en IWDA 0,12%; TER IWDA 0,20%', label: 'Curvo, VWCE vs IWDA (22/10/2026, gelezen 23/10/2026)', href: 'https://curvo.eu/nl/artikel/vwce-vs-iwda' },
+  { staaft: 'TOB-tarieven en maxima voor ETF’s', label: 'Curvo, beurstaks ETF (08/10/2026, gelezen 23/10/2026)', href: 'https://curvo.eu/nl/artikel/hoe-je-de-beurstaks-van-een-etf-berekent' },
+  { staaft: 'Spaarplannen Saxo, Trade Republic en Bolero', label: 'Curvo, beste ETF-spaarplan België (22/10/2026, gelezen 23/10/2026)', href: 'https://curvo.eu/article/best-etf-savings-plan-belgium' },
+  { staaft: 'Meerwaardebelasting: broker houdt 10% in op de volledige meerwaarde, vrijstelling enkel via je aangifte', label: 'Bolero, vrijstelling en minderwaarde', href: 'https://www.bolero.be/nl/lp/meerwaardebelasting/vrijstelling-en-minderwaarde' },
 ]
 
 export const metadata: Metadata = {
@@ -59,7 +66,7 @@ const faqJsonLd = {
       name: 'Welke brokers houden alle Belgische taksen in?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Saxo, Bolero, MeDirect, Keytrade en de Belgische rekening van Trade Republic houden de TOB, de roerende voorheffing en de meerwaardebelasting in. DEGIRO houdt enkel de TOB in. Kosten en spaarplannen per broker staan op /beste-etf-broker-belgie.',
+        text: 'Saxo, Bolero, MeDirect, Keytrade en de Belgische rekening van Trade Republic houden de TOB en de roerende voorheffing in. De meerwaardebelasting houden ze ook in; bij Trade Republic enkel als je daarvoor kiest. DEGIRO houdt enkel de TOB in. Kosten en spaarplannen per broker staan op /beste-etf-broker-belgie.',
       },
     },
   ],
@@ -87,8 +94,18 @@ export default function EtfKopenBeginnersPage() {
             Je wilt beginnen met beleggen via een ETF, maar weet niet waar te starten. In deze gids leggen we
             uit wat een ETF is, welke je kiest als Belgische belegger, hoe je ze koopt en wat je fiscaal moet weten.
           </p>
-          <LastUpdated date="2026-10-23" />
+          <LastUpdated date={NAGEKEKEN} />
         </header>
+
+        <section className="card mb-10 max-w-3xl" aria-labelledby="broker">
+          <h2 id="broker" className="font-display text-xl font-bold text-primary mb-2">Eerst een broker: hier koop je je ETF</h2>
+          <p className="text-sm text-gray-600 mb-3">
+            Een ETF koop je via een broker. Per broker: wat een order van €1.000 kost, en wie de taksen regelt. De beurstaks komt
+            er overal bij.
+          </p>
+          <BrokerSnelkeuze brokers={opScore} bron="etf-beginners" reviewLink />
+          <p className="text-xs text-gray-500 mt-3">Volgorde: onze score, niet of een broker ons betaalt.</p>
+        </section>
 
         <div className="prose-custom max-w-3xl">
           <h2>Wat is een ETF?</h2>
@@ -144,36 +161,29 @@ export default function EtfKopenBeginnersPage() {
 
           <h2>Stap 1 — Kies je broker</h2>
           <p>
-            Drie Belgische brokers die alle taksen inhouden, met hun belangrijkste verschil. Alle zes brokers naast
-            elkaar: <Link href="/beste-etf-broker-belgie" className="text-accent underline">ETF-brokers vergeleken</Link>.
+            De kost per order en de knoppen staan <a href="#broker" className="text-accent underline">bovenaan deze pagina</a>.
+            Let bij je keuze op drie verschillen:
           </p>
-
-          <h3>Saxo Bank — automatisch beleggen met AutoInvest</h3>
+          <ul>
+            <li>
+              <strong>Automatisch elke maand kopen:</strong> kan bij Saxo (AutoInvest, €2 per maand) en Trade Republic (spaarplan
+              zonder orderkost, ook in fracties). Bij Bolero herhaal je orders in hele stuks en zorg je zelf voor geld op je rekening.
+            </li>
+            <li>
+              <strong>Zelf kopen zonder orderkost:</strong> kan bij MeDirect. Er is geen automatisch spaarplan voor ETF’s.
+            </li>
+            <li>
+              <strong>Taksen:</strong> bij DEGIRO geef je alles behalve de beurstaks zelf aan, en meld je je rekening bij de
+              Nationale Bank.
+            </li>
+          </ul>
           <p>
-            Via <strong>AutoInvest</strong> kun je maandelijks automatisch ETFs aankopen voor slechts €2/maand.
-            Saxo regelt alle belastingen automatisch: TOB, roerende voorheffing, Reynders en de meerwaardebelasting.
-            Handig als je de aankoop elke maand automatisch wil laten gebeuren.
+            Je eigen maandbedrag narekenen? Zie <Link href="/beste-etf-broker-belgie" className="text-accent underline">ETF-brokers vergeleken</Link>.
           </p>
-          <p>→ <Link href="/reviews/saxo-bank-belgie" className="text-accent underline">Saxo Bank review</Link></p>
-
-          <h3>Bolero — online broker van KBC, leent effecten niet uit</h3>
           <p>
-            Bolero (KBC) leent jouw effecten niet uit, laat periodiek beleggen in hele stuks toe
-            en houdt alle Belgische taksen in. Transactiekosten: €2,50 tot €250, €5 tot €1.000, €7,50 tot €2.500 (tarieflijst 11/06/2025).
-          </p>
-          <p>→ <Link href="/reviews/bolero" className="text-accent underline">Bolero review</Link></p>
-
-          <h3>MeDirect — geen makelaarsloon op ETF’s</h3>
-          <p>
-            MeDirect rekent <strong>geen transactiekosten</strong> aan voor ETF-aankopen en -verkopen.
-            Daardoor kost ook een klein bedrag per maand geen orderkost. Er is geen automatisch spaarplan: je koopt zelf.
-          </p>
-          <p>→ <Link href="/reviews/medirect" className="text-accent underline">MeDirect review</Link></p>
-          <p>
-            Twijfel je tussen twee van deze brokers? Lees{' '}
+            Twijfel je tussen twee brokers? Lees{' '}
             <Link href="/vergelijking/bolero-vs-saxo" className="text-accent underline">Bolero vs Saxo</Link> of{' '}
-            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect</Link>: daar reken je
-            je eigen maandbedrag na.
+            <Link href="/vergelijking/saxo-vs-medirect" className="text-accent underline">Saxo vs MeDirect</Link>.
           </p>
 
           <h2>Stap 2 — Account openen</h2>
@@ -221,7 +231,8 @@ export default function EtfKopenBeginnersPage() {
           <h2>De meerwaardebelasting (2026)</h2>
           <p>
             Vanaf 2026 geldt een meerwaardebelasting van <strong>10% op gerealiseerde meerwaarden</strong> boven
-            €10.000 vrijstelling per jaar. Belgische brokers houden dit automatisch in bij verkoop.
+            €10.000 vrijstelling per jaar. Je broker houdt 10% in op de volledige meerwaarde bij verkoop, zonder rekening te houden
+            met die vrijstelling. Wat je te veel betaalde, vraag je terug via je aangifte.
           </p>
           <p>
             Meer info:{' '}
@@ -252,20 +263,21 @@ export default function EtfKopenBeginnersPage() {
           <h3>Moet ik zelf belastingen aangeven?</h3>
           <p>
             Bij Belgische brokers (Saxo, Bolero, MeDirect, Keytrade) en op een Belgische rekening bij Trade Republic
-            (sinds 15/09/2026): nee. Bij DEGIRO: de beurstaks wordt ingehouden, maar meerwaardebelasting, Reynderstaks
+            (sinds 15/09/2026) houdt de broker ze in; bij Trade Republic de meerwaardebelasting enkel als je daarvoor kiest. Je
+            aangifte blijft nodig om de vrijstelling van €10.000 te krijgen. Bij DEGIRO: de beurstaks wordt ingehouden, maar meerwaardebelasting, Reynderstaks
             en roerende voorheffing op buitenlandse dividenden geef je zelf aan.
           </p>
 
           <h3>Is beleggen in ETFs riskant?</h3>
           <p>
-            Elke belegging draagt risico. ETFs kunnen in waarde dalen. Op lange termijn (10+ jaar) heeft een
-            wereldwijd gespreide ETF historisch gezien positief gerendeerd, maar rendementen uit het verleden bieden geen garantie voor de toekomst. Beleg enkel geld dat je lang kunt
-            missen en spreid je aankopen in de tijd (dollar-cost averaging).
+            Ja. Een ETF kan sterk in waarde dalen, en ook na tien jaar kan je met verlies zitten. Rendementen uit het verleden
+            bieden geen garantie voor de toekomst. Beleg enkel geld dat je lang kunt missen. Spreiden in de tijd verkleint het
+            risico dat je alles op een duur moment koopt, maar neemt het niet weg.
           </p>
         </div>
 
         <div className="mt-10">
-          <Bronnen bronnen={bronnen} nagekeken="2026-10-23" />
+          <Bronnen bronnen={bronnen} nagekeken={NAGEKEKEN} datumPerBron />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
