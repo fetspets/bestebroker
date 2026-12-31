@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { brokers } from '@/data/brokers'
 import { partners } from '@/data/partners'
 import { brokerLink } from '@/lib/affiliateLinks'
+import { isBot, isVoorafLaden, klikSignaal } from '@/lib/bots'
 
 /**
  * Uitgaande klik naar een broker: /go/<broker-id>?bron=<plaats-van-de-knop>
@@ -11,6 +12,7 @@ import { brokerLink } from '@/lib/affiliateLinks'
  * - Telt de klik zonder cookies: één regel in de Vercel-logs en, als GA_MP_API_SECRET
  *   is ingesteld, één anoniem event "affiliate_click" via het GA4 Measurement Protocol
  *   (willekeurige client_id per klik, geen IP-adres of user-agent doorgestuurd).
+ * - Herkenbare bots en vooraf laden worden niet doorgestuurd en niet geteld (src/lib/bots.ts).
  * - Nooit gecachet (elke klik moet de functie bereiken) en nooit geïndexeerd.
  */
 
@@ -65,11 +67,29 @@ export async function GET(request: NextRequest, { params }: { params: { partner:
   }
 
   const bron = cleanSource(request.nextUrl.searchParams.get('bron'))
+
+  const vooraf = isVoorafLaden(request.headers)
+  if (vooraf || isBot(request.headers.get('user-agent'))) {
+    console.log(
+      JSON.stringify({ event: 'affiliate_bot', partner: broker.id, bron, reden: vooraf ? 'vooraf-laden' : 'bot' }),
+    )
+    return new NextResponse('Deze link is enkel voor bezoekers.', {
+      status: 403,
+      headers: { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' },
+    })
+  }
+
   const target = brokerLink(broker.affiliateUrl, bron)
   const affiliateActive = broker.affiliateActive === true
 
   console.log(
-    JSON.stringify({ event: 'affiliate_click', partner: broker.id, bron, affiliate_active: affiliateActive }),
+    JSON.stringify({
+      event: 'affiliate_click',
+      partner: broker.id,
+      bron,
+      affiliate_active: affiliateActive,
+      signaal: klikSignaal(request.headers),
+    }),
   )
   await sendGaEvent(broker.id, bron, affiliateActive)
 
@@ -80,5 +100,13 @@ export async function GET(request: NextRequest, { params }: { params: { partner:
       'X-Robots-Tag': 'noindex, nofollow',
       'Referrer-Policy': 'no-referrer-when-downgrade',
     },
+  })
+}
+
+/** Linkcheckers vragen vaak enkel de kopregels op: antwoorden zonder door te sturen of te tellen. */
+export function HEAD() {
+  return new NextResponse(null, {
+    status: 200,
+    headers: { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' },
   })
 }
