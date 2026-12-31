@@ -149,8 +149,8 @@ export default function MeerwaardebelastingUitlegPage() {
           </ul>
 
           <p>
-            Hoeveel kan je dit jaar nog binnen je vrijstelling verkopen, en wat gaat er op 31 december verloren? Lees{' '}
-            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent underline">belastingvrij verkopen vóór 31 december</Link>{' '}
+            Hoeveel kan je per jaar belastingvrij verkopen, en wat neem je mee van 2026 naar 2027? Lees{' '}
+            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent underline">hoe de vrijstelling per jaar werkt</Link>{' '}
             (met voorbeelden voor alleenstaanden en koppels).
           </p>
 

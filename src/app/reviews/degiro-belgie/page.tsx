@@ -11,7 +11,6 @@ import { ScoreBreakdown } from '@/components/broker/ScoreBreakdown'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 import { EtfKostenTabel } from '@/components/broker/EtfKostenTabel'
 import { KrososBlok } from '@/components/partners/KrososBlok'
-import { EindejaarTip } from '@/components/partners/EindejaarTip'
 
 const broker = getBrokerById('degiro')!
 const vergelijk = ['degiro', 'bolero', 'saxo', 'trade-republic'].map(id => getBrokerById(id)!)
@@ -235,7 +234,6 @@ export default function DegiroReviewPage() {
             kunnen nagaan (ONBEKEND); reken erop dat je de meerwaarde zelf berekent.
           </p>
           <KrososBlok bron="degiro-review" />
-          <EindejaarTip />
 
           <h2>Rekening openen</h2>
           <p>

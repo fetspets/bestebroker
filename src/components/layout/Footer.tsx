@@ -105,8 +105,6 @@ export function Footer() {
           <p className="text-xs text-gray-500">
             © {new Date().getFullYear()} BesteBroker.be — Alle rechten voorbehouden
             <span className="mx-2">·</span>
-            Bijgewerkt: april 2026
-            <span className="mx-2">·</span>
             <CookieSettingsButton className="underline hover:text-white" />
           </p>
         </div>

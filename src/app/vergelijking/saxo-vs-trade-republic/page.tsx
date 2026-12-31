@@ -6,7 +6,6 @@ import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbN
 import { RekeningOpenen } from '@/components/broker/RekeningOpenen'
 import { Bronnen, articleJsonLd, type Bron } from '@/components/ui/Bronnen'
 import { KrososBlok } from '@/components/partners/KrososBlok'
-import { EindejaarTip } from '@/components/partners/EindejaarTip'
 
 const saxo = getBrokerById('saxo')!
 const tr = getBrokerById('trade-republic')!
@@ -236,7 +235,6 @@ export default function SaxoVsTradeRepublicPage() {
             <Link href="/broker-meerwaardebelasting-2026">welke broker regelt de meerwaardebelasting?</Link>
           </p>
           <KrososBlok bron="saxo-vs-trade-republic" />
-          <EindejaarTip />
 
           <h2>Oude Duitse Trade Republic-rekening?</h2>
           <p>

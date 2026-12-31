@@ -5,12 +5,15 @@ import { BreadcrumbNav, breadcrumbJsonLd } from '@/components/layout/BreadcrumbN
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 import { partners } from '@/data/partners'
 import { goLink } from '@/lib/affiliateLinks'
+import { brokers, type Broker } from '@/data/brokers'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 
-const NAGEKEKEN = '2026-11-26'
+const GEPUBLICEERD = '2026-11-26'
+const NAGEKEKEN = '2026-12-31'
 const URL = 'https://www.bestebroker.be/belgie/belastingvrij-verkopen-voor-31-december'
-const TITLE = 'Belastingvrij verkopen vóór 31 december: wat gaat verloren?'
+const TITLE = 'Belastingvrij verkopen: wat neem je mee van 2026 naar 2027?'
 const DESCRIPTION =
-  'Je vrijstelling van €10.000 meerwaarde schuift amper door naar 2027. Zo werkt ze voor alleenstaanden en koppels, en dit doet je broker níet voor je.'
+  'Je vrijstelling van €10.000 meerwaarde schuift amper door naar het volgende jaar. Zo werkt ze voor alleenstaanden en koppels, en dit doet je broker níet.'
 
 const BRON = {
   bolero: 'https://www.bolero.be/nl/lp/meerwaardebelasting/vrijstelling-en-minderwaarde',
@@ -20,24 +23,38 @@ const BRON = {
   saxoOptOut: 'https://www.help.saxo/hc/nl-be/articles/36192904266525-Meerwaardebelasting-en-opt-out-hoe-maak-ik-een-keuze',
   boleroOptOut: 'https://www.bolero.be/nl/lp/meerwaardebelasting/bronheffing-en-opt-out',
   curvoSaxo: 'https://curvo.eu/nl/artikel/saxo-bank-review',
+  wikifin: 'https://www.wikifin.be/nl/de-meerwaardebelasting',
+  testAankoop: 'https://www.test-aankoop.be/invest/beleggen/fiscaliteit-and-rechten/artikels/2026/12/meerwaardebelasting-2027-keuze-opt-in-opt-out',
   fod: 'https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting',
 }
 
 const bronnen: Bron[] = [
+  { staaft: 'Ongebruikt deel van de eerste schijf van €1.000 schuift door, vijf jaar, tot €15.000; voorbeeld: €200 meerwaarde in 2026 = €800 overdracht; bedragen gelden voor inkomsten van 2026', label: 'Wikifin (FSMA), de meerwaardebelasting (aangepast 15/12/2026, gelezen 31/12/2026)', href: BRON.wikifin },
+  { staaft: 'Bedrag van €10.000 geldt in 2026 en wordt elk jaar geïndexeerd; opt-in of opt-out geldt voor een heel jaar; banken hebben eigen termijnen', label: 'Test-Aankoop, meerwaardebelasting 2027: opt-in of opt-out? (15/12/2026)', href: BRON.testAankoop },
   { staaft: 'Vrijstelling €10.000 per persoon, enkel via je eigen aangifte; gehuwden onder het wettelijk stelsel €20.000; enkel het ongebruikte deel van de eerste schijf van €1.000 is overdraagbaar, maximaal vijf jaar, tot €15.000; minderwaarden niet overdraagbaar, enkel vanaf 2026; startwaarde 31/12/2025, hogere aankoopprijs tot 31/12/2030; de bank houdt geen rekening met minderwaarden', label: 'Bolero, vrijstelling en minderwaarde (gelezen 26/11/2026)', href: BRON.bolero },
   { staaft: '€10.000 in 2026, jaarlijks geïndexeerd; eerst de overgedragen vrijstelling, dan die van het jaar; wie een deel van de eerste €1.000 gebruikt, schuift niets meer door; elke echtgenoot een eigen vrijstelling, voor de helft van de meerwaarden; bank rekent op het totaal van een gezamenlijke rekening; bank houdt in zonder vrijstelling, minderwaarden of hogere historische waarde; opt-out per jaar', label: 'Belfius, meerwaardebelasting (laatste update 15/06/2026)', href: BRON.belfius },
   { staaft: 'Vrijstelling per persoon via de aangifte, ook bij opt-in; gehuwd onder een gemeenschapsstelsel: elk een vrijstelling, ook als de rekening op één naam staat; minderwaarden enkel in hetzelfde jaar; terugkrijgen van te veel ingehouden taks kan tot 2 jaar duren', label: 'Argenta, meerwaardebelasting (laatste update 23/04/2026)', href: BRON.argenta },
   { staaft: 'Jaarlijkse vrijstelling €10.000 met overdraagbaarheid van maximaal €5.000 over vijf jaar; wet gestemd op 3 april 2026', label: 'KPMG, meerwaardebelasting goedgekeurd door het parlement', href: BRON.kpmg },
-  { staaft: 'Saxo: keuze opt-out voor 2027 wijzigen tot en met 31 december 2026', label: 'Saxo België, opt-in en opt-out (bijgewerkt 11/12/2026, gelezen 26/12/2026)', href: BRON.saxoOptOut },
-  { staaft: 'Bolero: opt-out in 2027 mogelijk zolang je dat jaar geen transactie deed', label: 'Bolero, bronheffing en opt-out (gelezen 17/12/2026)', href: BRON.boleroOptOut },
+  { staaft: 'Saxo: keuze opt-out voor 2027 wijzigen tot en met 31 december 2026', label: 'Saxo België, opt-in en opt-out (bijgewerkt 11/12/2026, gelezen 31/12/2026)', href: BRON.saxoOptOut },
+  { staaft: 'Bolero: opt-out gaat meteen in als je dat jaar nog geen transactie deed, anders op 1 januari van het volgende jaar', label: 'Bolero, bronheffing en opt-out (gelezen 31/12/2026)', href: BRON.boleroOptOut },
   { staaft: 'Terugbetaling van de ingehouden meerwaardebelasting kan tot 2,5 jaar duren (Saxo)', label: 'Curvo, Saxo review (24/11/2026)', href: BRON.curvoSaxo },
 ]
 
 const eur = (n: number) =>
   new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n)
 
+const opScore = [...brokers].sort((a, b) => b.rating - a.rating)
+/** Wat elke broker met de meerwaardebelasting doet: stand volgens brokers.ts en de bronnen onderaan. */
+const mwbFeit = (b: Broker) => {
+  if (!b.taxes.capitalGainsTax) return 'Houdt geen meerwaardebelasting in: je geeft ze zelf aan.'
+  if (b.id === 'trade-republic') return 'Houdt enkel 10% in als je dat zelf aanzet (opt-in).'
+  if (b.id === 'saxo') return 'Houdt 10% in. Uitzetten kan per kalenderjaar; de termijn voor 2027 loopt tot en met 31/12/2026.'
+  if (b.id === 'bolero') return 'Houdt 10% in. Uitzetten kan, vóór je eerste transactie van het jaar.'
+  return 'Houdt 10% in; uitzetten (opt-out) kan.'
+}
+
 const TARIEF = 0.1
-const VRIJ = 10000 // bedrag 2026 (Belfius); vanaf 2027 geïndexeerd, exact bedrag nog niet gekend
+const VRIJ = 10000 // bedrag 2026 (Belfius); vanaf 2027 geïndexeerd, bedrag 2027 niet gevonden op 31/12/2026
 const OVERDRACHT_MAX = 1000
 
 // Voorbeeld 1: alleenstaande met €14.000 meerwaarde sinds 31/12/2025
@@ -56,12 +73,12 @@ const EXTRA = 3000 // An verkocht daarnaast nog iets met winst op haar eigen rek
 
 const faq = [
   {
-    q: 'Hoeveel meerwaarde mag ik in 2026 belastingvrij realiseren?',
-    a: `€10.000 per persoon, voor al je rekeningen samen. In 2026 kan er nog niets bij komen uit vorige jaren, want de taks bestaat pas sinds 1 januari 2026. Voor gehuwden onder het wettelijk stelsel is dat samen €20.000.`,
+    q: 'Hoeveel meerwaarde is belastingvrij in 2026 en 2027?',
+    a: `In 2026: €10.000 per persoon, voor al je rekeningen samen. Voor gehuwden onder het wettelijk stelsel is dat samen €20.000. Voor 2027 wordt het bedrag geïndexeerd; het nieuwe bedrag vonden we op 31 december 2026 nog niet. Daar komt maximaal €1.000 bij die je in 2026 niet gebruikte.`,
   },
   {
-    q: 'Wat gebeurt er met de vrijstelling die ik dit jaar niet gebruik?',
-    a: `Enkel wat je van de eerste schijf van €1.000 niet gebruikt, schuift door naar volgend jaar. De rest vervalt. Realiseer je in 2026 bijvoorbeeld €200 meerwaarde, dan gaat er €800 mee naar 2027. Realiseer je €1.000 of meer, dan schuift er niets door. Wie vijf jaar na elkaar niets realiseert, komt zo op maximaal €15.000.`,
+    q: 'Wat gebeurt er met de vrijstelling die ik niet gebruik?',
+    a: `Enkel wat je van de eerste schijf van €1.000 niet gebruikt, schuift door naar het volgende jaar. De rest vervalt. Realiseer je in 2026 bijvoorbeeld €200 meerwaarde, dan gaat er €800 mee naar 2027. Realiseer je €1.000 of meer, dan schuift er niets door. Wie vijf jaar na elkaar niets realiseert, komt zo op maximaal €15.000.`,
   },
   {
     q: 'Houdt mijn bank of broker rekening met de vrijstelling?',
@@ -83,7 +100,7 @@ const articleJsonLd = {
   headline: TITLE,
   description: DESCRIPTION,
   inLanguage: 'nl-BE',
-  datePublished: NAGEKEKEN,
+  datePublished: GEPUBLICEERD,
   dateModified: NAGEKEKEN,
   mainEntityOfPage: URL,
   author: { '@type': 'Person', name: 'Stef', url: 'https://www.bestebroker.be/over-mij' },
@@ -146,7 +163,7 @@ function KrososEindejaar() {
 }
 
 export default function BelastingvrijVerkopenPage() {
-  const crumbs = [{ label: 'België fiscaal', href: '/belgie/meerwaardebelasting-2026-uitleg' }, { label: 'Belastingvrij verkopen vóór 31 december' }]
+  const crumbs = [{ label: 'België fiscaal', href: '/belgie/meerwaardebelasting-2026-uitleg' }, { label: 'Belastingvrij verkopen' }]
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
@@ -158,12 +175,12 @@ export default function BelastingvrijVerkopenPage() {
 
         <header className="mb-8">
           <h1 className="font-display text-3xl md:text-4xl font-bold text-primary mb-3">
-            Belastingvrij verkopen vóór 31 december: hoe werkt de vrijstelling?
+            Belastingvrij verkopen: hoe werkt de vrijstelling van €10.000?
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mb-4">
             Sinds 2026 betaal je 10% meerwaardebelasting, maar de eerste €10.000 meerwaarde per persoon per jaar is vrijgesteld.
-            Wat je dit jaar niet gebruikt, gaat grotendeels verloren. Hieronder lees je hoe de regel werkt, met twee
-            rekenvoorbeelden, en wat je broker wel en niet voor je doet.
+            Wat je in een jaar niet gebruikt, gaat op 31 december grotendeels verloren. Hieronder lees je wat je van 2026 naar 2027
+            meeneemt, wat je broker wel en niet doet, en twee rekenvoorbeelden.
           </p>
           <LastUpdated date={NAGEKEKEN} label="Laatst nagekeken" />
         </header>
@@ -173,7 +190,7 @@ export default function BelastingvrijVerkopenPage() {
           <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
             <li><strong>€10.000 per persoon per jaar</strong>, voor al je rekeningen samen. Gehuwden: elk €10.000.</li>
             <li><strong>Niet gebruikt = grotendeels weg:</strong> enkel het ongebruikte deel van de eerste €1.000 schuift door. Realiseer je €1.000 of meer, dan schuift er niets door.</li>
-            <li><strong>Je broker kent je vrijstelling niet.</strong> Hij houdt 10% in; je vraagt het terug via je aangifte.</li>
+            <li><strong>Je broker kent je vrijstelling niet.</strong> Hij houdt 10% in; je vraagt het terug via je aangifte. <a href="#broker" className="text-accent hover:underline">Wat elke broker doet</a>.</li>
             <li>Dit is uitleg over de regel, <strong>geen advies om te verkopen</strong>. Verkopen kost ook beurstaks en makelaarsloon.</li>
           </ul>
         </section>
@@ -182,8 +199,8 @@ export default function BelastingvrijVerkopenPage() {
           <h2 id="regel">De regel: €10.000 per persoon, per kalenderjaar</h2>
           <p>
             Op meerwaarden op financiële activa (aandelen, ETF&apos;s, fondsen, obligaties, crypto) betaal je sinds 1 januari 2026
-            10% belasting. De eerste <strong>€10.000 meerwaarde per jaar</strong> is vrijgesteld. Dat bedrag geldt in 2026 en wordt
-            elk jaar geïndexeerd. Het geldt <strong>per persoon</strong>, niet per rekening: heb je een rekening bij twee brokers,
+            10% belasting. De eerste <strong>€10.000 meerwaarde per jaar</strong> is vrijgesteld. Dat bedrag geldt voor 2026 en wordt
+            elk jaar geïndexeerd; het bedrag voor 2027 vonden we op 31 december 2026 nog niet. Het geldt <strong>per persoon</strong>, niet per rekening: heb je een rekening bij twee brokers,
             dan heb je samen één keer €10.000.
           </p>
           <p>
@@ -191,7 +208,7 @@ export default function BelastingvrijVerkopenPage() {
             hoger, dan mag je die gebruiken voor verkopen tot 31 december 2030, als je ze kan bewijzen.
           </p>
 
-          <h2 id="overdracht">Alleen de eerste €1.000 kan doorschuiven</h2>
+          <h2 id="overdracht">Wat neem je mee van 2026 naar 2027?</h2>
           <p>
             Van je vrijstelling is enkel de <strong>eerste schijf van €1.000</strong> overdraagbaar. Wat je daarvan in een jaar
             niet gebruikt, neem je mee naar het volgende jaar. Realiseer je €200 meerwaarde, dan schuift €800 door. Realiseer je
@@ -199,35 +216,80 @@ export default function BelastingvrijVerkopenPage() {
             vrijstelling van maximaal €15.000. Het volgende jaar gebruik je eerst het overgedragen bedrag, en pas daarna de
             vrijstelling van dat jaar.
           </p>
-          <ul>
-            <li><strong>2026 is het eerste jaar.</strong> Er kan nog niets bijkomen uit vorige jaren: je maximum is dit jaar €10.000.</li>
-            <li><strong>De rest van de €10.000 vervalt</strong> op 31 december. Gebruik je in 2026 niets, dan heb je in 2027 de vrijstelling van 2027 plus €1.000, niet plus €10.000.</li>
-          </ul>
+          <table className="w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col" className="text-left p-2">Meerwaarde in 2026</th>
+                <th scope="col" className="text-left p-2">Extra vrijstelling in 2027</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[0, 200, 600, 1000, 8000].map(m => (
+                <tr key={m} className="border-t border-gray-100">
+                  <td className="p-2">{eur(m)}</td>
+                  <td className="p-2">{eur(Math.max(0, OVERDRACHT_MAX - m))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            2026 is het eerste jaar van de taks, dus daarvoor kon je nog niets meenemen. Verkocht je in 2026 niets met winst, dan
+            heb je in 2027 de vrijstelling van 2027 plus €1.000, niet plus €10.000.
+          </p>
+
+          <h2 id="broker">Wat doet je broker, en wat doe je zelf?</h2>
+          <p>
+            Een broker die de meerwaardebelasting inhoudt, neemt standaard 10% van elke meerwaarde. Hij houdt daarbij{' '}
+            <strong>geen rekening</strong> met je vrijstelling, met verliezen of met een hogere historische aankoopprijs. Bij een
+            opt-out, of bij een buitenlandse broker zoals DEGIRO, wordt niets ingehouden en geef je alles zelf aan. Zo zit het per broker:
+          </p>
+        </div>
+
+        <div className="max-w-3xl mb-8">
+          <BrokerSnelkeuze brokers={opScore} bron="vrijstelling-broker" feit={mwbFeit} reviewLink className="mb-2" />
+          <p className="text-xs text-gray-500">
+            Volgorde: onze score, niet of een broker ons betaalt. Meer uitleg per broker:{' '}
+            <Link href="/broker-meerwaardebelasting-2026" className="text-accent underline">wie houdt de meerwaardebelasting in?</Link>
+          </p>
+        </div>
+
+        <div className="prose-custom max-w-3xl mb-10">
+          <p>Welke broker je ook kiest, dit doe je zelf:</p>
+          <ol>
+            <li><strong>Optellen over al je rekeningen.</strong> Je vrijstelling geldt één keer voor alles samen.</li>
+            <li><strong>De vrijstelling vragen in je aangifte.</strong> Ze wordt nooit automatisch toegepast. Voor verkopen in 2026 is dat de aangifte van 2027, voor verkopen in 2027 die van 2028.</li>
+            <li><strong>Verliezen van hetzelfde jaar aftrekken.</strong> Dat kan enkel met minderwaarden die je vanaf 1 januari 2026 realiseerde.</li>
+            <li><strong>Een hogere aankoopprijs bewijzen</strong> als je die wil gebruiken in plaats van de koers van 31/12/2025 (kan tot eind 2030).</li>
+          </ol>
+          <p>
+            Wat te veel is ingehouden, krijg je terug na je aangifte. Volgens Argenta kan dat tot 2 jaar duren, volgens Curvo bij
+            Saxo tot 2,5 jaar.
+          </p>
 
           <h2 id="voorbeeld-alleen">Voorbeeld 1: alleenstaande</h2>
           <p>
-            Lies heeft ETF&apos;s met een meerwaarde van {eur(MW1)} sinds 31 december 2025. Ze wil ze binnenkort verkopen. Twee manieren:
+            Lies heeft ETF&apos;s met een meerwaarde van {eur(MW1)} sinds 31 december 2025. Ze wil ze verkopen. Twee manieren, gerekend met de vrijstelling van 2026:
           </p>
           <ul>
             <li>
-              <strong>Alles in december 2026:</strong> {eur(MW1)} meerwaarde − {eur(VRIJ)} vrijstelling = {eur(MW1 - VRIJ)} belastbaar.
+              <strong>Alles in hetzelfde jaar:</strong> {eur(MW1)} meerwaarde − {eur(VRIJ)} vrijstelling = {eur(MW1 - VRIJ)} belastbaar.
               Ze betaalt <strong>{eur(taksAlles2026)}</strong>.
             </li>
             <li>
-              <strong>De helft in december 2026, de helft in januari 2027:</strong> twee keer {eur(helft)}, telkens onder de
+              <strong>De helft in december, de helft in januari:</strong> twee keer {eur(helft)}, telkens onder de
               vrijstelling. Ze betaalt <strong>{eur(taksGespreid)}</strong> meerwaardebelasting. Er schuift {overgedragen === 0 ? 'niets' : eur(overgedragen)}{' '}
-              door naar 2027: de eerste schijf van €1.000 is in 2026 al gebruikt.
+              door naar het tweede jaar: de eerste schijf van €1.000 is in het eerste jaar al gebruikt.
             </li>
           </ul>
           <p>
-            Voorwaarden: de koers blijft gelijk (stijgt hij in januari, dan is de meerwaarde groter) en in 2027 verkoopt ze niets
-            anders met winst. Bij een Belgische broker wordt in beide gevallen wel eerst 10% ingehouden; dat vraagt ze terug via
+            Voorwaarden: de koers blijft gelijk (stijgt hij in januari, dan is de meerwaarde groter) en ze verkoopt in geen
+            van beide jaren iets anders met winst. Bij een broker die inhoudt, wordt in beide gevallen wel eerst 10% ingehouden; dat vraagt ze terug via
             haar aangifte. Wanneer en of je verkoopt, hangt af van je eigen plannen en risico. Dit is geen advies.
           </p>
 
           <h2 id="voorbeeld-koppel">Voorbeeld 2: gehuwd koppel</h2>
           <p>
-            Jan en An zijn gehuwd onder het wettelijk stelsel en hebben een gezamenlijke rekening. In 2026 verkopen ze ETF&apos;s met
+            Jan en An zijn gehuwd onder het wettelijk stelsel en hebben een gezamenlijke rekening. Ze verkopen in 2026 ETF&apos;s met
             een meerwaarde van {eur(MW2)}.
           </p>
           <ul>
@@ -238,7 +300,7 @@ export default function BelastingvrijVerkopenPage() {
               gezamenlijke aangifte.
             </li>
             <li>
-              Verkocht An dit jaar ook nog iets met {eur(EXTRA)} winst op een eigen rekening, dan komt zij op {eur(perPartner + EXTRA)}{' '}
+              Verkocht An in 2026 ook nog iets met {eur(EXTRA)} winst op een eigen rekening, dan komt zij op {eur(perPartner + EXTRA)}{' '}
               en betaalt ze 10% op {eur(perPartner + EXTRA - VRIJ)}: {eur((perPartner + EXTRA - VRIJ) * TARIEF)}.
             </li>
           </ul>
@@ -253,35 +315,10 @@ export default function BelastingvrijVerkopenPage() {
         </div>
 
         <div className="prose-custom max-w-3xl mb-10">
-          <h2 id="broker">Wat doet je broker, en wat doe je zelf?</h2>
-          <p>
-            <strong>Een Belgische bank of broker</strong> (zoals Bolero, Saxo of Belfius) houdt standaard 10% in op elke meerwaarde.
-            Hij houdt daarbij <strong>geen rekening</strong> met je vrijstelling, met verliezen of met een hogere historische
-            aankoopprijs. Je kan de inhouding ook uitzetten (opt-out); dan geef je alles zelf aan.
-            <strong> Ook daar loopt een termijn:</strong> bij Saxo wijzig je je keuze voor 2027 enkel tot en met 31 december 2026
-            (<Link href="/reviews/saxo-bank-belgie#opt-out" className="text-accent underline">zo doe je dat</Link>); bij Bolero kan het later nog,
-            zolang je in 2027 geen order plaatste (<Link href="/reviews/bolero#opt-out" className="text-accent underline">uitleg</Link>). Hoe dat per broker werkt, lees je
-            in <Link href="/broker-meerwaardebelasting-2026" className="text-accent underline">welke broker de meerwaardebelasting inhoudt</Link>.
-          </p>
-          <p>
-            <strong>Een buitenlandse broker</strong> zoals DEGIRO houdt niets in. Dan reken je je meerwaarde zelf uit en geef je ze aan.
-          </p>
-          <p>In beide gevallen doe je zelf:</p>
-          <ol>
-            <li><strong>Optellen over al je rekeningen.</strong> Je vrijstelling geldt één keer voor alles samen.</li>
-            <li><strong>De vrijstelling aanvragen in je aangifte.</strong> Ze wordt nooit automatisch toegepast. Voor verkopen in 2026 is dat de aangifte van 2027.</li>
-            <li><strong>Verliezen van hetzelfde jaar meenemen.</strong> Minderwaarden van vanaf 1 januari 2026 mag je aftrekken, maar enkel in hetzelfde jaar.</li>
-            <li><strong>Een hogere aankoopprijs bewijzen</strong> als je die wil gebruiken in plaats van de koers van 31/12/2025 (kan tot eind 2030).</li>
-          </ol>
-          <p>
-            Wat te veel is ingehouden, krijg je terug na je aangifte. Volgens Argenta kan dat tot 2 jaar duren, volgens Curvo bij
-            Saxo tot 2,5 jaar.
-          </p>
-
           <h2 id="valkuilen">Valkuilen</h2>
           <ul>
             <li><strong>Twee brokers, één vrijstelling.</strong> €10.000 bij Bolero én €10.000 bij Saxo bestaat niet.</li>
-            <li><strong>Ingehouden is niet verschuldigd.</strong> Blijf je onder je vrijstelling, dan houdt je Belgische broker toch 10% in. Je krijgt het pas na je aangifte terug.</li>
+            <li><strong>Ingehouden is niet verschuldigd.</strong> Blijf je onder je vrijstelling, dan houdt je Belgische broker standaard toch 10% in. Je krijgt het pas na je aangifte terug.</li>
             <li><strong>Verliezen verlopen op 31 december.</strong> Ze schuiven niet door naar volgend jaar, en verliezen van vóór 2026 tellen niet.</li>
             <li><strong>Verkopen kost geld.</strong> Bij elke verkoop betaal je beurstaks (bv. 0,12% of 1,32% bij ETF&apos;s) en makelaarsloon. Zie <Link href="/belgie/tob-uitleg" className="text-accent underline">beurstaks uitgelegd</Link>.</li>
             <li>

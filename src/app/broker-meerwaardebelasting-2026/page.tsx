@@ -177,8 +177,8 @@ export default function MeerwaardebelastingPage() {
           </p>
 
           <p>
-            Hoeveel kan je dit jaar nog binnen je vrijstelling verkopen, en wat gaat er op 31 december verloren? Lees{' '}
-            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent underline">belastingvrij verkopen vóór 31 december</Link>{' '}
+            Hoeveel kan je per jaar belastingvrij verkopen, en wat neem je mee van 2026 naar 2027? Lees{' '}
+            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent underline">hoe de vrijstelling per jaar werkt</Link>{' '}
             (met voorbeelden voor alleenstaanden en koppels).
           </p>
 
@@ -198,7 +198,7 @@ export default function MeerwaardebelastingPage() {
           <p>
             Per persoon. Gehuwden hebben elk een eigen vrijstelling van €10.000. Volgens Argenta geldt dat bij een
             gemeenschapsstelsel ook als de rekening op naam van één partner staat. Voorbeelden voor koppels staan in{' '}
-            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent hover:underline">belastingvrij verkopen vóór 31 december</Link>.
+            <Link href="/belgie/belastingvrij-verkopen-voor-31-december" className="text-accent hover:underline">hoe de vrijstelling per jaar werkt</Link>.
           </p>
 
           <h3>Telt een niet-gerealiseerde meerwaarde mee?</h3>
