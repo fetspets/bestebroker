@@ -46,7 +46,7 @@ const bronnen: Bron[] = [
   { staaft: 'Inhouding TOB, roerende voorheffing en Reynderstaks, itsme, geen uitlenen van effecten, Invest & Repeat zonder automatische afschrijving, gezamenlijke rekening', label: 'Curvo, Bolero review (03/11/2026)', href: BRON.review },
   { staaft: 'Beurstaks ETF’s: 0,12% (niet in België geregistreerd, EER) en 1,32% (in België geregistreerd, kapitaliserend)', label: 'Curvo, beurstaks ETF (08/10/2026)', href: BRON.tob },
   { staaft: 'Wisselkoersmarge 0,60%', label: 'Bolero, beurstaksen en wisselkoersmarge (versie 04-2026, gelezen 8/12/2026)', href: BRON.taksen },
-  { staaft: 'Inhouding 10% meerwaardebelasting, vrijstelling, opt-out online per rekening, ingang (meteen of 1 januari van het volgende jaar), keuze loopt door', label: 'Bolero, bronheffing en opt-out (gelezen 17/12/2026)', href: BRON.bronheffing },
+  { staaft: 'Inhouding 10% meerwaardebelasting, vrijstelling, opt-out online per rekening, ingang (meteen of 1 januari van het volgende jaar), keuze loopt door', label: 'Bolero, bronheffing en opt-out (gelezen 31/12/2026)', href: BRON.bronheffing },
   { staaft: 'TrustScore 2,0 op 5, 88 reviews, 69% met 1 ster, 10 reviews in de laatste 12 maanden, profiel niet geclaimd', label: 'Trustpilot, Bolero (gelezen 17/12/2026)', href: BRON.trustpilot },
   { staaft: 'Score 4,4 op 5 bij ±3.400 beoordelingen (Belgische App Store, Bolero for iPad); talen Nederlands, Engels, Frans', label: 'App Store, Bolero for iPad (stand 11/12/2026)', href: BRON.appStore },
   { staaft: 'Orderdesk, helpdesk en administratie: kanalen en uren', label: 'Bolero, support (gelezen 17/12/2026)', href: BRON.support },
@@ -326,11 +326,11 @@ export default function BoleroReviewPage() {
             en geeft je een overzicht van je meer- en minderwaarden; jij neemt ze zelf op in je aangifte. Zo betaal je niet eerst
             te veel om het pas later terug te krijgen, maar je moet de aangifte wel zelf correct invullen.
           </p>
-          <p>Zo werkt het volgens Bolero (nagekeken op 17/12/2026):</p>
+          <p>Zo werkt het volgens Bolero (nagekeken op 31/12/2026):</p>
           <ul>
             <li><strong>Waar:</strong> online, in de app of op het platform, via Instellingen en dan Opt-out meerwaardebelasting. Heb je meerdere rekeningen, dan vraag je het voor elke rekening apart.</li>
-            <li><strong>Deed je in 2026 al transacties?</strong> Dan gaat een opt-out die je nu aanvraagt in op <strong>1 januari 2027</strong>.</li>
-            <li><strong>Wacht je tot in 2027?</strong> Dan gaat ze meteen in na goedkeuring, maar enkel als je dat jaar nog geen transactie deed. Plaats je eerst een order, dan schuift de opt-out op naar 1 januari 2028.</li>
+            <li><strong>Deed je dit kalenderjaar al transacties?</strong> Dan gaat je opt-out pas in op <strong>1 januari van het volgende jaar</strong>.</li>
+            <li><strong>Nog geen transactie dit jaar?</strong> Dan gaat ze meteen in na goedkeuring. Plaats je in 2027 eerst een order, dan schuift de opt-out op naar 1 januari 2028.</li>
             <li><strong>Hoelang:</strong> de keuze loopt door tot je ze zelf wijzigt. Je hoeft ze niet elk jaar te bevestigen.</li>
           </ul>
           <p>

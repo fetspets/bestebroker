@@ -12,7 +12,6 @@ import { ScoreBreakdown } from '@/components/broker/ScoreBreakdown'
 import { Bronnen, type Bron } from '@/components/ui/Bronnen'
 import { EtfKostenTabel } from '@/components/broker/EtfKostenTabel'
 import { KrososBlok } from '@/components/partners/KrososBlok'
-import { EindejaarTip } from '@/components/partners/EindejaarTip'
 
 const broker = getBrokerById('saxo')!
 const bolero = getBrokerById('bolero')!
@@ -45,8 +44,8 @@ const bronnen: Bron[] = [
   { staaft: 'Wisselkoerskost middenkoers ± 0,25%; uitgaande transfer effecten €75 per lijn; manuele order via telefoon €15; Belgisch bijkantoor van Saxo Bank A/S, toezicht DFSA, FSMA en NBB', label: 'Saxo België, commissies, kosten en margeschema (gelezen 25/11/2026)', href: BRON.tarieven },
   { staaft: 'Bronze 0,08% (min. €2, VS min. $1), Silver vanaf €200.000, Gold vanaf €1.000.000; geen bewaarloon, geen inactiviteitskost; rente op cash enkel vermeld bij Gold', label: 'Saxo België, rekeningniveaus (gelezen 26/12/2026)', href: BRON.niveaus },
   { staaft: 'AutoInvest €2 per maand', label: 'Saxo België, AutoInvest (gelezen 23/11/2026)', href: BRON.autoinvest },
-  { staaft: 'Opt-out: waar je ze aanvraagt, deadline 31 december 2026 voor 2027, keuze per rekening, gezamenlijke rekening, wat Saxo aan de fiscus doorgeeft', label: 'Saxo België, opt-in en opt-out (bijgewerkt 11/12/2026, gelezen 26/12/2026)', href: BRON.optout },
-  { staaft: 'Standaard inhouding van 10%; vrijstelling €10.000 per persoon, overdraagbaar met €1.000 per jaar tot €15.000; geen taks op verlies; reservering tot 10% van de verkoopwaarde; keuze loopt door', label: 'Saxo België, meerwaardebelasting (bijgewerkt 11/12/2026, gelezen 26/12/2026)', href: BRON.mwbHelp },
+  { staaft: 'Opt-out: waar je ze aanvraagt, deadline 31 december 2026 voor 2027, keuze per rekening, gezamenlijke rekening, wat Saxo aan de fiscus doorgeeft', label: 'Saxo België, opt-in en opt-out (bijgewerkt 11/12/2026, gelezen 31/12/2026)', href: BRON.optout },
+  { staaft: 'Standaard inhouding van 10%; vrijstelling €10.000 per persoon, overdraagbaar met €1.000 per jaar tot €15.000; geen taks op verlies; reservering tot 10% van de verkoopwaarde; keuze loopt door', label: 'Saxo België, meerwaardebelasting (bijgewerkt 11/12/2026, gelezen 31/12/2026)', href: BRON.mwbHelp },
   { staaft: 'Aandelen en ETF’s 0,08% (min. €2, Bronze); €1.000 IWDA = €2; AutoInvest op de 5de van de maand, geen minimumbedrag, tot 10 ETF’s, geen fracties; terugbetaling meerwaardebelasting kan tot 2,5 jaar duren; geen rente op cash voor Bronze en Silver; overdracht €75 per lijn; TOB, roerende voorheffing en Reynderstaks ingehouden; geen NBB-melding; itsme; gezamenlijke en bedrijfsrekening, geen kinderrekening; uitlenen opt-in; bescherming €20.000/€100.000', label: 'Curvo, Saxo review (24/11/2026, herlezen 26/12/2026)', href: BRON.curvo },
   { staaft: 'Verkoop van een ETF: ook 0,08% met minimum €2', label: 'Curvo, DEGIRO vs Saxo (03/09/2026)', href: BRON.curvoVsDegiro },
   { staaft: 'Beurstaks ETF’s 0,12% of 1,32%', label: 'Curvo, beurstaks ETF (08/10/2026)', href: BRON.tob },
@@ -84,7 +83,7 @@ const faq = [
   },
   {
     q: 'Tot wanneer kan ik de inhouding bij Saxo uitzetten?',
-    a: 'Je keuze voor 2027 kan je wijzigen tot en met 31 december 2026. Vanaf 1 januari 2027 ligt ze vast voor heel 2027. Je kiest per rekening, in het menu onder het mannetje, bij Producten en diensten, Meerwaardebelasting. Een opt-out loopt door tot je ze zelf wijzigt.',
+    a: 'De termijn voor 2027 loopt tot en met 31 december 2026. Vanaf 1 januari 2027 ligt je keuze vast voor heel 2027. Je kiest per rekening, in het menu onder het mannetje, bij Producten en diensten, Meerwaardebelasting. Een opt-out loopt door tot je ze zelf wijzigt.',
   },
   {
     q: 'Krijg ik rente op mijn cash bij Saxo?',
@@ -156,7 +155,7 @@ export default function SaxoReviewPage() {
           <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
             <li><strong>Kosten:</strong> 0,08% per order, minimum €2. <a href="#kosten" className="text-accent hover:underline">Geen bewaarloon</a>.</li>
             <li><strong>AutoInvest:</strong> €2 per maand, <a href="#autoinvest" className="text-accent hover:underline">voordelig vanaf twee ETF&apos;s</a>.</li>
-            <li><strong>Taksen:</strong> alles ingehouden, geen NBB-melding. Geen inhouding van de meerwaardebelasting in 2027? <a href="#opt-out" className="text-accent hover:underline">Kies vóór 1 januari</a>.</li>
+            <li><strong>Taksen:</strong> alles ingehouden, geen NBB-melding. De inhouding van de meerwaardebelasting uitzetten kan niet midden in het jaar. <a href="#opt-out" className="text-accent hover:underline">Zo werkt de termijn</a>.</li>
             <li><strong>Klanten:</strong> 3,7 op 5 op Trustpilot. <a href="#ervaringen" className="text-accent hover:underline">Waar de klachten over gaan</a>.</li>
             <li><strong>Minpunten:</strong> €75 per lijn om over te stappen, 0,25% wisselkoerskost, geen fracties, geen rente op cash onder €1 miljoen.</li>
           </ul>
@@ -253,16 +252,17 @@ export default function SaxoReviewPage() {
             en <Link href="/broker-meerwaardebelasting-2026" className="text-accent underline">wat elke broker inhoudt</Link>.
           </p>
 
-          <h2 id="opt-out" className="scroll-mt-20">Inhouding uitzetten voor 2027: kiezen kan tot en met 31 december 2026</h2>
+          <h2 id="opt-out" className="scroll-mt-20">Inhouding uitzetten bij Saxo: je kiest voor een heel jaar</h2>
           <p>
             Met een <strong>opt-out</strong> houdt Saxo niets in en geef je je meerwaarden zelf aan. Zo werkt het volgens Saxo
             (stand 11 december 2026):
           </p>
           <ul>
             <li><strong>Waar:</strong> klik op het mannetje, dan <em>Producten en diensten</em> en <em>Meerwaardebelasting</em>.</li>
-            <li><strong>Deadline:</strong> 31 december 2026. Vanaf 1 januari ligt je keuze vast voor heel 2027. Dat is strenger dan bij{' '}
+            <li><strong>Termijn:</strong> voor 2027 loopt die tot en met 31 december 2026. Vanaf 1 januari 2027 ligt je keuze vast voor heel 2027. Voor 2028 publiceerde Saxo nog geen datum. Dat is strenger dan bij{' '}
               <Link href="/reviews/bolero#opt-out" className="text-accent underline">Bolero</Link>, waar het in 2027 nog kan zolang je dat jaar geen order plaatste.</li>
             <li><strong>Per rekening:</strong> heb je een eigen én een gezamenlijke rekening, dan kies je twee keer. Bij een gezamenlijke rekening volstaat het dat één houder kiest.</li>
+            <li><strong>Nieuwe klant in 2027?</strong> Saxo schrijft niet of je dan nog voor dat jaar kan kiezen. Vraag het vóór je eerste verkoop.</li>
             <li><strong>Hoelang:</strong> je keuze loopt door tot je ze wijzigt. Doe je niets, dan blijft Saxo inhouden.</li>
           </ul>
           <p>
@@ -271,7 +271,6 @@ export default function SaxoReviewPage() {
             maar vraag je het teveel zelf terug. Wat het best past, hangt af van je situatie; dit is geen fiscaal advies.
           </p>
           <KrososBlok bron="saxo-review" />
-          <EindejaarTip />
 
           <h2>Rekening openen</h2>
           <p>
