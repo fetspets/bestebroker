@@ -1,228 +1,180 @@
 'use client'
 
-import { useState } from 'react'
-import { brokers } from '@/data/brokers'
-import { scoreBrokers, type WizardAnswers } from '@/lib/wizardScoring'
-import { BrokerCard } from '@/components/broker/BrokerCard'
+import { useEffect, useRef, useState } from 'react'
+import { brokers, type Broker } from '@/data/brokers'
+import { KEER_PER_JAAR, REKENBEDRAG, scoreBrokers, type WizardAnswers, type WizardResultaat } from '@/lib/wizardScoring'
+import { BrokerSnelkeuze } from '@/components/broker/BrokerSnelkeuze'
 
-const EMPTY_ANSWERS: WizardAnswers = {
-  tradeFrequency: null,
-  assets: [],
-  monthlyAmount: null,
-  taxHandling: null,
+const LEEG: WizardAnswers = { ritme: null, effecten: null, bedrag: null, taksen: null }
+
+const eur = (n: number) =>
+  new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(n)
+
+interface Vraag {
+  sleutel: keyof WizardAnswers
+  titel: string
+  uitleg: string
+  opties: { waarde: string; label: string; kort: string }[]
+}
+
+const VRAGEN: Vraag[] = [
+  {
+    sleutel: 'ritme',
+    titel: 'Hoe wil je beleggen?',
+    uitleg: 'Niet elke broker kan automatisch elke maand een ETF voor je kopen.',
+    opties: [
+      { waarde: 'automatisch', label: 'Elke maand, automatisch', kort: 'elke maand automatisch' },
+      { waarde: 'maandelijks', label: 'Elke maand, ik plaats de order zelf', kort: 'elke maand zelf' },
+      { waarde: 'soms', label: 'Enkele keren per jaar', kort: '4 keer per jaar' },
+    ],
+  },
+  {
+    sleutel: 'effecten',
+    titel: 'Wat wil je kopen?',
+    uitleg: 'Sommige brokers rekenen voor een aandeel meer dan voor een ETF.',
+    opties: [
+      { waarde: 'etf', label: 'ETF’s (fondsen die een index volgen)', kort: 'ETF’s' },
+      { waarde: 'aandelen', label: 'Losse aandelen', kort: 'aandelen' },
+      { waarde: 'mix', label: 'Allebei', kort: 'ETF’s en aandelen' },
+    ],
+  },
+  {
+    sleutel: 'bedrag',
+    titel: 'Hoeveel leg je per keer in?',
+    uitleg: 'Een vaste kost van €2 weegt zwaar op €75, maar amper op €1.000.',
+    opties: [
+      { waarde: 'klein', label: 'Minder dan €100', kort: `${eur(REKENBEDRAG.klein)} per keer` },
+      { waarde: 'midden', label: '€100 tot €500', kort: `${eur(REKENBEDRAG.midden)} per keer` },
+      { waarde: 'groot', label: 'Meer dan €500', kort: `${eur(REKENBEDRAG.groot)} per keer` },
+    ],
+  },
+  {
+    sleutel: 'taksen',
+    titel: 'Wil je dat de broker je taksen inhoudt?',
+    uitleg:
+      'Alle zes houden de beurstaks in. DEGIRO houdt de meerwaardebelasting niet in, Trade Republic enkel als je dat kiest.',
+    opties: [
+      { waarde: 'automatisch', label: 'Ja, zo veel mogelijk', kort: 'taksen laten inhouden' },
+      { waarde: 'zelf', label: 'Nee, ik geef ze zelf aan', kort: 'taksen zelf aangeven' },
+      { waarde: 'gelijk', label: 'Maakt me niet uit', kort: 'taksen: geen voorkeur' },
+    ],
+  },
+]
+
+function taksZin(b: Broker): string {
+  if (b.id === 'trade-republic') return 'taksen ingehouden, meerwaardebelasting als je dat kiest'
+  return b.taxes.capitalGainsTax ? 'taksen ingehouden' : 'meerwaardebelasting zelf aangeven'
+}
+
+function planZin(b: Broker): string {
+  if (b.features.autoInvest) return 'automatisch ETF-plan'
+  return b.features.savingsPlan ? 'herhaalt je order, geld stort je zelf' : 'geen automatisch ETF-plan'
 }
 
 export function BrokerWizard() {
-  const [step, setStep] = useState(1)
-  const [answers, setAnswers] = useState<WizardAnswers>(EMPTY_ANSWERS)
-  const [results, setResults] = useState<ReturnType<typeof scoreBrokers> | null>(null)
+  const [stap, setStap] = useState(0)
+  const [antwoorden, setAntwoorden] = useState<WizardAnswers>(LEEG)
+  const kop = useRef<HTMLHeadingElement>(null)
+  const gestart = useRef(false)
 
-  function handleComplete(finalAnswers: WizardAnswers) {
-    const scored = scoreBrokers(finalAnswers, brokers)
-    setResults(scored)
-    setStep(5)
+  // Na elke stap: kop in beeld en in focus (toetsenbord, schermlezer, gsm), niet bij het laden van de pagina.
+  useEffect(() => {
+    if (!gestart.current) return
+    kop.current?.focus({ preventScroll: true })
+    kop.current?.scrollIntoView({ block: 'start' })
+  }, [stap])
+
+  function kies(sleutel: keyof WizardAnswers, waarde: string) {
+    gestart.current = true
+    setAntwoorden(a => ({ ...a, [sleutel]: waarde }) as WizardAnswers)
+    setStap(s => s + 1)
   }
 
-  function restart() {
-    setStep(1)
-    setAnswers(EMPTY_ANSWERS)
-    setResults(null)
-  }
-
-  const OptionButton = ({
-    selected,
-    onClick,
-    children,
-  }: {
-    selected: boolean
-    onClick: () => void
-    children: React.ReactNode
-  }) => (
-    <button
-      onClick={onClick}
-      className={`w-full text-left px-4 py-3.5 rounded-xl border-2 transition-all font-medium text-sm ${
-        selected
-          ? 'border-accent bg-teal-50 text-primary'
-          : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50'
-      }`}
-    >
-      {children}
+  const kopKlasse = 'font-display font-bold text-xl text-primary mb-1 scroll-mt-24 focus:outline-none'
+  const terug = (
+    <button type="button" onClick={() => setStap(s => s - 1)} className="min-h-[44px] text-sm text-accent hover:underline">
+      ← Vorige vraag
     </button>
   )
 
-  const StepIndicator = () => (
-    <div className="flex items-center gap-2 mb-6">
-      {[1, 2, 3, 4].map(s => (
-        <div key={s} className="flex items-center gap-2">
-          <div
-            className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
-              s < step ? 'bg-success text-white' : s === step ? 'bg-accent text-white' : 'bg-gray-200 text-gray-500'
-            }`}
-          >
-            {s < step ? '✓' : s}
-          </div>
-          {s < 4 && <div className={`w-8 h-0.5 ${s < step ? 'bg-success' : 'bg-gray-200'}`} />}
+  if (stap < VRAGEN.length) {
+    const v = VRAGEN[stap]
+    return (
+      <div className="max-w-lg">
+        <p className="text-sm text-gray-500 mb-2">Vraag {stap + 1} van {VRAGEN.length}</p>
+        <h2 ref={kop} tabIndex={-1} className={kopKlasse}>{v.titel}</h2>
+        <p className="text-gray-600 text-sm mb-4">{v.uitleg}</p>
+        <div className="space-y-2">
+          {v.opties.map(o => (
+            <button
+              key={o.waarde}
+              type="button"
+              aria-pressed={antwoorden[v.sleutel] === o.waarde}
+              onClick={() => kies(v.sleutel, o.waarde)}
+              className={`w-full text-left px-4 py-3.5 rounded-xl border-2 font-medium text-sm transition-colors ${
+                antwoorden[v.sleutel] === o.waarde
+                  ? 'border-accent bg-teal-50 text-primary'
+                  : 'border-gray-200 bg-white text-gray-700 hover:border-accent'
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
         </div>
-      ))}
-    </div>
-  )
+        {stap > 0 && <div className="mt-2">{terug}</div>}
+      </div>
+    )
+  }
+
+  const { gerangschikt, zonderTarief } = scoreBrokers(antwoorden, brokers)
+  const perId = new Map(gerangschikt.map(r => [r.broker.id, r]))
+  const keer = KEER_PER_JAAR[antwoorden.ritme ?? 'maandelijks']
+  const metPlan = antwoorden.ritme === 'automatisch' && antwoorden.effecten !== 'aandelen'
+  const samenvatting = VRAGEN.map(v => v.opties.find(o => o.waarde === antwoorden[v.sleutel])?.kort).join(' · ')
+
+  const feit = (b: Broker) => {
+    const r = perId.get(b.id) as WizardResultaat
+    return (
+      <>
+        <strong className="font-semibold text-primary">{eur(r.kostPerJaar)} orderkosten per jaar</strong> ({keer} × {eur(r.kostPerKeer)}
+        {b.id === 'degiro' ? ', ETF uit de kernselectie' : ''}) · {taksZin(b)}
+        {metPlan ? ` · ${planZin(b)}` : ''}
+      </>
+    )
+  }
 
   return (
-    <div className="max-w-lg mx-auto">
-      {step < 5 && <StepIndicator />}
+    <div className="max-w-lg">
+      <h2 ref={kop} tabIndex={-1} className={kopKlasse}>Deze drie sluiten het best aan bij je antwoorden</h2>
+      <p className="text-sm text-gray-600 mb-3">Gerekend met: {samenvatting}.</p>
+      <BrokerSnelkeuze brokers={gerangschikt.slice(0, 3).map(r => r.broker)} bron="wizard" feit={feit} reviewLink />
+      <p className="text-xs text-gray-500 mt-3">
+        Van hoog naar laag volgens je antwoorden; een commissie telt niet mee. Het cijfer naast de naam is onze gewone score.
+        Algemene informatie, geen persoonlijk advies.
+      </p>
 
-      {/* Step 1: Trade frequency */}
-      {step === 1 && (
-        <div>
-          <h3 className="font-display font-bold text-xl text-primary mb-2">Hoe vaak wil je beleggen?</h3>
-          <p className="text-gray-600 text-sm mb-4">Dit bepaalt hoeveel transactiekosten je betaalt per jaar.</p>
-          <div className="space-y-2">
-            {[
-              { value: 'monthly', label: '🗓 Maandelijks — regelmatig een bedrag bijleggen' },
-              { value: 'quarterly', label: '📅 Elk kwartaal — minder frequent, grotere bedragen' },
-              { value: 'rarely', label: '🎯 Sporadisch — enkele keren per jaar' },
-            ].map(({ value, label }) => (
-              <OptionButton
-                key={value}
-                selected={answers.tradeFrequency === value}
-                onClick={() => {
-                  const newAnswers = { ...answers, tradeFrequency: value as WizardAnswers['tradeFrequency'] }
-                  setAnswers(newAnswers)
-                  setTimeout(() => setStep(2), 200)
-                }}
-              >
-                {label}
-              </OptionButton>
-            ))}
-          </div>
-        </div>
+      <h3 className="font-display font-semibold text-primary mt-6 mb-2">De andere brokers</h3>
+      <BrokerSnelkeuze brokers={gerangschikt.slice(3).map(r => r.broker)} bron="wizard-rest" feit={feit} reviewLink />
+      {zonderTarief.length > 0 && (
+        <p className="text-sm text-gray-600 mt-3">
+          Niet gerangschikt: {zonderTarief.map(b => b.name).join(', ')}. De bronnen spreken elkaar tegen over het aandelentarief voor
+          Belgen, dus kunnen we de kost niet eerlijk berekenen.
+        </p>
       )}
 
-      {/* Step 2: Assets */}
-      {step === 2 && (
-        <div>
-          <h3 className="font-display font-bold text-xl text-primary mb-2">Wat wil je beleggen?</h3>
-          <p className="text-gray-600 text-sm mb-4">Selecteer wat van toepassing is.</p>
-          <div className="space-y-2 mb-4">
-            {[
-              { value: 'etf', label: '📊 ETFs — breed gespreide indexfondsen' },
-              { value: 'stocks', label: '📈 Individuele aandelen' },
-              { value: 'both', label: '🔀 Een mix van beide' },
-            ].map(({ value, label }) => (
-              <OptionButton
-                key={value}
-                selected={answers.assets.includes(value as 'etf' | 'stocks' | 'both')}
-                onClick={() => {
-                  setAnswers(prev => {
-                    const assets = prev.assets.includes(value as 'etf' | 'stocks' | 'both')
-                      ? prev.assets.filter(a => a !== value)
-                      : [...prev.assets, value as 'etf' | 'stocks' | 'both']
-                    return { ...prev, assets }
-                  })
-                }}
-              >
-                {label}
-              </OptionButton>
-            ))}
-          </div>
-          <button
-            className="btn-primary w-full justify-center"
-            disabled={answers.assets.length === 0}
-            onClick={() => setStep(3)}
-          >
-            Volgende →
-          </button>
-        </div>
-      )}
-
-      {/* Step 3: Monthly amount */}
-      {step === 3 && (
-        <div>
-          <h3 className="font-display font-bold text-xl text-primary mb-2">Hoeveel wil je maandelijks beleggen?</h3>
-          <p className="text-gray-600 text-sm mb-4">Dit bepaalt welke vaste kosten relatief zwaar wegen.</p>
-          <div className="space-y-2">
-            {[
-              { value: 'small', label: '💶 Minder dan €100/maand' },
-              { value: 'medium', label: '💰 €100 – €500/maand' },
-              { value: 'large', label: '💎 Meer dan €500/maand' },
-            ].map(({ value, label }) => (
-              <OptionButton
-                key={value}
-                selected={answers.monthlyAmount === value}
-                onClick={() => {
-                  const newAnswers = { ...answers, monthlyAmount: value as WizardAnswers['monthlyAmount'] }
-                  setAnswers(newAnswers)
-                  setTimeout(() => setStep(4), 200)
-                }}
-              >
-                {label}
-              </OptionButton>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Step 4: Tax handling */}
-      {step === 4 && (
-        <div>
-          <h3 className="font-display font-bold text-xl text-primary mb-2">Wil je dat belastingen automatisch worden afgehandeld?</h3>
-          <p className="text-gray-600 text-sm mb-4">Belgische brokers regelen TOB, roerende voorheffing en meerwaardebelasting automatisch. Buitenlandse brokers doen dit niet.</p>
-          <div className="space-y-2">
-            {[
-              { value: 'automatic', label: '✅ Ja — liever niet zelf administratie bijhouden' },
-              { value: 'manual', label: '📋 Nee — ik regel het zelf, liever lagere kosten' },
-              { value: 'dontmind', label: '🤷 Maakt me niet uit' },
-            ].map(({ value, label }) => (
-              <OptionButton
-                key={value}
-                selected={answers.taxHandling === value}
-                onClick={() => {
-                  const finalAnswers = { ...answers, taxHandling: value as WizardAnswers['taxHandling'] }
-                  setAnswers(finalAnswers)
-                  setTimeout(() => handleComplete(finalAnswers), 200)
-                }}
-              >
-                {label}
-              </OptionButton>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Results */}
-      {step === 5 && results && (
-        <div>
-          <div className="text-center mb-6">
-            <div className="text-4xl mb-2">🎯</div>
-            <h3 className="font-display font-bold text-2xl text-primary">Jouw top 3 brokers</h3>
-            <p className="text-gray-600 text-sm mt-1">Op basis van jouw antwoorden</p>
-          </div>
-          <div className="space-y-4">
-            {results.map(({ broker, reasons }, index) => (
-              <div key={broker.id}>
-                <BrokerCard broker={broker} variant="compact" rank={index + 1} source="wizard" />
-                {reasons.length > 0 && (
-                  <div className="mt-1.5 ml-11 flex flex-wrap gap-1">
-                    {reasons.map((r, i) => (
-                      <span key={i} className="text-xs bg-teal-50 text-accent border border-teal-200 px-2 py-0.5 rounded-full">
-                        {r}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-gray-400 mt-4 text-center">
-            Dit is een indicatie, geen financieel advies. Lees onze{' '}
-            <a href="/methodologie" className="underline">methodologie</a>{' '}
-            voor meer info over hoe wij scoren.
-          </p>
-          <button onClick={restart} className="mt-4 w-full btn-outline justify-center">
-            Opnieuw beginnen
-          </button>
-        </div>
-      )}
+      <div className="mt-4 flex flex-wrap items-center gap-x-6">
+        {terug}
+        <button
+          type="button"
+          onClick={() => {
+            setAntwoorden(LEEG)
+            setStap(0)
+          }}
+          className="min-h-[44px] text-sm text-accent hover:underline"
+        >
+          Opnieuw beginnen
+        </button>
+      </div>
     </div>
   )
 }

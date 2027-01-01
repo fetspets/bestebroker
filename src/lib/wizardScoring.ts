@@ -1,90 +1,104 @@
-import type { Broker } from '@/data/brokers'
+import { WEGING, aandelenKost, transactiekost, type Broker } from '@/data/brokers'
+import { maandelijkseEtfKost } from '@/components/broker/EtfKostenTabel'
 
+/**
+ * Volgorde in /tools/welke-broker-past-bij-mij: onze gewone score (/methodologie), met drie aanpassingen.
+ * 1. Orderkost: niet de vaste score, maar de echte kost van jouw order als percentage van je inleg (0% = 5, 2% of meer = 1).
+ * 2. Taksen: telt dubbel bij 'automatisch', niet bij 'zelf', gewoon bij 'maakt niet uit'.
+ * 3. Automatisch maandelijks beleggen in ETF's: extra criterium, enkel als de bezoeker dat kiest.
+ * Gelijke uitkomst: eerst de laagste kost, dan de hoogste gewone score, dan alfabetisch. Nooit de volgorde van brokers.ts
+ * en nooit een commissie: tot 1/1/2027 stond Saxo bij een gelijke score vooraan, enkel omdat het eerst in brokers.ts staat.
+ */
 export interface WizardAnswers {
-  tradeFrequency: 'monthly' | 'quarterly' | 'rarely' | null
-  assets: ('etf' | 'stocks' | 'both')[]
-  monthlyAmount: 'small' | 'medium' | 'large' | null  // <100, 100-500, >500
-  taxHandling: 'automatic' | 'manual' | 'dontmind' | null
+  ritme: 'automatisch' | 'maandelijks' | 'soms' | null
+  effecten: 'etf' | 'aandelen' | 'mix' | null
+  bedrag: 'klein' | 'midden' | 'groot' | null
+  taksen: 'automatisch' | 'zelf' | 'gelijk' | null
 }
 
-interface ScoredBroker {
+/** Rekenbedrag per keer, in euro. */
+export const REKENBEDRAG = { klein: 75, midden: 300, groot: 1000 } as const
+/** Aantal keer per jaar dat je belegt. */
+export const KEER_PER_JAAR = { automatisch: 12, maandelijks: 12, soms: 4 } as const
+
+const GEWICHT_AUTOMATISCH = 0.15
+
+export interface WizardResultaat {
   broker: Broker
   score: number
-  reasons: string[]
+  /** Orderkost per keer, zonder beurstaks en wisselkost */
+  kostPerKeer: number
+  kostPerJaar: number
 }
 
-export function scoreBrokers(answers: WizardAnswers, brokers: Broker[]): ScoredBroker[] {
-  return brokers
-    .map(broker => {
-      let score = 50
-      const reasons: string[] = []
+/** Eén aandelenorder op Euronext; null = het tarief voor België is niet eenduidig bekend (DEGIRO). */
+function aandeelKost(b: Broker, bedrag: number): number | null {
+  if (b.fees.aandelenTarief || b.fees.feeTiers?.length) return aandelenKost(b.fees, bedrag)
+  if (b.id === 'trade-republic') return transactiekost(b.fees, bedrag)
+  return null
+}
 
-      // Tax handling preference
-      if (answers.taxHandling === 'automatic') {
-        if (broker.taxes.tob && broker.taxes.capitalGainsTax) {
-          score += 30
-          reasons.push('Regelt alle Belgische belastingen automatisch')
-        } else {
-          score -= 30
-        }
-      } else if (answers.taxHandling === 'manual') {
-        if (!broker.taxes.tob) {
-          score += 10
-          reasons.push('Lagere kosten als je belastingen zelf regelt')
-        }
-      }
+function etfKost(b: Broker, bedrag: number, automatisch: boolean): number {
+  return automatisch ? maandelijkseEtfKost(b, bedrag).perMaand : transactiekost(b.fees, bedrag)
+}
 
-      // Trade frequency
-      if (answers.tradeFrequency === 'monthly') {
-        if (broker.fees.transactionFeeMin <= 2) {
-          score += 20
-          reasons.push('Lage kosten bij maandelijkse aankopen')
-        } else if (broker.fees.transactionFeeMin >= 10) {
-          score -= 20
-        }
-        if (broker.features.autoInvest) {
-          score += 10
-          reasons.push('Ondersteunt automatisch maandelijks beleggen')
-        }
-      }
+function kostPerKeer(b: Broker, a: WizardAnswers, bedrag: number): number | null {
+  const auto = a.ritme === 'automatisch'
+  if (a.effecten === 'etf') return etfKost(b, bedrag, auto)
+  if (a.effecten === 'aandelen') return aandeelKost(b, bedrag)
+  const aandeel = aandeelKost(b, bedrag / 2)
+  return aandeel === null ? null : etfKost(b, bedrag / 2, auto) + aandeel
+}
 
-      // Asset preference
-      if (answers.assets.includes('etf')) {
-        if (broker.fees.etfStandard === 0) {
-          score += 15
-          reasons.push('Gratis ETF-transacties')
-        }
-      }
+/** Automatisch ETF-plan = 5; herhaalde orders die je zelf van geld voorziet (Bolero) = 2,5; niets = 0. */
+function automatischScore(b: Broker): number {
+  if (b.features.autoInvest) return 5
+  return b.features.savingsPlan ? 2.5 : 0
+}
 
-      // Monthly amount
-      if (answers.monthlyAmount === 'small') {
-        // Small amounts: fixed fees hurt most
-        if (broker.fees.transactionFeeMin <= 1) {
-          score += 15
-          reasons.push('Lage vaste kosten — ideaal voor kleine bedragen')
-        } else if (broker.fees.transactionFeeMin >= 7) {
-          score -= 15
-        }
-      } else if (answers.monthlyAmount === 'large') {
-        // Large amounts: percentage fees matter more
-        if (broker.fees.transactionFeePercent === 0 && broker.fees.transactionFeeFixed >= 7) {
-          score += 5 // flat fee is good for large amounts
-        }
-      }
+export function scoreBrokers(a: WizardAnswers, brokers: Broker[]): { gerangschikt: WizardResultaat[]; zonderTarief: Broker[] } {
+  const bedrag = REKENBEDRAG[a.bedrag ?? 'midden']
+  const keer = KEER_PER_JAAR[a.ritme ?? 'maandelijks']
+  const zonderTarief: Broker[] = []
+  const gerangschikt: WizardResultaat[] = []
 
-      // Geen NBB-melding nodig (Belgische rekening of Belgisch bijkantoor); zelfde regel als in brokers.ts
-      if (!broker.nbbRegistrationRequired) {
-        score += 5
-        reasons.push('Belgische rekening: geen NBB-melding nodig')
-      }
-
-      // Securities lending penalty for cautious investors
-      if (broker.security.securitiesLending === 'required') {
-        score -= 10
-      }
-
-      return { broker, score: Math.max(0, Math.min(100, score)), reasons }
+  for (const broker of brokers) {
+    const kost = kostPerKeer(broker, a, bedrag)
+    if (kost === null) {
+      zonderTarief.push(broker)
+      continue
+    }
+    const gewicht: Record<keyof typeof WEGING, number> = { ...WEGING }
+    if (a.taksen === 'automatisch') gewicht.fiscaleAfhandeling *= 2
+    if (a.taksen === 'zelf') gewicht.fiscaleAfhandeling = 0
+    const punten = {
+      ...broker.methodologyScores,
+      transactiekosten: Math.max(1, 5 - 2 * ((kost / bedrag) * 100)),
+    }
+    let som = 0
+    let totaal = 0
+    for (const k of Object.keys(gewicht) as (keyof typeof WEGING)[]) {
+      som += punten[k] * gewicht[k]
+      totaal += gewicht[k]
+    }
+    if (a.ritme === 'automatisch' && a.effecten !== 'aandelen') {
+      som += automatischScore(broker) * GEWICHT_AUTOMATISCH
+      totaal += GEWICHT_AUTOMATISCH
+    }
+    gerangschikt.push({
+      broker,
+      score: Math.round((som / totaal) * 100) / 100,
+      kostPerKeer: kost,
+      kostPerJaar: kost * keer,
     })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+  }
+
+  gerangschikt.sort(
+    (x, y) =>
+      y.score - x.score ||
+      x.kostPerKeer - y.kostPerKeer ||
+      y.broker.rating - x.broker.rating ||
+      x.broker.name.localeCompare(y.broker.name),
+  )
+  return { gerangschikt, zonderTarief }
 }
