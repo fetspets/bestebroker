@@ -109,7 +109,7 @@ export default function HangmatbeleggerPage() {
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             { href: '/beste-broker-belgie', label: 'Brokers vergelijken', sub: 'Welke broker past bij jouw strategie?' },
-            { href: '/tools/welke-broker-past-bij-mij', label: 'Broker-quiz', sub: 'Persoonlijke aanbeveling in 4 vragen' },
+            { href: '/tools/welke-broker-past-bij-mij', label: 'Broker-quiz', sub: 'Vier vragen over hoe je belegt' },
             { href: '/boeken', label: 'Andere beleggingsboeken', sub: 'Meer aanbevolen lectuur' },
             { href: '/belgie/tob-uitleg', label: 'TOB uitgelegd', sub: 'De taks op beursverrichtingen in detail' },
           ].map(({ href, label, sub }) => (

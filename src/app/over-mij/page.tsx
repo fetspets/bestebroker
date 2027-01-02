@@ -288,7 +288,7 @@ export default function OverMijPage() {
           </Link>
           <Link href="/tools/welke-broker-past-bij-mij" className="card hover:shadow-md transition-shadow group">
             <p className="font-semibold text-primary group-hover:text-accent transition-colors">Welke broker past bij mij?</p>
-            <p className="text-sm text-gray-500 mt-0.5">Persoonlijke aanbeveling in 4 vragen</p>
+            <p className="text-sm text-gray-500 mt-0.5">Vier vragen over hoe je belegt</p>
           </Link>
         </nav>
       </div>
